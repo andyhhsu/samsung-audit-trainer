@@ -6,7 +6,7 @@ const APP_CONFIG = {
   monthLabel: "2026年11月號",
   announcementId: "202610026",
   period: "2026/11/01 - 2026/11/30",
-  title: "三星門市公告・稽核練習與記憶系統",
+  title: "SES 門市知識庫｜活動規範與售價測驗平台",
   subtitle: "專為門市夥伴設計：162題稽核+RRP價格題庫 + 10題正式模擬考 + 挖空記憶 + 打卡牆",
   examQuestionCount: 10, // 正式模擬考題數
   passScore: 80,         // 正向打卡牆達標分數
