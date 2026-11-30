@@ -6,65 +6,71 @@
   <title>SES 門市知識庫｜活動規範與售價測驗平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
-      /* Semantic Literary Stationery Palette (All body/muted text >= 4.5:1 WCAG AA) */
-      --bg: #F6F3EC;
+      /* Stitch Calibrated Literary Stationery Palette (Single Primary Accent) */
+      --bg: #F5F2EB;
       --card: #FFFDF8;
-      --surface: #EFECE4;
-      --border: #DDD5C7;
-      --border-strong: #C6BCAB;
-      --ink: #232623;
-      --muted: #565B54; /* 6.0:1 on #F6F3EC, 6.7:1 on #FFFDF8 */
+      --surface: #EDE9E0;
+      --border: #E0D9CC;
+      --border-strong: #C9C0B0;
+      --ink: #222522;
+      --muted: #565B54;
       --primary: #2B4C3C;
-      --primary-hover: #213C2F;
+      --primary-hover: #203B2E;
       --primary-soft: #E8F0EB;
       --on-primary: #FFFDF8;
-      --accent: #915B28; /* 5.1:1 on #FFFDF8 */
-      --accent-soft: #F7EFE4;
-      --success: #24613B;
-      --success-bg: #EBF5EE;
-      --error: #9E3030;
-      --error-bg: #FBF0F0;
+      /* Semantic Status Only */
+      --status-ok: #24613B;
+      --status-ok-bg: #EBF5EE;
+      --status-warn: #8F5A26;
+      --status-warn-bg: #F7EFE4;
+      --status-err: #9E3030;
+      --status-err-bg: #FBF0F0;
       --focus-ring: #2B4C3C;
-      --shadow-sm: 0 1px 3px rgba(35, 38, 35, 0.05);
-      --shadow-md: 0 4px 14px rgba(35, 38, 35, 0.06);
+      --shadow-card: 0 2px 12px rgba(34, 37, 34, 0.045);
       --radius-sm: 6px;
       --radius-md: 10px;
-      --radius-lg: 14px;
-      --ease-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+      --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
     }
 
     body.dark {
       color-scheme: dark;
-      --bg: #171A18;
-      --card: #202421;
-      --surface: #282D29;
-      --border: #383F3A;
-      --border-strong: #4B544E;
-      --ink: #EDE9E0;
-      --muted: #B0B6AE; /* 6.6:1 on #202421 */
-      --primary: #78B293;
-      --primary-hover: #8DC3A6;
-      --primary-soft: #23352B;
-      --on-primary: #141916;
-      --accent: #DEA66E;
-      --accent-soft: #33291F;
-      --success: #79C292;
-      --success-bg: #1D3124;
-      --error: #E88282;
-      --error-bg: #362222;
-      --focus-ring: #8DC3A6;
-      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.34);
+      --bg: #161917;
+      --card: #1F2320;
+      --surface: #272C28;
+      --border: #343B36;
+      --border-strong: #48514B;
+      --ink: #ECE8DF;
+      --muted: #AFB5AD;
+      --primary: #7BB495;
+      --primary-hover: #90C5A8;
+      --primary-soft: #22342A;
+      --on-primary: #131815;
+      --status-ok: #79C292;
+      --status-ok-bg: #1D3124;
+      --status-warn: #DEA66E;
+      --status-warn-bg: #33291F;
+      --status-err: #E88282;
+      --status-err-bg: #362222;
+      --focus-ring: #90C5A8;
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+      100% { opacity: 0.45; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -77,21 +83,20 @@
 
     body {
       margin: 0;
-      padding: 16px 16px calc(36px + env(safe-area-inset-bottom, 0px)) 16px;
+      padding: 20px 16px calc(44px + env(safe-area-inset-bottom, 0px)) 16px;
       font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.75;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Accessible Focus Ring */
     :focus-visible {
-      outline: 2.5px solid var(--focus-ring);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
-    /* Skip Link */
     .skip-link {
       position: absolute;
       left: -9999px;
@@ -104,26 +109,22 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .skip-link:focus {
-      left: 16px;
-    }
+    .skip-link:focus { left: 16px; }
 
-    .serif {
-      font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
-    }
+    .serif { font-family: "Noto Serif TC", "PMingLiU", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-variant-numeric: tabular-nums; }
 
     .container {
-      max-width: 860px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    /* Shared Vector Icon Styling */
     .ico {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       display: inline-block;
-      vertical-align: -0.18em;
+      vertical-align: -0.15em;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.75;
@@ -131,12 +132,12 @@
       stroke-linejoin: round;
     }
 
-    /* Editorial Masthead with Double Stationery Rule */
+    /* Editorial Masthead (De-carded, clean hairline structure) */
     .masthead {
-      border-top: 3px solid var(--primary);
-      border-bottom: 1px solid var(--border-strong);
-      padding: 16px 0 14px 0;
-      margin-bottom: 16px;
+      border-top: 2.5px solid var(--primary);
+      padding-top: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -145,24 +146,22 @@
     }
 
     .issue-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      background: var(--primary-soft);
+      display: inline-block;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border: 1px solid var(--primary);
       color: var(--primary);
-      border-radius: 4px;
+      border-radius: 3px;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .masthead h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       line-height: 1.35;
     }
 
@@ -177,38 +176,38 @@
       align-items: center;
       gap: 6px;
       min-height: 44px;
-      padding: 0 14px;
-      background: var(--card);
+      padding: 0 13px;
+      background: transparent;
       border: 1px solid var(--border-strong);
       color: var(--ink);
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      transition: background-color var(--ease), transform var(--ease);
     }
     .theme-btn:hover { background: var(--surface); }
+    .theme-btn:active { transform: scale(0.98); }
 
-    /* Partner & Stats Utility Strip */
+    /* Frameless Partner & Stats Strip (No extra card box) */
     .utility-strip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
+      gap: 10px;
       font-size: 13px;
     }
 
     .utility-strip.highlight-warn {
-      border-color: var(--error);
-      background: var(--error-bg);
+      background: var(--status-err-bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--status-err);
     }
 
     .partner-picker {
@@ -223,7 +222,7 @@
       padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: var(--card);
       color: var(--ink);
       font-family: inherit;
       font-size: 13.5px;
@@ -239,17 +238,17 @@
 
     .mini-stats strong {
       color: var(--ink);
-      font-size: 14px;
-      margin-left: 2px;
+      font-size: 13.5px;
+      margin-left: 3px;
     }
 
-    /* Accessible Tablist */
+    /* Editorial Tablist */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -259,49 +258,39 @@
       align-items: center;
       gap: 6px;
       min-height: 44px;
-      padding: 0 15px;
+      padding: 0 14px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
-      box-shadow: var(--shadow-sm);
+      transition: background-color var(--ease), color var(--ease), transform var(--ease);
     }
 
     .tab-btn:hover:not(.active) {
       color: var(--ink);
-      border-color: var(--border-strong);
       background: var(--surface);
     }
+
+    .tab-btn:active { transform: scale(0.98); }
 
     .tab-btn.active {
       background: var(--primary);
       color: var(--on-primary);
-      border-color: var(--primary);
       font-weight: 700;
     }
 
-    /* Stationery Paper Card */
-    .paper-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-md);
-    }
-
-    /* Filter Toolbar */
+    /* Frameless Filter Bar (Sits directly above the Hero Paper Card) */
     .filter-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
+      margin-bottom: 12px;
     }
 
     .filter-left {
@@ -314,7 +303,6 @@
     .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       min-height: 44px;
       padding: 0 14px;
       border-radius: 999px;
@@ -323,13 +311,13 @@
       font-family: inherit;
       cursor: pointer;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: var(--card);
       color: var(--ink);
+      transition: background-color var(--ease), transform var(--ease);
     }
 
-    .pill-btn:hover:not(.active) {
-      background: var(--surface);
-    }
+    .pill-btn:hover:not(.active) { background: var(--surface); }
+    .pill-btn:active { transform: scale(0.98); }
 
     .pill-btn.active {
       background: var(--primary);
@@ -341,9 +329,8 @@
     .toggle-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-height: 44px;
-      padding: 0 4px;
       font-size: 13px;
       color: var(--muted);
       cursor: pointer;
@@ -351,8 +338,8 @@
     }
 
     .toggle-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--primary);
       cursor: pointer;
     }
@@ -370,21 +357,31 @@
     }
     .link-btn:hover { color: var(--ink); }
 
-    /* Progress Bar */
+    /* Single Focused Stationery Card */
+    .paper-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideIn 180ms ease;
+    }
+
     .progress-track {
       width: 100%;
-      height: 6px;
+      height: 4px;
       background: var(--surface);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .progress-fill {
       height: 100%;
       background: var(--primary);
       border-radius: 999px;
-      transition: width 200ms ease;
+      transition: width 220ms ease;
     }
 
     /* Question & Options */
@@ -394,9 +391,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 1px dashed var(--border-strong);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 12.5px;
       color: var(--muted);
     }
@@ -404,27 +401,27 @@
     .cat-tag {
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 4px;
       font-weight: 700;
     }
 
     .question-text {
-      font-size: 17px;
+      font-size: clamp(1rem, 2vw, 1.125rem);
       font-weight: 600;
-      line-height: 1.7;
-      margin-bottom: 18px;
-      max-width: 68ch;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      max-width: 65ch;
     }
 
     .option-btn {
       width: 100%;
       min-height: 52px;
       text-align: left;
-      padding: 12px 16px;
+      padding: 13px 16px;
       margin-bottom: 10px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       background: var(--bg);
       cursor: pointer;
       display: flex;
@@ -435,7 +432,7 @@
       font-size: 14.5px;
       line-height: 1.55;
       color: var(--ink);
-      transition: background-color var(--ease-fast), border-color var(--ease-fast);
+      transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
     }
 
     .option-btn:hover:not(:disabled) {
@@ -444,61 +441,60 @@
     }
 
     .option-btn:active:not(:disabled) {
-      opacity: 0.88;
+      transform: scale(0.99);
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
+    .option-btn:disabled { cursor: default; }
 
     .option-btn.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
-      box-shadow: inset 4px 0 0 var(--primary);
+      box-shadow: inset 3.5px 0 0 var(--primary);
     }
 
     .option-btn.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
+      border-color: var(--status-ok);
+      background: var(--status-ok-bg);
     }
 
     .option-btn.wrong {
-      border-color: var(--error);
-      background: var(--error-bg);
+      border-color: var(--status-err);
+      background: var(--status-err-bg);
     }
 
     .opt-letter {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--card);
-      border: 1.5px solid var(--border-strong);
+      border: 1px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       flex-shrink: 0;
     }
 
     .selected .opt-letter { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-    .correct .opt-letter { background: var(--success); color: #FFFDF8; border-color: var(--success); }
-    .wrong .opt-letter { background: var(--error); color: #FFFDF8; border-color: var(--error); }
+    .correct .opt-letter { background: var(--status-ok); color: #FFFDF8; border-color: var(--status-ok); }
+    .wrong .opt-letter { background: var(--status-err); color: #FFFDF8; border-color: var(--status-err); }
 
     .explanation-box {
       padding: 14px 16px;
       border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
       font-size: 13.5px;
       margin-top: 14px;
       line-height: 1.75;
+      animation: fadeSlideIn 180ms ease;
     }
 
     .formula-tip {
       margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-strong);
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
       color: var(--primary);
       font-size: 13px;
       font-weight: 600;
@@ -512,9 +508,9 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border-strong);
+      border-top: 1px solid var(--border);
       gap: 10px;
     }
 
@@ -533,11 +529,11 @@
       border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--ink);
-      transition: background-color var(--ease-fast), opacity var(--ease-fast);
+      transition: background-color var(--ease), transform var(--ease);
     }
 
     .btn:hover:not(:disabled) { background: var(--surface); }
-    .btn:active:not(:disabled) { opacity: 0.85; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--primary);
@@ -546,19 +542,8 @@
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #FFFDF8;
-      border-color: var(--accent);
-    }
-    .btn-accent:hover:not(:disabled) { opacity: 0.92; }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    /* Jump Grid (>= 40px accessible touch target) */
     .dots-grid {
       display: flex;
       flex-wrap: wrap;
@@ -572,7 +557,7 @@
     .dot-btn {
       min-width: 40px;
       height: 36px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--muted);
@@ -583,8 +568,8 @@
 
     .dot-btn.current { outline: 2px solid var(--primary); font-weight: 700; color: var(--ink); }
     .dot-btn.answered { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-    .dot-btn.ok { background: var(--success); color: #FFFDF8; border-color: var(--success); }
-    .dot-btn.err { background: var(--error); color: #FFFDF8; border-color: var(--error); }
+    .dot-btn.ok { background: var(--status-ok); color: #FFFDF8; border-color: var(--status-ok); }
+    .dot-btn.err { background: var(--status-err); color: #FFFDF8; border-color: var(--status-err); }
 
     /* Cloze Tokens */
     .cloze-token {
@@ -593,27 +578,29 @@
       min-height: 34px;
       padding: 2px 11px;
       margin: 3px 3px;
-      border-radius: 5px;
+      border-radius: 4px;
       font-weight: 600;
       font-size: 13.5px;
       font-family: inherit;
       cursor: pointer;
-      border: 1.5px dashed var(--primary);
+      border: 1px solid var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
+      transition: background-color var(--ease), color var(--ease), transform var(--ease);
     }
+
+    .cloze-token:active { transform: scale(0.97); }
 
     .cloze-token.revealed {
-      border-style: solid;
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: var(--success);
+      border-color: var(--status-ok);
+      background: var(--status-ok-bg);
+      color: var(--status-ok);
     }
 
-    /* Check-in Wall & TOP 5 */
+    /* Check-in Wall & Skeleton Shimmer */
     .wall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 10px;
     }
 
@@ -628,8 +615,15 @@
     }
 
     .wall-item.passed {
-      background: var(--success-bg);
-      border-color: var(--success);
+      background: var(--status-ok-bg);
+      border-color: var(--status-ok);
+    }
+
+    .skeleton-box {
+      height: 58px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      animation: shimmer 1.2s ease-in-out infinite;
     }
 
     .top-wrong-item {
@@ -641,13 +635,29 @@
       font-size: 13.5px;
     }
 
-    /* Memory Cards */
+    /* Editorial Memory Card Tags (Replacing Emojis) */
+    .m-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      margin-right: 4px;
+      border-radius: 3px;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      vertical-align: 1px;
+    }
+    .m-tag-err { border-color: var(--status-err); color: var(--status-err); background: var(--status-err-bg); }
+    .m-tag-warn { border-color: var(--status-warn); color: var(--status-warn); background: var(--status-warn-bg); }
+    .m-tag-ok { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+
     .bookmark-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .grid-2 {
@@ -684,11 +694,8 @@
       background: var(--surface);
     }
 
-    tbody tr:nth-child(even) {
-      background: var(--bg);
-    }
+    tbody tr:nth-child(even) { background: var(--bg); }
 
-    /* Toast Notification (Replaces jarring native alert) */
     .toast {
       position: fixed;
       bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -701,22 +708,23 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card);
       max-width: 92vw;
       text-align: center;
+      animation: fadeSlideIn 160ms ease;
     }
 
     .kbd-hint {
       font-size: 12px;
       color: var(--muted);
       text-align: right;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .site-footer {
-      margin-top: 28px;
+      margin-top: 32px;
       padding-top: 12px;
-      border-top: 1px dashed var(--border-strong);
+      border-top: 1px solid var(--border);
       text-align: right;
       font-size: 12px;
       color: var(--muted);
@@ -726,10 +734,8 @@
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
-      body { padding: 12px 12px calc(32px + env(safe-area-inset-bottom, 0px)) 12px; }
-      .masthead h1 { font-size: 19px; }
+      body { padding: 14px 12px calc(36px + env(safe-area-inset-bottom, 0px)) 12px; }
       .paper-card { padding: 16px; }
-      .question-text { font-size: 15.5px; }
       .kbd-hint { display: none; }
     }
   </style>
@@ -743,17 +749,17 @@
       <div>
         <div id="app-month" class="issue-tag">2026年11月號</div>
         <h1 id="app-title" class="serif">SES 門市知識庫｜活動規範與售價測驗平台</h1>
-        <div id="app-meta" class="masthead-sub"></div>
+        <div id="app-meta" class="masthead-sub mono"></div>
       </div>
       <div>
         <button type="button" onclick="toggleTheme()" id="theme-btn" class="theme-btn" aria-pressed="false">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span id="theme-label">夜間閱讀</span>
+          <span>夜間閱讀</span>
         </button>
       </div>
     </header>
 
-    <!-- Utility Strip -->
+    <!-- Frameless Partner & Progress Strip -->
     <div id="utility-strip" class="utility-strip">
       <div class="partner-picker">
         <label for="partner-select" style="font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:5px;">
@@ -764,13 +770,13 @@
         <input id="partner-custom" type="text" placeholder="請輸入姓名" oninput="onCustomNameInput()" class="text-input hidden" style="width:130px;" aria-label="自訂夥伴姓名" />
       </div>
       <div class="mini-stats" aria-label="本機練習統計">
-        <span>已練<strong id="stat-practiced">0/162</strong></span>
-        <span>正確<strong id="stat-accuracy" style="color:var(--success)">--%</strong></span>
-        <span>錯題<strong id="stat-mistakes" style="color:var(--error)">0</strong></span>
+        <span>已練<strong id="stat-practiced" class="mono">0/162</strong></span>
+        <span>正確<strong id="stat-accuracy" class="mono" style="color:var(--status-ok)">--%</strong></span>
+        <span>錯題<strong id="stat-mistakes" class="mono" style="color:var(--status-err)">0</strong></span>
       </div>
     </div>
 
-    <!-- Accessible Navigation Tablist -->
+    <!-- Navigation Tablist -->
     <nav class="tabs" role="tablist" aria-label="主要功能選單">
       <button type="button" role="tab" id="tab-quiz" aria-selected="true" aria-controls="view-quiz" onclick="switchTab('quiz')" class="tab-btn active">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -797,11 +803,12 @@
     <main id="main-content">
       <!-- TAB 1: PRACTICE QUIZ -->
       <section id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz">
-        <div class="paper-card filter-toolbar">
+        <!-- Frameless Filter Toolbar -->
+        <div class="filter-toolbar">
           <div class="filter-left">
             <select id="category-select" onchange="setQuizFilter(this.value)" class="select-input" style="max-width:225px;" aria-label="篩選練習題庫分類"></select>
             <button type="button" onclick="setQuizFilter('隨機10題')" id="pill-rand10" class="pill-btn">隨機 10 題</button>
-            <button type="button" onclick="setQuizFilter('mistakes')" id="pill-mistakes" class="pill-btn" style="color:var(--error);">錯題本 (0)</button>
+            <button type="button" onclick="setQuizFilter('mistakes')" id="pill-mistakes" class="pill-btn" style="color:var(--status-err);">錯題本 (0)</button>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <label class="toggle-label">
@@ -827,7 +834,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <div>
               <h2 class="serif" style="margin:0;font-size:18px;"><span id="wall-month"></span> 門市正向打卡牆</h2>
-              <div style="font-size:12.5px;color:var(--muted);">只紀錄練習次數與達標狀態（滿 <span id="wall-pass-score">80</span> 分即達標），不公開未達標分數。</div>
+              <div style="font-size:12.5px;color:var(--muted);">只紀錄練習次數與達標狀態（滿 <span id="wall-pass-score" class="mono">80</span> 分即達標），不公開未達標分數。</div>
             </div>
             <button type="button" onclick="loadWallData()" class="btn btn-primary">
               <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -841,10 +848,10 @@
         <div class="paper-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <div>
-              <h3 class="serif" style="margin:0;font-size:17px;color:var(--accent);">全店高頻易錯題 TOP 5（早會排雷區）</h3>
+              <h3 class="serif" style="margin:0;font-size:17px;color:var(--primary);">全店高頻易錯題 TOP 5（早會排雷區）</h3>
               <div style="font-size:12.5px;color:var(--muted);">系統匿名統計全店模擬考最常答錯的前 5 題，考前先刷這幾題最有效。</div>
             </div>
-            <button type="button" onclick="practiceTopWrong()" id="btn-practice-top5" class="btn btn-accent hidden">一鍵練習這 5 題</button>
+            <button type="button" onclick="practiceTopWrong()" id="btn-practice-top5" class="btn btn-primary hidden">一鍵練習這 5 題</button>
           </div>
           <div id="top-wrong-list" aria-live="polite"></div>
         </div>
@@ -852,7 +859,7 @@
 
       <!-- TAB 4: CLOZE MEMORY -->
       <section id="view-cloze" role="tabpanel" aria-labelledby="tab-cloze" class="hidden">
-        <div class="paper-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="filter-toolbar" style="margin-bottom:14px;">
           <div>
             <h2 class="serif" style="margin:0;font-weight:700;font-size:17px;">挖空遮罩速記（主動回想）</h2>
             <div style="font-size:12.5px;color:var(--muted);">先在心中默念被遮住的數字、日期或機型，再點擊色塊核對。</div>
@@ -874,10 +881,8 @@
     </footer>
   </div>
 
-  <!-- Non-intrusive Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- 題庫與設定獨立在 data.js，每月只需更換 data.js 即可 -->
   <script src="./data.js"></script>
   <script>
     const ICON_MOON = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -888,7 +893,7 @@
 
     document.getElementById('app-month').textContent = APP_CONFIG.monthLabel;
     document.getElementById('app-title').textContent = APP_CONFIG.title;
-    document.getElementById('app-meta').textContent = `公告編號 ${APP_CONFIG.announcementId}（${APP_CONFIG.period}）｜ 共 ${QUESTIONS.length} 題精選題庫`;
+    document.getElementById('app-meta').textContent = `公告編號 ${APP_CONFIG.announcementId} (${APP_CONFIG.period}) ｜ 共 ${QUESTIONS.length} 題精選題庫`;
     document.getElementById('tab-quiz-label').textContent = `自由練習 (${QUESTIONS.length})`;
     document.getElementById('tab-exam-label').textContent = `正式模擬考 (${APP_CONFIG.examQuestionCount || 10}題)`;
     document.getElementById('tab-cards-label').textContent = `${MEMORY_CARDS.length}大記憶卡片`;
@@ -1028,7 +1033,6 @@
       return '';
     }
 
-    // Partner Selector
     function initPartnerSelector() {
       const select = document.getElementById('partner-select');
       const customInput = document.getElementById('partner-custom');
@@ -1234,16 +1238,16 @@
         if (isAnswered) {
           if (origIdx === q.answer) {
             cls += " correct";
-            tag = `<span style="color:var(--success);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_CHECK}正解</span>`;
+            tag = `<span style="color:var(--status-ok);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_CHECK}正解</span>`;
           } else if (origIdx === selectedOrig) {
             cls += " wrong";
-            tag = `<span style="color:var(--error);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_X}誤選</span>`;
+            tag = `<span style="color:var(--status-err);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_X}誤選</span>`;
           }
         }
         return `
           <button type="button" onclick="selectAnswer(${q.id}, ${origIdx})" ${isAnswered ? 'disabled' : ''} class="${cls}">
             <div style="display:flex;align-items:center;gap:12px;">
-              <span class="opt-letter" aria-hidden="true">${letter}</span>
+              <span class="opt-letter mono" aria-hidden="true">${letter}</span>
               <span>${q.options[origIdx]}</span>
             </div>
             ${tag}
@@ -1255,7 +1259,7 @@
       const formulaHint = getRrpFormulaHint(q);
       const explanationHtml = isAnswered ? `
         <div class="explanation-box">
-          <div style="font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:${selectedOrig === q.answer ? 'var(--success)' : 'var(--error)'}">
+          <div style="font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:${selectedOrig === q.answer ? 'var(--status-ok)' : 'var(--status-err)'}">
             ${selectedOrig === q.answer ? ICON_CHECK + '答對了！' : ICON_X + '答錯了，已收錄進錯題本'}（正確答案：${correctLetter}）
           </div>
           <div>${q.explanation}</div>
@@ -1267,7 +1271,7 @@
         <div class="dots-grid" role="navigation" aria-label="題號快速跳轉">
           ${filteredQuestions.map((item, idx) => {
             const ans = userAnswers[item.id];
-            let cls = "dot-btn";
+            let cls = "dot-btn mono";
             if (idx === currentIndex) cls += " current";
             if (ans !== undefined) cls += ans === item.answer ? " ok" : " err";
             return `<button type="button" onclick="goToQuestion(${idx})" class="${cls}" aria-label="跳至第 ${idx + 1} 題">${idx + 1}</button>`;
@@ -1279,17 +1283,17 @@
         <div class="question-meta">
           <div>
             <span class="cat-tag">${q.category}</span>
-            <span style="margin-left:8px;">第 ${currentIndex + 1} / ${filteredQuestions.length} 題（#${q.id}）</span>
+            <span class="mono" style="margin-left:8px;">${currentIndex + 1} / ${filteredQuestions.length} (#${q.id})</span>
           </div>
-          ${mistakeIds.has(q.id) ? '<span style="color:var(--error);font-weight:700;">曾答錯</span>' : ''}
+          ${mistakeIds.has(q.id) ? '<span style="color:var(--status-err);font-weight:700;">曾答錯</span>' : ''}
         </div>
         <div class="question-text">${q.question}</div>
         <div>${optionsHtml}</div>
         ${explanationHtml}
         <div class="nav-row">
           <button type="button" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''} class="btn">上一題</button>
-          <button type="button" onclick="toggleJumpGrid()" class="link-btn" aria-expanded="${showJumpGrid ? 'true' : 'false'}">
-            ${showJumpGrid ? '收合題號清單' : `展開題號清單 (${currentIndex + 1}/${filteredQuestions.length})`}
+          <button type="button" onclick="toggleJumpGrid()" class="link-btn mono" aria-expanded="${showJumpGrid ? 'true' : 'false'}">
+            ${showJumpGrid ? '收合題號清單' : `展開題號 (${currentIndex + 1}/${filteredQuestions.length})`}
           </button>
           <button type="button" onclick="nextQuestion()" ${currentIndex === filteredQuestions.length - 1 ? 'disabled' : ''} class="btn btn-primary">下一題</button>
         </div>
@@ -1348,7 +1352,7 @@
     function updateExamTimerDisplay() {
       const el = document.getElementById('exam-timer');
       if (el && examState.phase === 'running') {
-        el.textContent = `已用時 ${formatDuration(Date.now() - examState.startTime)}`;
+        el.textContent = formatDuration(Date.now() - examState.startTime);
       }
     }
 
@@ -1438,11 +1442,11 @@
           <div style="text-align:center;padding:24px 12px;">
             <div class="issue-tag">分層配比模擬考</div>
             <h2 class="serif" style="margin:6px 0 10px 0;font-size:21px;">${APP_CONFIG.monthLabel}・正式模擬考（${count} 題）</h2>
-            <p style="font-size:13.5px;color:var(--muted);max-width:520px;margin:0 auto 20px auto;">
-              採固定比例抽題（<strong>6 題活動與併用陷阱 ＋ 4 題 RRP 建議售價</strong>），選項順序隨機洗牌。交卷後自動記錄分數、答錯題號與耗時（滿 <strong>${passScore} 分</strong> 即登上正向打卡牆）。
+            <p style="font-size:13.5px;color:var(--muted);max-width:500px;margin:0 auto 20px auto;">
+              採固定比例抽題（<strong>6 題活動與併用陷阱 ＋ 4 題 RRP 建議售價</strong>），選項順序隨機洗牌。交卷後自動記錄分數、答錯題號與耗時（滿 <strong class="mono">${passScore}</strong> 分即登上正向打卡牆）。
             </p>
             <div style="margin-bottom:20px;font-size:14.5px;">
-              應考夥伴：${partnerName ? `<strong style="color:var(--primary)">${partnerName}</strong>` : `<span style="color:var(--error);font-weight:700;">請先於上方「夥伴名牌」選擇姓名</span>`}
+              應考夥伴：${partnerName ? `<strong style="color:var(--primary)">${partnerName}</strong>` : `<span style="color:var(--status-err);font-weight:700;">請先於上方「夥伴名牌」選擇姓名</span>`}
             </div>
             <button type="button" onclick="startExam()" class="btn btn-primary" style="padding:0 32px;font-size:15px;">開始測驗</button>
           </div>
@@ -1462,7 +1466,7 @@
           return `
             <button type="button" onclick="selectExamOption(${q.id}, ${origIdx})" class="${cls}" aria-pressed="${selectedOrig === origIdx ? 'true' : 'false'}">
               <div style="display:flex;align-items:center;gap:12px;">
-                <span class="opt-letter" aria-hidden="true">${letter}</span>
+                <span class="opt-letter mono" aria-hidden="true">${letter}</span>
                 <span>${q.options[origIdx]}</span>
               </div>
             </button>
@@ -1470,7 +1474,7 @@
         }).join('');
 
         const dotsHtml = examState.questions.map((item, idx) => {
-          let cls = "dot-btn";
+          let cls = "dot-btn mono";
           if (idx === examState.currentIdx) cls += " current";
           if (examState.answers[item.id] !== undefined) cls += " answered";
           return `<button type="button" onclick="goExamQuestion(${idx})" class="${cls}" aria-label="模擬考第 ${idx + 1} 題">${idx + 1}</button>`;
@@ -1480,9 +1484,9 @@
           <div class="question-meta">
             <div>
               <span class="cat-tag">${partnerName}</span>
-              <span style="margin-left:8px;">第 ${examState.currentIdx + 1} / ${examState.questions.length} 題</span>
+              <span class="mono" style="margin-left:8px;">${examState.currentIdx + 1} / ${examState.questions.length}</span>
             </div>
-            <span id="exam-timer" style="font-weight:700;color:var(--accent);">已用時 ${formatDuration(Date.now() - examState.startTime)}</span>
+            <span class="mono" style="font-weight:600;color:var(--primary);">用時 <span id="exam-timer">${formatDuration(Date.now() - examState.startTime)}</span></span>
           </div>
           <div class="question-text">${q.question}</div>
           <div>${optionsHtml}</div>
@@ -1490,11 +1494,11 @@
             <button type="button" onclick="goExamQuestion(${examState.currentIdx - 1})" ${examState.currentIdx === 0 ? 'disabled' : ''} class="btn">上一題</button>
             ${examState.currentIdx < examState.questions.length - 1
               ? `<button type="button" onclick="goExamQuestion(${examState.currentIdx + 1})" class="btn btn-primary">下一題</button>`
-              : `<button type="button" onclick="submitExam()" class="btn btn-accent">交卷並送出成績</button>`}
+              : `<button type="button" onclick="submitExam()" class="btn btn-primary">交卷並送出成績</button>`}
           </div>
           <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div class="dots-grid">${dotsHtml}</div>
-            ${examState.currentIdx < examState.questions.length - 1 ? `<button type="button" onclick="submitExam()" class="btn btn-accent">提前交卷 (${answeredCount}/${examState.questions.length})</button>` : ''}
+            ${examState.currentIdx < examState.questions.length - 1 ? `<button type="button" onclick="submitExam()" class="btn">提前交卷 (${answeredCount}/${examState.questions.length})</button>` : ''}
           </div>
         `;
         return;
@@ -1508,14 +1512,14 @@
           const isOk = userOrig === q.answer;
           const formulaHint = !isOk ? getRrpFormulaHint(q) : '';
           return `
-            <div style="padding:14px 16px;border-radius:8px;border:1.5px solid ${isOk ? 'var(--success)' : 'var(--error)'};background:${isOk ? 'var(--success-bg)' : 'var(--error-bg)'};margin-bottom:10px;font-size:13.5px;">
+            <div style="padding:14px 16px;border-radius:6px;border:1px solid ${isOk ? 'var(--status-ok)' : 'var(--status-err)'};background:${isOk ? 'var(--status-ok-bg)' : 'var(--status-err-bg)'};margin-bottom:10px;font-size:13.5px;">
               <div style="font-weight:700;margin-bottom:6px;display:flex;align-items:flex-start;gap:6px;">
-                <span style="color:${isOk ? 'var(--success)' : 'var(--error)'};margin-top:2px;">${isOk ? ICON_CHECK : ICON_X}</span>
+                <span style="color:${isOk ? 'var(--status-ok)' : 'var(--status-err)'};margin-top:2px;">${isOk ? ICON_CHECK : ICON_X}</span>
                 <span>第 ${idx + 1} 題 (#${q.id})：${q.question}</span>
               </div>
               <div style="margin-bottom:4px;">
                 您的答案：<strong>${userOrig !== undefined ? q.options[userOrig] : '未作答'}</strong>
-                ${!isOk ? `<br><span style="color:var(--success);font-weight:700;">正確答案：${q.options[q.answer]}</span>` : ''}
+                ${!isOk ? `<br><span style="color:var(--status-ok);font-weight:700;">正確答案：${q.options[q.answer]}</span>` : ''}
               </div>
               ${!isOk ? `<div style="font-size:13px;color:var(--ink);margin-top:6px;">解析：${q.explanation}</div>` : ''}
               ${formulaHint ? `<div class="formula-tip">${ICON_BULB}<span>${formulaHint}</span></div>` : ''}
@@ -1524,16 +1528,16 @@
         }).join('');
 
         container.innerHTML = `
-          <div style="text-align:center;padding:18px 10px;border-bottom:1px dashed var(--border-strong);margin-bottom:18px;">
-            <div style="font-size:13px;color:var(--muted);">應考夥伴：<strong>${r.partnerName}</strong> ｜ 作答耗時：<strong>${r.durationStr}</strong></div>
-            <div class="serif" style="font-size:46px;font-weight:700;margin:6px 0;color:${passed ? 'var(--success)' : 'var(--accent)'};">${r.score} 分</div>
+          <div style="text-align:center;padding:18px 10px;border-bottom:1px solid var(--border);margin-bottom:18px;">
+            <div style="font-size:13px;color:var(--muted);">應考夥伴：<strong>${r.partnerName}</strong> ｜ 作答耗時：<strong class="mono">${r.durationStr}</strong></div>
+            <div class="mono" style="font-size:48px;font-weight:700;margin:6px 0;color:${passed ? 'var(--status-ok)' : 'var(--status-warn)'};">${r.score}<span style="font-size:20px;margin-left:4px;">分</span></div>
             <div style="font-size:14.5px;font-weight:700;">
-              答對 ${r.correct} / ${r.total} 題 — ${passed ? '已達標，順利登上本月正向打卡牆！' : `差一點就達標（${passScore}分），複習下方解析再來一次！`}
+              答對 <span class="mono">${r.correct}/${r.total}</span> 題 — ${passed ? '已達標，順利登上本月正向打卡牆！' : `差一點就達標（${passScore}分），複習下方解析再來一次！`}
             </div>
             <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">${examState.submitStatus}</div>
             <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-              ${r.wrongIds.length > 0 ? `<button type="button" onclick="practiceLastExamWrong()" class="btn btn-accent">立即練習本輪錯題 (${r.wrongIds.length}題)</button>` : ''}
-              <button type="button" onclick="startExam()" class="btn btn-primary">再考一次 (新抽10題)</button>
+              ${r.wrongIds.length > 0 ? `<button type="button" onclick="practiceLastExamWrong()" class="btn btn-primary">立即練習本輪錯題 (${r.wrongIds.length}題)</button>` : ''}
+              <button type="button" onclick="startExam()" class="btn ${r.wrongIds.length > 0 ? '' : 'btn-primary'}">再考一次 (新抽10題)</button>
               <button type="button" onclick="switchTab('wall')" class="btn">查看打卡牆</button>
             </div>
           </div>
@@ -1543,7 +1547,7 @@
       }
     }
 
-    // ==================== WALL & TOP 5 MISTAKES ====================
+    // ==================== WALL & TOP 5 MISTAKES (WITH SKELETON) ====================
     function saveLocalWallRecord(name, score) {
       if (!name || name === 'other') return;
       try {
@@ -1556,22 +1560,28 @@
       } catch (e) {}
     }
 
+    function renderWallSkeleton() {
+      const grid = document.getElementById('wall-grid');
+      const listEl = document.getElementById('top-wrong-list');
+      if (!grid.innerHTML.trim()) {
+        grid.innerHTML = Array(14).fill('<div class="skeleton-box"></div>').join('');
+      }
+      if (storeTopWrongIds.length === 0) {
+        listEl.innerHTML = Array(3).fill('<div class="skeleton-box" style="margin-bottom:10px;height:72px;"></div>').join('');
+      }
+    }
+
     async function loadWallData() {
       const statusEl = document.getElementById('wall-status');
-      const listEl = document.getElementById('top-wrong-list');
       let recordMap = {};
       try {
         const raw = localStorage.getItem(KEY_WALL_LOCAL);
         if (raw) recordMap = JSON.parse(raw);
       } catch (e) {}
 
-      renderWallGrid(recordMap);
-
       if (APP_CONFIG.gasWebAppUrl) {
         statusEl.textContent = '正在同步雲端打卡紀錄...';
-        if (storeTopWrongIds.length === 0) {
-          listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:8px 0;">正在讀取全店錯題統計...</div>`;
-        }
+        renderWallSkeleton();
         try {
           const res = await fetch(`${APP_CONFIG.gasWebAppUrl}?month=${encodeURIComponent(APP_CONFIG.monthLabel)}`);
           const json = await res.json();
@@ -1586,14 +1596,17 @@
             renderTopWrong(Array.isArray(json.topWrong) ? json.topWrong : []);
           } else {
             statusEl.textContent = '無法讀取雲端紀錄，目前顯示本機資料。';
+            renderWallGrid(recordMap);
             renderTopWrong(null);
           }
         } catch (err) {
           statusEl.textContent = '同步雲端失敗，目前顯示本機資料。';
+          renderWallGrid(recordMap);
           renderTopWrong(null);
         }
       } else {
         statusEl.textContent = '尚未設定 Google Apps Script 網址，目前僅顯示本機紀錄。';
+        renderWallGrid(recordMap);
         renderTopWrong(null);
       }
     }
@@ -1613,9 +1626,9 @@
 
         let badge = `<span style="font-size:12.5px;color:var(--muted);">尚未挑戰</span>`;
         if (passed) {
-          badge = `<span style="font-size:12.5px;color:var(--success);font-weight:700;display:inline-flex;align-items:center;gap:4px;">${ICON_CHECK}已達標（${attempts}次）</span>`;
+          badge = `<span style="font-size:12.5px;color:var(--status-ok);font-weight:700;display:inline-flex;align-items:center;gap:4px;">${ICON_CHECK}已達標 (<span class="mono">${attempts}</span>次)</span>`;
         } else if (attempts > 0) {
-          badge = `<span style="font-size:12.5px;color:var(--accent);font-weight:600;">已練習 ${attempts} 次</span>`;
+          badge = `<span style="font-size:12.5px;color:var(--status-warn);font-weight:600;">已練習 <span class="mono">${attempts}</span> 次</span>`;
         }
 
         return `
@@ -1652,11 +1665,11 @@
         return `
           <div class="top-wrong-item">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12.5px;">
-              <span style="font-weight:700;color:var(--error);">第 ${idx + 1} 名（#${q.id}・${q.category}）</span>
-              <span style="color:var(--muted);">累計誤答 ${item.count} 次</span>
+              <span style="font-weight:700;color:var(--status-err);">第 ${idx + 1} 名（#${q.id}・${q.category}）</span>
+              <span class="mono" style="color:var(--muted);">誤答 ${item.count} 次</span>
             </div>
             <div style="font-weight:600;margin-bottom:6px;">${q.question}</div>
-            <div style="font-size:12.5px;color:var(--success);font-weight:600;">正解：${q.options[q.answer]}</div>
+            <div style="font-size:12.5px;color:var(--status-ok);font-weight:600;">正解：${q.options[q.answer]}</div>
           </div>
         `;
       }).join('');
@@ -1679,9 +1692,9 @@
         });
         return `
           <div class="paper-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
               <div class="serif" style="font-weight:700;color:var(--primary);font-size:15.5px;">${item.title}</div>
-              <span id="cloze-count-${cardIdx}" style="font-size:12px;color:var(--muted);">已核對 0 / ${totalTokens}</span>
+              <span id="cloze-count-${cardIdx}" class="mono" style="font-size:12px;color:var(--muted);">0 / ${totalTokens}</span>
             </div>
             <div style="font-size:14.5px;line-height:2.2;">${parsed}</div>
           </div>
@@ -1694,7 +1707,7 @@
       let revealed = 0;
       btns.forEach(b => { if (b.dataset.revealed === 'true') revealed++; });
       const counter = document.getElementById(`cloze-count-${cardIdx}`);
-      if (counter) counter.textContent = `已核對 ${revealed} / ${btns.length}`;
+      if (counter) counter.textContent = `${revealed} / ${btns.length}`;
     }
 
     function toggleClozeBtn(btn, cardIdx) {
@@ -1730,9 +1743,9 @@
 
     function renderMemoryCards() {
       const container = document.getElementById('view-cards');
-      const shortLabels = ['① 併用口訣', '② 穿戴切換', '③ 金額階梯', '④ 支付分期', '⑤ 時效限制', '⑥ 手機穿戴RRP', '⑦ 平板RRP'];
+      const shortLabels = ['1. 併用口訣', '2. 穿戴切換', '3. 金額階梯', '4. 支付分期', '5. 時效限制', '6. 手機穿戴RRP', '7. 平板RRP'];
       const bookmarkHtml = `
-        <div class="paper-card bookmark-bar" role="navigation" aria-label="記憶卡章節書籤">
+        <div class="bookmark-bar" role="navigation" aria-label="記憶卡章節書籤">
           <span style="font-size:12.5px;color:var(--muted);margin-right:4px;">章節書籤：</span>
           ${MEMORY_CARDS.map((c, idx) => `<button type="button" onclick="jumpToCard(${idx})" class="pill-btn">${shortLabels[idx] || ('記憶卡 ' + (idx + 1))}</button>`).join('')}
         </div>
@@ -1742,11 +1755,10 @@
         let bodyHtml = '';
         if (card.type === 'grid') {
           bodyHtml = `<div class="grid-2">` + card.items.map(it => {
-            const colorMap = { error: 'var(--error)', warning: 'var(--accent)', success: 'var(--success)', primary: 'var(--primary)' };
             return `
               <div class="sub-card">
-                <strong style="color:${colorMap[it.color] || 'var(--ink)'}">${it.heading}</strong>
-                <div style="margin-top:6px;">${it.body}</div>
+                <div style="font-weight:700;color:var(--ink);">${it.heading}</div>
+                <div style="margin-top:8px;color:var(--ink);">${it.body}</div>
               </div>
             `;
           }).join('') + `</div>`;
@@ -1757,9 +1769,9 @@
         }
         return `
           <article id="mem-card-${idx}" class="paper-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--border-strong);padding-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;">
               <h2 class="serif" style="margin:0;color:var(--primary);font-size:16.5px;">${card.title}</h2>
-              <span style="font-size:11.5px;padding:2px 9px;border-radius:4px;background:var(--surface);color:var(--muted);">${card.badge}</span>
+              <span style="font-size:11.5px;padding:2px 8px;border-radius:4px;background:var(--surface);color:var(--muted);">${card.badge}</span>
             </div>
             ${bodyHtml}
           </article>
@@ -1769,7 +1781,6 @@
       container.innerHTML = bookmarkHtml + cardsHtml;
     }
 
-    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (currentTab === 'quiz' && filteredQuestions.length > 0) {
@@ -1786,7 +1797,6 @@
       }
     });
 
-    // Initialize + Background prefetch
     initPartnerSelector();
     setQuizFilter('all');
     updateStats();
