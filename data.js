@@ -41,22 +41,22 @@ const MEMORY_CARDS = [
     type: "grid",
     items: [
       {
-        heading: "🚫 口訣一：「教育/校園」最孤僻，只配買就送與舊換新",
+        heading: "<span class='m-tag m-tag-err'>禁止</span> 口訣一：「教育/校園」最孤僻，只配買就送與舊換新",
         color: "error",
         body: "教育優惠/校園優惠 <strong>只能</strong> 與「買就送、舊換新」併用。與現折、KOL、加價購、Rewards、BUNNIT、Members、星讚禮 <strong>全部不可併用 (X)</strong>！"
       },
       {
-        heading: "🚫 口訣二：「被加價購之穿戴」完全不給疊",
+        heading: "<span class='m-tag m-tag-err'>禁止</span> 口訣二：「被加價購之穿戴」完全不給疊",
         color: "error",
         body: "加價購活動中，「主機」可配多數活動（除教育外）；但<strong>「被加購之穿戴」不可與現折、Rewards、Members、星讚禮、教育、合作品牌加碼折價併用</strong>。"
       },
       {
-        heading: "⚠️ 口訣三：「現折優惠」與「Members」死對頭",
+        heading: "<span class='m-tag m-tag-warn'>注意</span> 口訣三：「現折優惠」與「Members」死對頭",
         color: "warning",
         body: "指定機型單筆現折（最高$2,000）<strong>不可</strong>與「Samsung Members、教育/校園、加價購之穿戴」併用；但<strong>可以</strong>與買就送、加價購主機、舊換新、KOL、Rewards、BUNNIT、星讚禮併用。"
       },
       {
-        heading: "✅ 口訣四：「買就送」與「星讚禮」百搭王",
+        heading: "<span class='m-tag m-tag-ok'>可併用</span> 口訣四：「買就送」與「星讚禮」百搭王",
         color: "success",
         body: "• <strong>買就送</strong>：除了加價購穿戴外，跟誰都能配（連教育優惠都能配）。<br>• <strong>星讚禮</strong>：入會/生日/升級禮彼此可併用，且除教育/校園及穿戴加購外皆可配。"
       }
@@ -108,12 +108,12 @@ const MEMORY_CARDS = [
     type: "grid",
     items: [
       {
-        heading: "💳 銀行優惠與配件加購 (11/1~12/31)",
+        heading: "<span class='m-tag'>銀行</span> 銀行優惠與配件加購 (11/1~12/31)",
         color: "primary",
         body: "• <strong style='color:var(--error)'>刷卡回饋 & 滿5萬送$1,000禮券：限「街邊店」適用，百貨店皆不適用！</strong><br>• <strong>星展最高 $3,700</strong> = 分期滿6萬送$2,500 + 新戶$200 + 滿5萬禮券$1,000（8千/200、3.5萬/1300、6萬/2500）。<br>• <strong>聯邦分期</strong>：1.5萬/300、3萬/600、4萬/900、6萬/1600。<br>• <strong>配件加購</strong>：星展分期 <strong>$490</strong> 加購45W旅充頭；永豐分期 <strong>$399</strong> 加購25W行動電源。"
       },
       {
-        heading: "📱 SF+、Rewards、教育優惠",
+        heading: "<span class='m-tag'>分期/教育</span> SF+、Rewards、教育優惠",
         color: "primary",
         body: "• <strong>SF+無卡分期 (10/1~12/31)</strong>：滿1萬折$200、滿2.5萬折$300、滿4萬折$500，登錄再送AFTEE $300。<br>• <strong>Rewards 放大2倍 (9/25~11/30)</strong>：100點=$200、300點=$600、500點=$1,000、1000點=$2,000、2000點=$4,000。<br>• <strong>教育優惠 (10/1~12/31)</strong>：平板 <strong>9折</strong>、手錶 <strong>8折</strong>、耳機與Fit3 <strong>7折</strong>。"
       }
@@ -125,12 +125,12 @@ const MEMORY_CARDS = [
     type: "grid",
     items: [
       {
-        heading: "🎁 星讚禮卡別 & 數位體驗禮",
+        heading: "<span class='m-tag'>禮遇</span> 星讚禮卡別 & 數位體驗禮",
         color: "primary",
         body: "• <strong>星讚禮</strong>：好友卡(僅期間限定)；新星(入$300/生$300)；銀星(入$300/生$500/升$500)；金星(入$300/生$1,000/升$1,000)。<br>• <strong>Z8系列</strong>：6個月免費 Google AI Pro + 5TB 雲端。<br>• <strong>Tab S12U/S12+</strong>：保護套 + Photoshop 4個月 + Notability 6個月 + Google AI Pro 6個月。<br>• <strong>Watch Ultra2/9</strong>：Strava App 免費 60 天。"
       },
       {
-        heading: "⏳ 稽核必考「時效與系統限制」",
+        heading: "<span class='m-tag m-tag-warn'>時效</span> 稽核必考「時效與系統限制」",
         color: "warning",
         body: "• <strong>WEBTOON 體驗禮</strong>：15枚代幣(限量1,600份)，<strong>僅限 Android</strong>，2027/1/25前兌換，兌換後 <strong>90天</strong> 有效。<br>• <strong>WEBTOON 購機抽獎</strong>：12/1前登錄，收到補件通知 <strong>24小時內</strong> 補件（補件截止12/2，公告12/7），中獎 <strong>7個工作天內</strong> 寄回文件。<br>• <strong>跨系統 LINE 移轉</strong>：獲得序號後 <strong>10天內</strong> 兌換。<br>• <strong>教育序號</strong>：領取當月最後一日 23:59 止。<br>• <strong>刮刮樂購物金</strong>：使用至 <strong>2026/12/31</strong>（結帳需高於面額）。"
       }
@@ -142,12 +142,12 @@ const MEMORY_CARDS = [
     type: "grid",
     items: [
       {
-        heading: "📱 旗艦手機：256G→512G (+6千)、512G→1TB (+1萬2)",
+        heading: "<span class='m-tag'>旗艦</span> 旗艦手機：256G→512G (+6千)、512G→1TB (+1萬2)",
         color: "primary",
         body: "• <strong>記憶起點</strong>：S26 ($33,900)、S26+ ($42,900)、S26U ($49,900)、Flip8 ($38,900)、Fold8 ($59,900)、Fold8U ($65,900)。<br>• <strong>容量跳階全統一</strong>：256G 升 512G 全部 <strong>+$6,000</strong>；512G 升 1TB (S26U/Fold8U) 全部 <strong>+$12,000</strong>！<br>• <strong>同價巧合</strong>：Fold8 (512G) ＝ Fold8U (256G) 皆為 <strong>$65,900</strong>；S26+ (512G) $48,900 與 S26U (256G) $49,900 只差 $1,000。<br>• <strong>S26 FE (8+256G)</strong>：$25,900（尾數皆為 $900）。"
       },
       {
-        heading: "📱 A系列 & ⌚ 穿戴：記憶階梯",
+        heading: "<span class='m-tag'>A系列/穿戴</span> A系列與穿戴：記憶階梯",
         color: "primary",
         body: "• <strong>A系列起跳價</strong>：A07 ($8,090) → A17 ($10,490 / +1千升8G) → A27 ($13,490 / +1.5千升256G) → A37 ($16,990 / +1.5千升256G) → A57 ($19,990 / +2.5千升12G / +4.5千升512G)。<br>• <strong>Watch9 黃金口訣</strong>：BT 40mm $12,900 起跳，<strong>44mm +$1,000</strong>、<strong>LTE +$2,000</strong>（所以 LTE 44mm = $15,900）。<br>• <strong>Watch8 Classic</strong>：BT $16,990 / LTE $18,990（一樣 <strong>LTE +$2,000</strong>）。<br>• <strong>Watch Ultra2</strong>：$22,900｜<strong>Buds</strong>：4 Pro $7,490、4 $5,190、3 FE $3,990。"
       }
@@ -159,12 +159,12 @@ const MEMORY_CARDS = [
     type: "grid",
     items: [
       {
-        heading: "📲 Tab S12 Ultra / S12+ / S11 價差公式",
+        heading: "<span class='m-tag'>旗艦平板</span> Tab S12 Ultra / S12+ / S11 價差公式",
         color: "primary",
         body: "• <strong>Tab S12 Ultra</strong>：Wi-Fi 256G $46,490 起跳 → 512G <strong>+$6,000</strong> ($52,490) → <strong>+KBD 鍵盤組統一 +$3,100</strong> ($49,590 / $55,590) → <strong>5G 版統一 +$4,500</strong> ($50,990 / $56,990)；1TB+KBD 則再 <strong>+$12,000</strong> ($67,590)。<br>• <strong>Tab S12+</strong>：Wi-Fi 256G $39,490 → 512G <strong>+$6,000</strong> ($45,490)；<strong>5G 版統一 +$4,500</strong> ($43,990 / $49,990)。<br>• <strong>Tab S11</strong>：Wi-Fi 128G $31,990 → 256G <strong>+$3,000</strong> ($34,990)；<strong>5G 版統一 +$5,000</strong> ($36,990 / $39,990)。"
       },
       {
-        heading: "📲 Tab S10 FE+ / FE / Lite / A11+ 價差公式",
+        heading: "<span class='m-tag'>中階平板</span> Tab S10 FE+ / FE / Lite / A11+ 價差公式",
         color: "primary",
         body: "• <strong>S10 FE+ & FE 雙胞胎公式</strong>：8+128G Wi-Fi 起跳價（FE+ $23,490 / FE $17,490，剛好差 $6,000）；升 <strong>5G 統一 +$3,000</strong>（$26,490 / $20,490）；Wi-Fi 升 12+256G 統一 <strong>+$4,000</strong>（$27,490 / $21,490）。<br>• <strong>S10 Lite & A11+ 雙胞胎公式</strong>：6+128G Wi-Fi 起跳價（S10 Lite $13,490 / A11+ $9,990）；升 <strong>5G 統一 +$2,000</strong>（$15,490 / $11,990）；Wi-Fi 升 8+256G 統一 <strong>+$3,000</strong>（$16,490 / $12,990）。"
       }
