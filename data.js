@@ -7,7 +7,7 @@ const APP_CONFIG = {
   announcementId: "202611020 / 202611017 / 202611018",
   period: "2026/12/01 - 2026/12/31",
   title: "SES 門市知識庫｜活動規範與售價測驗平台",
-  subtitle: "172題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
+  subtitle: "170題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
   examQuestionCount: 10,
   passScore: 80,
   gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwGJeYZTGKQ7F1GhtID1FZk4AQpxRXgL3AxR6vKT6PeIPgc_ZIvcJO9bGrFd6lARzK97Q/exec"
@@ -135,7 +135,7 @@ const MEMORY_CARDS = [
       {
         heading: "<span class='m-tag m-tag-purple'>A系列 & 穿戴</span> 記憶階梯與 LTE 加價公式",
         color: "var(--accent-strong)",
-        body: "<ul><li><b>A系列起跳價</b>：A07 ($8,090) → A17 ($10,490 / +1千升8G $11,490) → A27 ($13,490 / +1.5千升256G $14,990) → A37 ($16,990 / +1.5千升256G $18,490) → A57 ($19,990 / +2.5千升12G $22,490 / +4.5千升512G $26,990)</li><li><b>Watch9 黃金口訣</b>：BT 40mm $12,900 起跳，<b>44mm +$1,000</b>、<b>LTE +$2,000</b>（LTE 44mm = $15,900）</li><li><b>Watch8 Classic</b>：BT $16,990 / LTE $18,990（一樣 <b>LTE +$2,000</b>）</li><li><b>Watch Ultra2</b>：$22,900 ｜ <b>Buds</b>：4 Pro $7,490、4 $5,190、3 FE $3,990</li></ul>"
+        body: "<ul><li><b>A系列起跳價</b>：A07 ($8,090) → A17 ($10,490 / +1千升8G $11,490) → A27 ($13,490 / +1.5千升256G $14,990) → A37 ($16,990 / +1.5千升256G $18,490) → A57 ($19,990 / +2.5千升12G $22,490 / +4.5千升512G $26,990)</li><li><b>Watch9 黃金口訣</b>：BT 40mm $12,900 起跳，<b>44mm +$1,000</b>、<b>LTE +$2,000</b>（LTE 44mm = $15,900）</li><li><b>Watch Ultra2</b>：$22,900 ｜ <b>Buds</b>：4 Pro $7,490、4 $5,190、3 FE $3,990</li></ul>"
       }
     ]
   },
@@ -1091,8 +1091,8 @@ const QUESTIONS = [
   },
 
   // =========================================================================
-  // 五、RRP 建議售價（2026年12月 202611018，共 62 題：手機25 + 穿戴10 + 平板27）
-  // 已維持排除：Xcover6 pro (6+128G)、Tab A11 LTE/Wifi (4+64G)、S25 Ultra (12+256G)、S25 (12+256GB)
+  // 五、RRP 建議售價（2026年12月 202611018，共 60 題：手機25 + 穿戴8 + 平板27）
+  // 已維持排除：Xcover6 pro (6+128G)、Tab A11 LTE/Wifi (4+64G)、S25 Ultra (12+256G)、S25 (12+256GB)、Watch8 系列
   // =========================================================================
   {
     id: 111,
@@ -1337,29 +1337,13 @@ const QUESTIONS = [
   {
     id: 141,
     category: "RRP｜穿戴",
-    question: "【RRP 12月】Galaxy Watch8 Classic LTE 的建議售價為多少？",
-    options: ["$18,990", "$16,990", "$19,990", "$17,990"],
-    answer: 0,
-    explanation: "Galaxy Watch8 Classic LTE 建議售價為 $18,990。"
-  },
-  {
-    id: 142,
-    category: "RRP｜穿戴",
-    question: "【RRP 12月】Galaxy Watch8 Classic BT 的建議售價為多少？",
-    options: ["$16,990", "$15,990", "$18,990", "$14,990"],
-    answer: 0,
-    explanation: "Galaxy Watch8 Classic BT 建議售價為 $16,990。"
-  },
-  {
-    id: 143,
-    category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds4 Pro 的建議售價為多少？",
     options: ["$7,490", "$6,990", "$7,990", "$5,190"],
     answer: 0,
     explanation: "Galaxy Buds4 Pro 建議售價為 $7,490。"
   },
   {
-    id: 144,
+    id: 142,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds4 的建議售價為多少？",
     options: ["$5,190", "$4,990", "$5,490", "$3,990"],
@@ -1367,7 +1351,7 @@ const QUESTIONS = [
     explanation: "Galaxy Buds4 建議售價為 $5,190。"
   },
   {
-    id: 145,
+    id: 143,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds3 FE 的建議售價為多少？",
     options: ["$3,990", "$3,490", "$4,490", "$2,990"],
@@ -1375,7 +1359,7 @@ const QUESTIONS = [
     explanation: "Galaxy Buds3 FE 建議售價為 $3,990。"
   },
   {
-    id: 146,
+    id: 144,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra 5G (512G) 的建議售價為多少？",
     options: ["$56,990", "$54,990", "$50,990", "$52,490"],
@@ -1383,7 +1367,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra 5G (512G) 建議售價為 $56,990。"
   },
   {
-    id: 147,
+    id: 145,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra 5G (256G) 的建議售價為多少？",
     options: ["$50,990", "$49,990", "$52,490", "$46,490"],
@@ -1391,7 +1375,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra 5G (256G) 建議售價為 $50,990。"
   },
   {
-    id: 148,
+    id: 146,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (1TB+KBD) 的建議售價為多少？",
     options: ["$67,590", "$65,590", "$69,590", "$55,590"],
@@ -1399,7 +1383,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (1TB+KBD) 建議售價為 $67,590。"
   },
   {
-    id: 149,
+    id: 147,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (512G+KBD) 的建議售價為多少？",
     options: ["$55,590", "$52,490", "$56,990", "$49,590"],
@@ -1407,7 +1391,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (512G+KBD) 建議售價為 $55,590。"
   },
   {
-    id: 150,
+    id: 148,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 單機 (512G) 的建議售價為多少？",
     options: ["$52,490", "$55,590", "$49,590", "$46,490"],
@@ -1415,7 +1399,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi 單機 (512G) 建議售價為 $52,490。"
   },
   {
-    id: 151,
+    id: 149,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (256G+KBD) 的建議售價為多少？",
     options: ["$49,590", "$46,490", "$50,990", "$52,490"],
@@ -1423,7 +1407,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (256G+KBD) 建議售價為 $49,590。"
   },
   {
-    id: 152,
+    id: 150,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 單機 (256G) 的建議售價為多少？",
     options: ["$46,490", "$49,590", "$43,990", "$45,490"],
@@ -1431,7 +1415,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi 單機 (256G) 建議售價為 $46,490。"
   },
   {
-    id: 153,
+    id: 151,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ 5G (512G) 的建議售價為多少？",
     options: ["$49,990", "$45,490", "$50,990", "$43,990"],
@@ -1439,7 +1423,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ 5G (512G) 建議售價為 $49,990。"
   },
   {
-    id: 154,
+    id: 152,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ 5G (256G) 的建議售價為多少？",
     options: ["$43,990", "$45,490", "$39,490", "$49,990"],
@@ -1447,7 +1431,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ 5G (256G) 建議售價為 $43,990。"
   },
   {
-    id: 155,
+    id: 153,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ Wi-Fi (512G) 的建議售價為多少？",
     options: ["$45,490", "$43,990", "$49,990", "$39,490"],
@@ -1455,7 +1439,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ Wi-Fi (512G) 建議售價為 $45,490。"
   },
   {
-    id: 156,
+    id: 154,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ Wi-Fi (256G) 的建議售價為多少？",
     options: ["$39,490", "$43,990", "$34,990", "$41,490"],
@@ -1463,7 +1447,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ Wi-Fi (256G) 建議售價為 $39,490。"
   },
   {
-    id: 157,
+    id: 155,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 5G (256G) 的建議售價為多少？",
     options: ["$39,990", "$36,990", "$34,990", "$41,990"],
@@ -1471,7 +1455,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 5G (256G) 建議售價為 $39,990。"
   },
   {
-    id: 158,
+    id: 156,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 5G (128G) 的建議售價為多少？",
     options: ["$36,990", "$39,990", "$34,990", "$31,990"],
@@ -1479,7 +1463,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 5G (128G) 建議售價為 $36,990。"
   },
   {
-    id: 159,
+    id: 157,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 Wi-Fi (256G) 的建議售價為多少？",
     options: ["$34,990", "$31,990", "$36,990", "$39,990"],
@@ -1487,7 +1471,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 Wi-Fi (256G) 建議售價為 $34,990。"
   },
   {
-    id: 160,
+    id: 158,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 Wi-Fi (128G) 的建議售價為多少？",
     options: ["$31,990", "$34,990", "$29,990", "$36,990"],
@@ -1495,7 +1479,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 Wi-Fi (128G) 建議售價為 $31,990。"
   },
   {
-    id: 161,
+    id: 159,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ 5G (8+128G) 的建議售價為多少？",
     options: ["$26,490", "$27,490", "$23,490", "$24,490"],
@@ -1503,7 +1487,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ 5G (8+128G) 建議售價為 $26,490。"
   },
   {
-    id: 162,
+    id: 160,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ Wi-Fi (12+256G) 的建議售價為多少？",
     options: ["$27,490", "$26,490", "$23,490", "$28,490"],
@@ -1511,7 +1495,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ Wi-Fi (12+256G) 建議售價為 $27,490。"
   },
   {
-    id: 163,
+    id: 161,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ Wi-Fi (8+128G) 的建議售價為多少？",
     options: ["$23,490", "$26,490", "$21,490", "$20,490"],
@@ -1519,7 +1503,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ Wi-Fi (8+128G) 建議售價為 $23,490。"
   },
   {
-    id: 164,
+    id: 162,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE 5G (8+128G) 的建議售價為多少？",
     options: ["$20,490", "$21,490", "$17,490", "$23,490"],
@@ -1527,7 +1511,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE 5G (8+128G) 建議售價為 $20,490。"
   },
   {
-    id: 165,
+    id: 163,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE Wi-Fi (12+256G) 的建議售價為多少？",
     options: ["$21,490", "$20,490", "$17,490", "$23,490"],
@@ -1535,7 +1519,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE Wi-Fi (12+256G) 建議售價為 $21,490。"
   },
   {
-    id: 166,
+    id: 164,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE Wi-Fi (8+128G) 的建議售價為多少？",
     options: ["$17,490", "$16,490", "$20,490", "$15,490"],
@@ -1543,7 +1527,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE Wi-Fi (8+128G) 建議售價為 $17,490。"
   },
   {
-    id: 167,
+    id: 165,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite 5G (6+128G) 的建議售價為多少？",
     options: ["$15,490", "$16,490", "$13,490", "$17,490"],
@@ -1551,7 +1535,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite 5G (6+128G) 建議售價為 $15,490。"
   },
   {
-    id: 168,
+    id: 166,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite Wi-Fi (8+256G) 的建議售價為多少？",
     options: ["$16,490", "$15,490", "$13,490", "$17,490"],
@@ -1559,7 +1543,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite Wi-Fi (8+256G) 建議售價為 $16,490。"
   },
   {
-    id: 169,
+    id: 167,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite Wi-Fi (6+128G) 的建議售價為多少？",
     options: ["$13,490", "$15,490", "$12,990", "$11,990"],
@@ -1567,7 +1551,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite Wi-Fi (6+128G) 建議售價為 $13,490。"
   },
   {
-    id: 170,
+    id: 168,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ Wi-Fi (8+256G) 的建議售價為多少？",
     options: ["$12,990", "$11,990", "$9,990", "$13,490"],
@@ -1575,7 +1559,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab A11+ Wi-Fi (8+256G) 建議售價為 $12,990。"
   },
   {
-    id: 171,
+    id: 169,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ Wi-Fi (6+128G) 的建議售價為多少？",
     options: ["$9,990", "$11,990", "$12,990", "$8,990"],
@@ -1583,7 +1567,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab A11+ Wi-Fi (6+128G) 建議售價為 $9,990。"
   },
   {
-    id: 172,
+    id: 170,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ 5G (6+128G) 的建議售價為多少？",
     options: ["$11,990", "$9,990", "$12,990", "$13,490"],
