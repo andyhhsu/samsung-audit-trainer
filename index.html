@@ -219,13 +219,54 @@
 
     .select-input, .text-input {
       min-height: 44px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--card);
+      background-color: var(--card);
       color: var(--ink);
       font-family: inherit;
       font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(34, 37, 34, 0.04);
+      transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+    }
+
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 38px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23565B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 15px 15px;
+    }
+
+    body.dark .select-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23AFB5AD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .select-input:hover, .text-input:hover {
+      border-color: var(--primary);
+      background-color: var(--card);
+    }
+
+    .select-input:focus, .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .select-input option, .select-input optgroup {
+      background-color: var(--card);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .select-input optgroup {
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .mini-stats {
@@ -731,6 +772,63 @@
       letter-spacing: 0.04em;
     }
 
+    /* User Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 24, 21, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeSlideIn 150ms ease;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .guide-step {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .guide-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--primary);
+      color: var(--on-primary);
+      margin-right: 6px;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
@@ -883,6 +981,47 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <!-- User Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title" onclick="if(event.target===this) closeGuideModal()">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="issue-tag" style="margin-bottom:4px;">快速上手指南</div>
+          <h2 id="guide-title" class="serif" style="margin:0;font-size:18px;color:var(--primary);">SES 門市知識庫｜網站使用教學</h2>
+        </div>
+        <button type="button" id="guide-close-btn" onclick="closeGuideModal()" class="btn" aria-label="關閉使用教學">關閉</button>
+      </div>
+
+      <div class="guide-step">
+        <div><span class="guide-num">STEP 1</span><strong>選擇您的「夥伴名牌」</strong></div>
+        <div style="color:var(--muted);margin-top:3px;">先在頁面上方的「夥伴名牌」下拉選單點選自己的姓名（系統會自動記住，下次不用重選）。若不在名單內可選 <span class="mono">other</span> 自行輸入。</div>
+      </div>
+
+      <div class="guide-step">
+        <div><span class="guide-num">STEP 2</span><strong>推薦 4 階段記憶順序（花 10 分鐘最有效）</strong></div>
+        <ul style="margin:6px 0 0 0;padding-left:18px;color:var(--ink);">
+          <li><strong>1. 先看「7大記憶卡片」</strong>：先抓活動併用口訣、上下半月穿戴切換與 RRP 容量跳階公式，不用從頭死背。</li>
+          <li><strong>2. 玩「挖空遮罩速記」</strong>：遮住關鍵數字與機型，心裡默念後點擊核對，把記憶印進大腦。</li>
+          <li><strong>3. 刷「自由練習 (162題)」</strong>：可依活動（如教育優惠、MEMBERS）或 RRP 分類練習，答錯會自動收進「錯題本」。</li>
+          <li><strong>4. 考「正式模擬考 (10題)」</strong>：固定配比「6 活動＋4 售價」，交卷後成績與錯題將同步至後台，滿 <strong>80 分</strong> 即登上打卡牆。</li>
+        </ul>
+      </div>
+
+      <div class="guide-step">
+        <div><span class="guide-num">STEP 3</span><strong>打卡牆 ＆ 早會排雷</strong></div>
+        <div style="color:var(--muted);margin-top:3px;">「打卡牆 & 易錯榜」只顯示練習次數與達標狀態，不公開未達標分數；下方會自動列出全店最常答錯的 <strong>TOP 5</strong>，考前按「一鍵練習這 5 題」就能快速排雷。</div>
+      </div>
+
+      <div class="guide-step" style="margin-bottom:0;">
+        <div><span class="guide-num">TIP</span><strong>手機與電腦實用小技巧</strong></div>
+        <div style="color:var(--muted);margin-top:3px;">
+          • <strong>手機加入桌面</strong>：用 Safari / Chrome 開啟後按「分享 / 選單」→「加入主畫面」，就能像 App 一樣點開練習。<br>
+          • <strong>夜間與快刷</strong>：右上角可切換「夜間閱讀」；自由練習可勾選「答對自動下一題」（電腦可用鍵盤 <span class="mono">1~4</span> 選答、<span class="mono">Enter</span> 換題）。
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./data.js"></script>
   <script>
     const ICON_MOON = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -976,6 +1115,23 @@
       applyThemeUI(isDark);
       try { localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light'); } catch (e) {}
     }
+
+    function openGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('guide-close-btn').focus();
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('guide-modal');
+        if (modal && !modal.classList.contains('hidden')) closeGuideModal();
+      }
+    });
 
     function toggleAutoNext(val) {
       autoNextEnabled = val;
@@ -1099,14 +1255,24 @@
       const counts = {};
       categories.forEach(c => { counts[c] = QUESTIONS.filter(q => q.category === c).length; });
 
-      let html = `<option value="all">全部題庫 (${QUESTIONS.length}題)</option>`;
+      const actCats = categories.filter(c => !c.startsWith('RRP'));
+      const rrpCats = categories.filter(c => c.startsWith('RRP'));
+
+      let html = `<optgroup label="總覽模式">`;
+      html += `<option value="all">全部題庫 (${QUESTIONS.length}題)</option>`;
       html += `<option value="活動全部">僅練活動規範 (${QUESTIONS.filter(q => !q.category.startsWith('RRP')).length}題)</option>`;
       html += `<option value="RRP全部">僅練 RRP 價格 (${QUESTIONS.filter(q => q.category.startsWith('RRP')).length}題)</option>`;
-      categories.forEach(c => {
-        html += `<option value="${c}">${c} (${counts[c]}題)</option>`;
-      });
       if (currentFilter === 'top5') html += `<option value="top5">全店易錯 TOP 5</option>`;
       if (currentFilter === 'examWrong') html += `<option value="examWrong">本輪模擬考錯題訂正</option>`;
+      html += `</optgroup>`;
+
+      html += `<optgroup label="11月活動規範">`;
+      actCats.forEach(c => { html += `<option value="${c}">${c} (${counts[c]}題)</option>`; });
+      html += `</optgroup>`;
+
+      html += `<optgroup label="RRP 建議售價">`;
+      rrpCats.forEach(c => { html += `<option value="${c}">${c} (${counts[c]}題)</option>`; });
+      html += `</optgroup>`;
 
       select.innerHTML = html;
       select.value = ['隨機10題', 'mistakes'].includes(currentFilter) ? 'all' : currentFilter;
