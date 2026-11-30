@@ -1266,7 +1266,7 @@
       if (currentFilter === 'examWrong') html += `<option value="examWrong">本輪模擬考錯題訂正</option>`;
       html += `</optgroup>`;
 
-      html += `<optgroup label="11月活動規範">`;
+      html += `<optgroup label="12月活動與星級禮遇">`;
       actCats.forEach(c => { html += `<option value="${c}">${c} (${counts[c]}題)</option>`; });
       html += `</optgroup>`;
 
@@ -1481,7 +1481,7 @@
       const rrpPool = QUESTIONS.filter(q => q.category.startsWith('RRP'));
 
       const pickStacking = shuffleArray(stackingPool).slice(0, 2);
-      const pickOtherAct = shuffleArray(otherActivityPool).slice(0, 4);
+      const pickOtherAct = shuffleArray(otherActivityPool).slice(0, 6);
       const pickRrp = shuffleArray(rrpPool).slice(0, Math.max(0, totalCount - pickStacking.length - pickOtherAct.length));
 
       return shuffleArray([...pickStacking, ...pickOtherAct, ...pickRrp]);
@@ -1609,7 +1609,7 @@
             <div class="issue-tag">分層配比模擬考</div>
             <h2 class="serif" style="margin:6px 0 10px 0;font-size:21px;">${APP_CONFIG.monthLabel}・正式模擬考（${count} 題）</h2>
             <p style="font-size:13.5px;color:var(--muted);max-width:500px;margin:0 auto 20px auto;">
-              採固定比例抽題（<strong>6 題活動與併用陷阱 ＋ 4 題 RRP 建議售價</strong>），選項順序隨機洗牌。交卷後自動記錄分數、答錯題號與耗時（滿 <strong class="mono">${passScore}</strong> 分即登上正向打卡牆）。
+              採固定比例抽題（<strong>8 題活動與星級禮遇（含併用陷阱）＋ 2 題 RRP 建議售價</strong>），選項順序隨機洗牌。交卷後自動記錄分數、答錯題號與耗時（滿 <strong class="mono">${passScore}</strong> 分即登上正向打卡牆）。
             </p>
             <div style="margin-bottom:20px;font-size:14.5px;">
               應考夥伴：${partnerName ? `<strong style="color:var(--primary)">${partnerName}</strong>` : `<span style="color:var(--status-err);font-weight:700;">請先於上方「夥伴名牌」選擇姓名</span>`}
@@ -1909,7 +1909,7 @@
 
     function renderMemoryCards() {
       const container = document.getElementById('view-cards');
-      const shortLabels = ['1. 併用口訣', '2. 穿戴切換', '3. 金額階梯', '4. 支付分期', '5. 時效限制', '6. 手機穿戴RRP', '7. 平板RRP'];
+      const shortLabels = ['1. 本月異動', '2. 併用口訣', '3. KOL與穿戴', '4. 星級禮遇', '5. 金額階梯', '6. 銀行與教育', '7. 手機穿戴RRP', '8. 平板RRP'];
       const bookmarkHtml = `
         <div class="bookmark-bar" role="navigation" aria-label="記憶卡章節書籤">
           <span style="font-size:12.5px;color:var(--muted);margin-right:4px;">章節書籤：</span>
