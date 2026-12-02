@@ -7,7 +7,7 @@ const APP_CONFIG = {
   announcementId: "202611020 / 202611017 / 202611018",
   period: "2026/12/01 - 2026/12/31",
   title: "SES 門市知識庫｜活動規範與售價測驗平台",
-  subtitle: "159題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
+  subtitle: "148題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
   examQuestionCount: 10,
   passScore: 100,
   gasWebAppUrl: "https://script.google.com/macros/s/AKfycbz5_qKFDfvuM9MovUpRkNUy13BorOc1ulAoWTOmxc5rMccVjJ3_mi3pqX73OrKwL-57Ag/exec"
@@ -33,7 +33,7 @@ const MEMORY_CARDS = [
       {
         heading: "<span class='m-tag m-tag-green'>本月新增 / 調整</span> 12月主打與新制",
         color: "var(--ok)",
-        body: "<ul><li>獨家買就送 (12/1-12/31)：買 <b>S26 Ultra</b> 送原廠透明保護殼</li><li>KOL 截圖現折：由 $1,000 升級為 <b>NT$2,000</b>（旗艦不含 S26 FE）</li><li>加購優惠：全月統一 <b>9折</b>；加購「主機」12 月起改為 <b>可與 Members 併用</b></li><li>聖誕加碼 (12/17-12/31)：單購 Watch8 Classic / Buds4 Pro / Buds4 / Buds3 FE <b>85折</b></li><li>7-11 ibon 平板舊換新：Tab S12U 折 $3,000 / S12+ 折 $2,000；舊換新清單新增 <b>Google Pixel</b></li><li>分期零利率：新增 <b>30期</b>（24/30 期與百貨疊加限 Z Fold8 系列、Z Flip8、TriFold）</li></ul>"
+        body: "<ul><li>獨家買就送 (12/1-12/31)：買 <b>S26 Ultra</b> 送原廠透明保護殼</li><li>KOL 截圖現折：由 $1,000 升級為 <b>NT$2,000</b>（旗艦不含 S26 FE）</li><li>加購優惠：全月統一 <b>9折</b>；加購「主機」12 月起改為 <b>可與 Members 併用</b></li><li>聖誕加碼 (12/17-12/31)：單購 Watch8 Classic / Buds4 Pro / Buds4 / Buds3 FE <b>85折</b></li><li>7-11 ibon 平板舊換新：Tab S12U 折 $3,000 / S12+ 折 $2,000；舊換新清單新增 <b>Google Pixel</b></li></ul>"
       }
     ]
   },
@@ -73,7 +73,7 @@ const MEMORY_CARDS = [
   },
   {
     badge: "卡片 4 / 8",
-    title: "SES 星級禮遇｜舊換新、延保與分期",
+    title: "SES 星級禮遇｜舊換新與延長保固",
     type: "grid",
     items: [
       {
@@ -82,9 +82,9 @@ const MEMORY_CARDS = [
         body: "<ul><li><b>7-11 ibon 平板舊換新</b> (11/16-12/31，網站標示至12/25)：買 Tab S12U 折 $3,000、Tab S12+ 折 $2,000（不可與教育/舊換新加碼併用）</li><li>本月 APP 舊換新與 Bunnit 自助回收機 <b>無加碼優惠</b>；12月新增 <b>Google Pixel</b> 可換購</li><li><b>老客戶專案</b>：延保到期日 <b>14 天(含)前</b> 換購任一新機享專案回收價</li><li><b>多裝置交換</b>：不限裝置數，每支新機僅享 A(當月加碼) 與 B(專案加碼) 各一次</li></ul>"
       },
       {
-        heading: "<span class='m-tag m-tag-blue'>延保與分期</span> 30 天登錄・30 期零利率",
+        heading: "<span class='m-tag m-tag-blue'>延長保固</span> 30 天登錄・15 天開通計算",
         color: "var(--accent)",
-        body: "<ul><li><b>延保 1 年</b>：購機日起 <b>30 天內</b> 登錄；起始日為購機 15 天內首次開機連網日（逾 15 天以發票日計）；15 日內新品不良須先以原資訊登錄並於 30 天內變更</li><li><b>分期零利率補助</b>：3/6/9/12 期 2%，24/30 期 3%（限 Z Fold8 系列、Z Flip8、TriFold；Tab S11U 無 3-12 期）</li><li>百貨可疊加（12期 3%、24/30期 4.5%，<b>僅限上述三款摺疊機</b>，S26 系列 12 期維持 2%）；指定門市可用中租銀角零卡享 12 期零利率</li></ul>"
+        body: "<ul><li><b>延保 1 年</b>：購機日起 <b>30 天內</b> 登錄（補件時間另計）；起始日為購機 15 天內首次開機連網日（逾 15 天以發票日計）</li><li><b>15 日內新品不良</b>：須先以原始購機資訊完成登錄，並最晚於發票購買日起 30 天內申請變更產品資訊</li></ul>"
       }
     ]
   },
@@ -184,11 +184,7 @@ const CLOZE_ITEMS = [
     content: "買新機享 1 年延長保固須於購買日起 {{30}} 天內完成登錄；保固起始日為發票購買日起 {{15}} 天內首次開機連網日（逾時以發票日計）。老客戶於延保到期日 {{14}} 天(含)前換購任一新機享專案回收價。"
   },
   {
-    title: "7. SES 星級禮遇｜分期零利率與補助",
-    content: "12 月起新增 {{30}} 期零利率選項（限 Z Fold8 系列、Z Flip8、Galaxy TriFold）；3/6/9/12 期補助 {{2%}}、24/30 期補助 {{3%}}，百貨門市可再疊加（僅限上述三款摺疊機）；無信用卡顧客可使用 {{中租銀角零卡}} 享 12 期零利率。"
-  },
-  {
-    title: "8. 教育優惠・時效・星讚禮",
+    title: "7. 教育優惠・時效・星讚禮",
     content: "教育優惠為平板 {{9折}}、手錶 {{8折}}、Fit3 與耳機 {{7折}}，序號期限至領取 {{當月最後一日}} 23:59；星讚禮（好友/入會/生日/升級）於主機端可與買就送、KOL、聖誕加碼、Members 併用，但 {{不可}} 與教育優惠或加價購穿戴併用。"
   }
 ];
@@ -627,7 +623,7 @@ const QUESTIONS = [
   },
 
   // =========================================================================
-  // 三、SES 星級禮遇（12月 202611017，共 30 題）
+  // 三、SES 星級禮遇（12月 202611017，共 19 題）
   // =========================================================================
   {
     id: 54,
@@ -711,78 +707,6 @@ const QUESTIONS = [
   },
   {
     id: 64,
-    category: "星級禮遇｜分期零利率",
-    question: "12 月 SES 星級禮遇分期零利率方案中，新增了幾期的分期選項？",
-    options: ["30 期", "18 期", "36 期", "48 期"],
-    answer: 0,
-    explanation: "12 月星級禮遇分期零利率新增「30 期」選項。"
-  },
-  {
-    id: 65,
-    category: "星級禮遇｜分期零利率",
-    question: "新增的「24 期／30 期零利率」目前僅限購買哪些指定機型適用？",
-    options: ["Z Fold8 系列、Z Flip8、Galaxy TriFold", "S26 Ultra、S26+、Z Fold8 Ultra", "所有手機與 Tab S12 Ultra", "僅限 Galaxy TriFold"],
-    answer: 0,
-    explanation: "24 期與 30 期零利率僅限 Z Fold8 Series、Z Flip8 及 Galaxy TriFold。"
-  },
-  {
-    id: 66,
-    category: "星級禮遇｜分期零利率",
-    question: "智慧館「分期零利率補助」標準中，全門市適用的固定補助（3/6/9/12 期與 24/30 期）比例分別為何？",
-    options: ["3/6/9/12 期補助 2% ／ 24/30 期補助 3%", "3/6/9/12 期補助 1.5% ／ 24/30 期補助 2.5%", "3/6/9/12 期補助 3% ／ 24/30 期補助 4.5%", "全期數統一補助 2%"],
-    answer: 0,
-    explanation: "分期補助：3/6/9/12 期 2%，24/30 期 3%。"
-  },
-  {
-    id: 67,
-    category: "星級禮遇｜分期零利率",
-    question: "「百貨門市」針對指定摺疊機（Z Fold8 系列、Z Flip8、Galaxy TriFold）疊加補助後，12 期與 24/30 期的總補助比例分別可達多少？",
-    options: ["12 期共 3%、24/30 期共 4.5%", "12 期共 2.5%、24/30 期共 4%", "12 期共 4%、24/30 期共 6%", "百貨門市不提供任何補助"],
-    answer: 0,
-    explanation: "依星級禮遇分期補助表，僅 Z Fold8 系列、Z Flip8、Galaxy TriFold 適用百貨門市疊加補助：12 期共 3%（2%+1%），24/30 期共 4.5%（3%+1.5%）。"
-  },
-  {
-    id: 68,
-    category: "星級禮遇｜分期零利率",
-    question: "下列哪一款平板目前在分期零利率表上「3～12 期」標示為 X（不適用分期零利率補助）？",
-    options: ["Tab S11 Ultra", "Tab S12 Ultra", "Tab S12+", "Tab S11"],
-    answer: 0,
-    explanation: "12 月星級禮遇規範中，Tab S11 Ultra 的 3～12 期為 X。"
-  },
-  {
-    id: 69,
-    category: "星級禮遇｜分期零利率",
-    question: "沒有信用卡的顧客想辦理「12 期零利率」，在指定適用門市可使用哪一項無卡分期工具？",
-    options: ["中租銀角零卡", "LINE Pay 單筆付款", "街口支付", "Apple Pay"],
-    answer: 0,
-    explanation: "中租銀角零卡提供無信用卡顧客享 12 期零利率。"
-  },
-  {
-    id: 70,
-    category: "星級禮遇｜分期零利率",
-    question: "下列哪一組皆屬於星級禮遇規範中的「合格付款方式」？",
-    options: ["信用卡(須分期)、Happy Go Pay、skm Pay、中租銀角零卡、Samsung Finance+", "現金、轉帳、LINE Pay、悠遊付", "信用卡一次付清、台灣 Pay、全支付", "信用卡(一次付清)、Apple Pay、LINE Pay、中租銀角零卡"],
-    answer: 0,
-    explanation: "合格付款方式包含：信用卡(須分期)、Happy Go Pay、skm Pay、中租銀角零卡、Samsung Finance+。"
-  },
-  {
-    id: 71,
-    category: "星級禮遇｜綜合",
-    question: "百貨門市於 12/1 銷售 Z Fold8 並辦理 30 期零利率，包含固定補助與百貨疊加後，總補助比例為多少？",
-    options: ["4.5%", "3%", "2%", "3.5%"],
-    answer: 0,
-    explanation: "Z Fold8 適用 30 期零利率與百貨疊加，固定補助 3% ＋ 百貨疊加 1.5% ＝ 共 4.5%。"
-  },
-  {
-    id: 72,
-    category: "星級禮遇｜綜合",
-    question: "百貨門市於 12/5 銷售「Galaxy S26 Ultra」並以信用卡分 12 期結帳，依 12 月星級禮遇分期補助表，該筆分期補助比例為多少？",
-    options: ["2%", "3%", "4.5%", "0%"],
-    answer: 0,
-    explanation: "依 12 月星級禮遇分期補助表，百貨門市額外疊加補助（12 期 +1%、24/30 期 +1.5%）僅限 Z Fold8 系列、Z Flip8、Galaxy TriFold；Galaxy S26 系列（含 S26 Ultra）僅適用全門市 12 期 2% 補助。"
-  },
-  {
-    id: 73,
     category: "星級禮遇｜綜合",
     question: "顧客於 12/20 透過 7-11 ibon 寄出舊平板，取得 Tab S12+ 換購折價券 $2,000，若他同時具有學生身分，能再打教育優惠 9 折嗎？",
     options: ["不能，7-11 ibon 舊換新不可與教育／校園優惠併用", "可以，先 9 折再折 $2,000", "可以，先折 $2,000 再 9 折", "僅 Tab S12 Ultra 可併用"],
@@ -790,7 +714,7 @@ const QUESTIONS = [
     explanation: "7-11 ibon 平板舊換新不可與「舊換新加碼／BUNNIT／教育／校園」併用。"
   },
   {
-    id: 74,
+    id: 65,
     category: "星級禮遇｜綜合",
     question: "顧客持符合 12 月可回收清單的「Google Pixel 手機」與「Galaxy 平板」各 1 台，想同時舊換新折抵 1 支 S26 Ultra，是否符合 12 月規則？",
     options: ["符合，12 月新增 Google Pixel 可換購，且多裝置交換不限台數", "不符合，Google Pixel 尚未納入回收名單", "不符合，平板與手機不可混搭換購", "最多只能折抵 1 台舊機"],
@@ -798,7 +722,7 @@ const QUESTIONS = [
     explanation: "12 月可換購清單加入 Google Pixel 手機，且多裝置交換不限裝置數量。"
   },
   {
-    id: 75,
+    id: 66,
     category: "星級禮遇｜綜合",
     question: "老客戶當初在智慧館購買 S24 Ultra 並完成延保登錄（延保至 2026/12/31 到期），他最晚必須在哪一天之前來換購新機才享有「老客戶專案回收價」？",
     options: ["2026/12/17（含）前", "2026/12/31 當天", "2026/12/01 前", "2026/12/24 前"],
@@ -806,7 +730,7 @@ const QUESTIONS = [
     explanation: "老客戶專案需於「延長保固到期日 14 天（含）前」換購任一新機。"
   },
   {
-    id: 76,
+    id: 67,
     category: "星級禮遇｜綜合",
     question: "顧客 12/1 購買 S26 Ultra，直到 12/20 才首次開機連網，請問他的「延長保固」起始日應從哪一天起算？",
     options: ["12/1（發票購買日）", "12/20（首次開機連網日）", "12/31（當月底）", "喪失延長保固資格"],
@@ -814,7 +738,7 @@ const QUESTIONS = [
     explanation: "保固起始日為發票購買日起「15 天內」首次開機連網日；逾 15 天則以「發票日」計。"
   },
   {
-    id: 77,
+    id: 68,
     category: "星級禮遇｜綜合",
     question: "顧客於 12/1 購買 S26 Ultra 並於 12/5 首次開機連網，且在 12/25 完成延長保固登錄，則其「延長保固起始日」應從哪一天起算？",
     options: ["12/5（首次開機連網日）", "12/1（發票購買日）", "12/25（完成登錄日）", "2027/1/1（次月一日）"],
@@ -822,7 +746,7 @@ const QUESTIONS = [
     explanation: "12/5 在發票日起 15 天內首次連網，且於 30 天內完成登錄，故以 12/5 起算。"
   },
   {
-    id: 78,
+    id: 69,
     category: "星級禮遇｜綜合",
     question: "7-11 ibon 平板舊換新回收的舊裝置範圍包含哪些？",
     options: ["舊平板或舊筆電", "僅限三星品牌平板", "僅限 iPad 與三星平板", "所有手機、平板、手錶皆可"],
@@ -830,7 +754,7 @@ const QUESTIONS = [
     explanation: "7-11 ibon 平板舊換新為寄件回收「舊平板或筆電」。"
   },
   {
-    id: 79,
+    id: 70,
     category: "星級禮遇｜綜合",
     question: "7-11 ibon 平板舊換新活動網頁雖標示購機至 12/25，但實際延長至哪一天？",
     options: ["2026/12/31", "2027/01/15", "2026/12/28", "無延長，12/25 準時結束"],
@@ -838,15 +762,7 @@ const QUESTIONS = [
     explanation: "12 月星級禮遇公告指出：網站標示至 12/25，實際使用延長至 12/31。"
   },
   {
-    id: 80,
-    category: "星級禮遇｜綜合",
-    question: "顧客使用信用卡「一次付清」而非分期付款，是否符合星級禮遇分期零利率的合格付款方式？",
-    options: ["不符合，信用卡「須分期」才屬於合格付款方式", "符合，只要是信用卡即可", "僅 3 萬元以下一次付清符合", "僅百貨門市一次付清符合"],
-    answer: 0,
-    explanation: "星級禮遇規範明確註明合格付款方式為「信用卡（須分期）」、Happy Go Pay、skm Pay、中租銀角零卡、Samsung Finance+。"
-  },
-  {
-    id: 81,
+    id: 71,
     category: "星級禮遇｜綜合",
     question: "顧客購買 Tab S12 Ultra（$46,490）欲使用「7-11 ibon 舊換新折 $3,000」，同時他有 2 組序號，能否一起折 $6,000？",
     options: ["不能，每筆交易限用一組", "可以，最多兩組", "可以，不限組數折到 0 元", "僅限 S12 Ultra 鍵盤組可用兩組"],
@@ -854,27 +770,19 @@ const QUESTIONS = [
     explanation: "7-11 ibon 平板舊換新每筆限用一組序號。"
   },
   {
-    id: 82,
+    id: 72,
     category: "星級禮遇｜綜合",
     question: "（制度規則題）雖然 12 月 APP 舊換新無提供加碼優惠，但依星級禮遇「多裝置交換」通用規則，若於有加碼活動月份，顧客拿 3 台舊手機換購 1 支新機時，當月加碼（A）與專案加碼（B）最多可領幾次？",
     options: ["每支新機 A 與 B 各僅加碼一次", "每台舊機各加碼一次（共 3 次）", "僅能擇 A 或 B 其中之一", "最多兩台舊機可領加碼（共 2 次）"],
     answer: 0,
     explanation: "星級禮遇「多裝置交換」通用規則為：不限舊裝置數量，但每支新機的 A（當月舊換新加碼）與 B（專案加碼）各僅加碼一次，最高折抵至零元為止。（註：12 月份 APP 舊換新及 Bunnit 自助回收機無換購加碼優惠，本題測驗通用制度規範。）"
   },
-  {
-    id: 83,
-    category: "星級禮遇｜綜合",
-    question: "顧客使用「skm Pay」或「Happy Go Pay」在百貨智慧館分期付款，是否符合星級禮遇的合格付款方式？",
-    options: ["符合，兩者皆在合格付款方式名單內", "不符合，僅限實體信用卡", "僅 skm Pay 符合", "僅 Happy Go Pay 符合"],
-    answer: 0,
-    explanation: "Happy Go Pay 與 skm Pay 皆屬於星級禮遇列明之合格付款方式。"
-  },
 
   // =========================================================================
-  // 四、12月綜合情境與實務計算（16 題，活動與星級禮遇共 99 題）
+  // 四、12月綜合情境與實務計算（16 題，活動與星級禮遇共 88 題）
   // =========================================================================
   {
-    id: 84,
+    id: 73,
     category: "情境實務試算",
     question: "顧客於 12/20 購買 S26 Ultra (12+512G, $55,900)，並出示 KOL 留言截圖與星讚禮生日禮（銀星 $500），門市現場折抵後金額為多少？",
     options: ["$53,400", "$53,900", "$54,400", "$55,400"],
@@ -882,7 +790,7 @@ const QUESTIONS = [
     explanation: "S26 Ultra 可併用 KOL 現折 $2,000 與星讚禮銀星生日禮 $500：$55,900 - $2,000 - $500 = $53,400（另可獲贈原廠透明保護殼）。"
   },
   {
-    id: 85,
+    id: 74,
     category: "情境實務試算",
     question: "顧客於 12/22 想單買「Buds4 Pro（$7,490）」，手上有「Samsung Members $1,000」與「聖誕加碼 85 折」，請問哪一種方案對顧客最划算？",
     options: ["聖誕加碼 85 折（實付約 $6,367），且兩者不可併用", "Samsung Members 折 $1,000（實付 $6,490），比 85 折更划算", "兩者疊加實付 $5,367", "加價購 9 折（$6,741）最划算"],
@@ -890,7 +798,7 @@ const QUESTIONS = [
     explanation: "聖誕加碼 85 折與 Members 不可併用。Buds4 Pro 85 折為 $7,490 × 0.85 = $6,366.5（約 $6,367），優於 Members 折 $1,000（$6,490）。"
   },
   {
-    id: 86,
+    id: 75,
     category: "情境實務試算",
     question: "顧客於 12/22 單買「Watch8 Classic BT（$16,990）」，手上有「Samsung Members $5,000」與「聖誕加碼 85 折」，哪一種方案最划算？",
     options: ["Samsung Members 折 $5,000（實付 $11,990），優於 85 折的 $14,442", "聖誕加碼 85 折（實付 $14,442）", "兩者可併用，實付 $9,442", "教育優惠 8 折再折 $5,000"],
@@ -898,7 +806,7 @@ const QUESTIONS = [
     explanation: "Watch8 Classic 85 折僅省 $2,549（實付 $14,442），而 Members 直折 $5,000（實付 $11,990），且兩者不可併用，故用 Members 最划算！"
   },
   {
-    id: 87,
+    id: 76,
     category: "情境實務試算",
     question: "顧客於 12/18 單買「Buds3 FE（$3,990）」，比較「聖誕加碼 85 折」與「Samsung Members $500」，哪個更便宜？",
     options: ["聖誕加碼 85 折（實付 $3,392，省 $598）", "Members 折 $500（實付 $3,490）", "兩者金額完全相同", "兩者可併用實付 $2,892"],
@@ -906,7 +814,7 @@ const QUESTIONS = [
     explanation: "Buds3 FE 85 折為 $3,990 × 0.85 = $3,391.5（省 $598.5），優於 Members 折 $500（$3,490）。"
   },
   {
-    id: 88,
+    id: 77,
     category: "情境實務試算",
     question: "顧客以「教育優惠」購買 Watch9 BT 44mm（$13,900）與 Buds4（$5,190），不搭其他任何活動，總價為多少？",
     options: ["$14,753", "$16,227", "$15,272", "$17,181"],
@@ -914,7 +822,7 @@ const QUESTIONS = [
     explanation: "教育優惠手錶 8 折（13,900×0.8 = 11,120）、耳機 7 折（5,190×0.7 = 3,633），合計 $14,753。"
   },
   {
-    id: 89,
+    id: 78,
     category: "情境實務試算",
     question: "顧客於 12/10 購買 S26（256G, $33,900）並加價購「Buds4 Pro（原價 $7,490）」享 9 折，請問耳機加購價為多少？",
     options: ["$6,741", "$6,367", "$6,490", "$5,992"],
@@ -922,7 +830,7 @@ const QUESTIONS = [
     explanation: "12 月加價購全月統一 9 折：$7,490 × 0.9 = $6,741。"
   },
   {
-    id: 90,
+    id: 79,
     category: "情境實務試算",
     question: "顧客在 12/20 買 S26（$33,900），同時也想帶一組 Watch8 Classic BT（$16,990），店員應建議他「加價購 9 折」還是讓手錶走「聖誕加碼 85 折」？",
     options: ["讓手錶單購走聖誕加碼 85 折（約 $14,442），比加價購 9 折（$15,291）更省", "一律走加價購 9 折最划算", "加價購 9 折可再疊加 85 折", "手錶不適用聖誕加碼"],
@@ -930,7 +838,7 @@ const QUESTIONS = [
     explanation: "12/17-12/31 期間 Watch8 Classic 聖誕 85 折（$14,442）比加價購 9 折（$15,291）便宜；若有 Members $5,000 折抵（$11,990）更省。"
   },
   {
-    id: 91,
+    id: 80,
     category: "情境實務試算",
     question: "顧客於 12/15 購買「Tab S12 Ultra Wi-Fi 512G（$52,490）」，使用「7-11 ibon 平板舊換新折 $3,000」並搭配「星讚禮金星生日禮 $1,000」，請問現場折抵後金額為多少？",
     options: ["$48,490", "$49,490", "$45,990", "$47,241"],
@@ -938,7 +846,7 @@ const QUESTIONS = [
     explanation: "7-11 ibon 舊換新（$3,000）與星讚禮金星生日禮（$1,000）折抵：$52,490 - $3,000 - $1,000 = $48,490。"
   },
   {
-    id: 92,
+    id: 81,
     category: "情境實務試算",
     question: "顧客在百貨門市刷「星展銀行」分期購買 Z Flip8，是否符合「$490 加購 45W 快充旅充頭」活動資格？",
     options: ["符合，星展與永豐分期配件加購為全台智慧館（含百貨）適用", "不符合，該加購活動不適用百貨門市", "不符合，Z Flip8 不在適用機型名單內", "須單筆消費滿 $50,000 才可加購"],
@@ -946,7 +854,7 @@ const QUESTIONS = [
     explanation: "銀行分期加購配件（星展 45W 旅充頭 $490 / 永豐 25W 行動電源 $399）為「全台智慧館」適用，Z8 系列符合資格。"
   },
   {
-    id: 93,
+    id: 82,
     category: "情境實務試算",
     question: "顧客在 12/5 拿到「教育優惠序號」，預計 1/2 再來門市買平板，請問序號還有效嗎？",
     options: ["無效，序號期限至領取當月最後一日（12/31）23:59 止", "有效，可保留 30 天至 1/4", "有效，全學期皆可使用", "可申請延長至 1/15"],
@@ -954,7 +862,7 @@ const QUESTIONS = [
     explanation: "教育優惠序號期限為領取「當月最後一日 23:59 止」，跨月即失效。"
   },
   {
-    id: 94,
+    id: 83,
     category: "情境實務試算",
     question: "台大學生拿一般教育優惠序號來門市要買 Tab S12+，店員應如何提醒？",
     options: ["台大屬於 6 所指定校園之一，僅能申請「校園序號」", "一般教育序號與校園序號皆可通用", "台大生改用 KOL 折價即可", "台大生可同時併用教育與校園序號"],
@@ -962,7 +870,7 @@ const QUESTIONS = [
     explanation: "台大、台科大、台師大、成大、高科大、南臺科大這 6 校僅能申請校園序號。"
   },
   {
-    id: 95,
+    id: 84,
     category: "情境實務試算",
     question: "顧客從 iPhone 跳槽，12/10 在智慧館購買 S26 Ultra，當場取得跨系統 LINE 移轉序號，他最晚要在哪一天前完成兌換？",
     options: ["2026/12/20 前", "2026/12/31 前", "2027/01/09 前", "2026/12/17 前"],
@@ -970,7 +878,7 @@ const QUESTIONS = [
     explanation: "跨系統 LINE 移轉序號規定於「獲得後 10 天內」兌換。"
   },
   {
-    id: 96,
+    id: 85,
     category: "情境實務試算",
     question: "顧客 12/1 購買 Tab S12+ Wi-Fi 256G（$39,490），使用「Samsung Members 折 $2,500」與「星讚禮入會禮 $300」，現場實付多少？還能拿多角度書本式保護套嗎？",
     options: ["實付 $36,690，且仍可獲得多角度書本式保護套", "實付 $36,690，但用 Members 就沒有保護套", "實付 $36,990，Members 與星讚禮不可併用", "Tab S12+ Wi-Fi 不適用 Members"],
@@ -978,7 +886,7 @@ const QUESTIONS = [
     explanation: "Members ($2,500) 與星讚禮 ($300) 可併用：$39,490 - $2,500 - $300 = $36,690，且 Tab S12+ 購機贈保護套與軟體訂閱禮不受影響。"
   },
   {
-    id: 97,
+    id: 86,
     category: "情境實務試算",
     question: "顧客購買「Watch Ultra2（$22,900）」，12/20 單買可享聖誕加碼 85 折嗎？若改用 Samsung Members 可折多少？",
     options: ["不可享聖誕 85 折（不在名單內）；用 Members 可折 $4,000（實付 $18,900）", "可享聖誕 85 折；Members 折 $5,000", "不可享聖誕 85 折；Members 折 $3,000", "兩者皆可且可併用"],
@@ -986,7 +894,7 @@ const QUESTIONS = [
     explanation: "Watch Ultra2 不在聖誕 85 折名單（僅 W8C、Buds4 Pro、Buds4、Buds3 FE），但單購可使用 Members 折 $4,000。"
   },
   {
-    id: 98,
+    id: 87,
     category: "情境實務試算",
     question: "顧客想買「Watch9 LTE 44mm（$15,900）」，於 12/20 同時單購 Buds4（$5,190），兩件各自的最佳單品方案為何？",
     options: ["Watch9 用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）", "Watch9 與 Buds4 一起走聖誕 85 折", "買 Watch9 加價購 Buds4 打 9 折（$4,671）最便宜", "兩者皆用教育優惠"],
@@ -994,7 +902,7 @@ const QUESTIONS = [
     explanation: "Watch9 不在聖誕 85 折內，單購用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）比聖誕 85 折（$4,412）和加價購 9 折（$4,671）更便宜！"
   },
   {
-    id: 99,
+    id: 88,
     category: "情境實務試算",
     question: "門市銷售「2026 Galaxy 教育優惠」訂單後，最晚須於幾天內回填線上表單並上傳實體學生證／教職員證正本與領取序號信件照片？",
     options: ["7 日內", "14 日內", "30 日內", "當月月底前"],
@@ -1007,7 +915,7 @@ const QUESTIONS = [
   // 已維持排除：Xcover6 pro (6+128G)、Tab A11 LTE/Wifi (4+64G)、S25 Ultra (12+256G)、S25 (12+256GB)、Watch8 系列
   // =========================================================================
   {
-    id: 100,
+    id: 89,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 Ultra (16+1TB) 的建議售價為多少？",
     options: ["$67,900", "$65,900", "$69,900", "$63,900"],
@@ -1015,7 +923,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 Ultra (16+1TB) 建議售價為 $67,900。"
   },
   {
-    id: 101,
+    id: 90,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 Ultra (12+512G) 的建議售價為多少？",
     options: ["$55,900", "$53,900", "$57,900", "$49,900"],
@@ -1023,7 +931,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 Ultra (12+512G) 建議售價為 $55,900。"
   },
   {
-    id: 102,
+    id: 91,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 Ultra (12+256G) 的建議售價為多少？",
     options: ["$49,900", "$47,900", "$51,900", "$48,900"],
@@ -1031,7 +939,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 Ultra (12+256G) 建議售價為 $49,900。"
   },
   {
-    id: 103,
+    id: 92,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26+ (12+512G) 的建議售價為多少？",
     options: ["$48,900", "$46,900", "$49,900", "$42,900"],
@@ -1039,7 +947,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26+ (12+512G) 建議售價為 $48,900。"
   },
   {
-    id: 104,
+    id: 93,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26+ (12+256G) 的建議售價為多少？",
     options: ["$42,900", "$40,900", "$44,900", "$39,900"],
@@ -1047,7 +955,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26+ (12+256G) 建議售價為 $42,900。"
   },
   {
-    id: 105,
+    id: 94,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 (12+512G) 的建議售價為多少？",
     options: ["$39,900", "$37,900", "$42,900", "$33,900"],
@@ -1055,7 +963,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 (12+512G) 建議售價為 $39,900。"
   },
   {
-    id: 106,
+    id: 95,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 (12+256G) 的建議售價為多少？",
     options: ["$33,900", "$31,900", "$35,900", "$29,900"],
@@ -1063,7 +971,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 (12+256G) 建議售價為 $33,900。"
   },
   {
-    id: 107,
+    id: 96,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy S26 FE (8+256G) 的建議售價為多少？",
     options: ["$25,900", "$23,900", "$27,900", "$24,990"],
@@ -1071,7 +979,7 @@ const QUESTIONS = [
     explanation: "Galaxy S26 FE (8+256G) 建議售價為 $25,900。"
   },
   {
-    id: 108,
+    id: 97,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Fold8 Ultra (16+1TB) 的建議售價為多少？",
     options: ["$83,900", "$79,900", "$85,900", "$71,900"],
@@ -1079,7 +987,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Fold8 Ultra (16+1TB) 建議售價為 $83,900。"
   },
   {
-    id: 109,
+    id: 98,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Fold8 Ultra (12+512G) 的建議售價為多少？",
     options: ["$71,900", "$69,900", "$73,900", "$65,900"],
@@ -1087,7 +995,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Fold8 Ultra (12+512G) 建議售價為 $71,900。"
   },
   {
-    id: 110,
+    id: 99,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Fold8 Ultra (12+256G) 的建議售價為多少？",
     options: ["$65,900", "$63,900", "$67,900", "$59,900"],
@@ -1095,7 +1003,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Fold8 Ultra (12+256G) 建議售價為 $65,900。"
   },
   {
-    id: 111,
+    id: 100,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Fold8 (12+512G) 的建議售價為多少？",
     options: ["$65,900", "$63,900", "$67,900", "$59,900"],
@@ -1103,7 +1011,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Fold8 (12+512G) 建議售價為 $65,900。"
   },
   {
-    id: 112,
+    id: 101,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Fold8 (12+256G) 的建議售價為多少？",
     options: ["$59,900", "$57,900", "$61,900", "$65,900"],
@@ -1111,7 +1019,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Fold8 (12+256G) 建議售價為 $59,900。"
   },
   {
-    id: 113,
+    id: 102,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Flip8 (12+512G) 的建議售價為多少？",
     options: ["$44,900", "$42,900", "$46,900", "$38,900"],
@@ -1119,7 +1027,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Flip8 (12+512G) 建議售價為 $44,900。"
   },
   {
-    id: 114,
+    id: 103,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy Z Flip8 (12+256G) 的建議售價為多少？",
     options: ["$38,900", "$36,900", "$40,900", "$44,900"],
@@ -1127,7 +1035,7 @@ const QUESTIONS = [
     explanation: "Galaxy Z Flip8 (12+256G) 建議售價為 $38,900。"
   },
   {
-    id: 115,
+    id: 104,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A57 5G (12+512G) 的建議售價為多少？",
     options: ["$26,990", "$24,990", "$22,490", "$28,990"],
@@ -1135,7 +1043,7 @@ const QUESTIONS = [
     explanation: "Galaxy A57 5G (12+512G) 建議售價為 $26,990。"
   },
   {
-    id: 116,
+    id: 105,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A57 5G (12+256G) 的建議售價為多少？",
     options: ["$22,490", "$20,990", "$19,990", "$24,490"],
@@ -1143,7 +1051,7 @@ const QUESTIONS = [
     explanation: "Galaxy A57 5G (12+256G) 建議售價為 $22,490。"
   },
   {
-    id: 117,
+    id: 106,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A57 5G (8+256G) 的建議售價為多少？",
     options: ["$19,990", "$18,490", "$21,990", "$22,490"],
@@ -1151,7 +1059,7 @@ const QUESTIONS = [
     explanation: "Galaxy A57 5G (8+256G) 建議售價為 $19,990。"
   },
   {
-    id: 118,
+    id: 107,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A37 5G (8+256G) 的建議售價為多少？",
     options: ["$18,490", "$16,990", "$19,990", "$17,490"],
@@ -1159,7 +1067,7 @@ const QUESTIONS = [
     explanation: "Galaxy A37 5G (8+256G) 建議售價為 $18,490。"
   },
   {
-    id: 119,
+    id: 108,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A37 5G (8+128G) 的建議售價為多少？",
     options: ["$16,990", "$15,490", "$18,490", "$14,990"],
@@ -1167,7 +1075,7 @@ const QUESTIONS = [
     explanation: "Galaxy A37 5G (8+128G) 建議售價為 $16,990。"
   },
   {
-    id: 120,
+    id: 109,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A27 5G (8+256G) 的建議售價為多少？",
     options: ["$14,990", "$13,490", "$16,990", "$15,990"],
@@ -1175,7 +1083,7 @@ const QUESTIONS = [
     explanation: "Galaxy A27 5G (8+256G) 建議售價為 $14,990。"
   },
   {
-    id: 121,
+    id: 110,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A27 5G (8+128G) 的建議售價為多少？",
     options: ["$13,490", "$11,990", "$14,990", "$12,490"],
@@ -1183,7 +1091,7 @@ const QUESTIONS = [
     explanation: "Galaxy A27 5G (8+128G) 建議售價為 $13,490。"
   },
   {
-    id: 122,
+    id: 111,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A17 5G (8+128G) 的建議售價為多少？",
     options: ["$11,490", "$10,490", "$12,490", "$13,490"],
@@ -1191,7 +1099,7 @@ const QUESTIONS = [
     explanation: "Galaxy A17 5G (8+128G) 建議售價為 $11,490。"
   },
   {
-    id: 123,
+    id: 112,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A17 5G (6+128G) 的建議售價為多少？",
     options: ["$10,490", "$9,490", "$11,490", "$8,990"],
@@ -1199,7 +1107,7 @@ const QUESTIONS = [
     explanation: "Galaxy A17 5G (6+128G) 建議售價為 $10,490。"
   },
   {
-    id: 124,
+    id: 113,
     category: "RRP｜手機",
     question: "【RRP 12月】Galaxy A07 5G (4+128G) 的建議售價為多少？",
     options: ["$8,090", "$7,490", "$8,990", "$9,090"],
@@ -1207,7 +1115,7 @@ const QUESTIONS = [
     explanation: "Galaxy A07 5G (4+128G) 建議售價為 $8,090。"
   },
   {
-    id: 125,
+    id: 114,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Watch Ultra2 的建議售價為多少？",
     options: ["$22,900", "$21,900", "$23,900", "$18,990"],
@@ -1215,7 +1123,7 @@ const QUESTIONS = [
     explanation: "Galaxy Watch Ultra2 建議售價為 $22,900。"
   },
   {
-    id: 126,
+    id: 115,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Watch9 LTE 44mm 的建議售價為多少？",
     options: ["$15,900", "$14,900", "$13,900", "$16,900"],
@@ -1223,7 +1131,7 @@ const QUESTIONS = [
     explanation: "Galaxy Watch9 LTE 44mm 建議售價為 $15,900。"
   },
   {
-    id: 127,
+    id: 116,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Watch9 BT 44mm 的建議售價為多少？",
     options: ["$13,900", "$12,900", "$14,900", "$15,900"],
@@ -1231,7 +1139,7 @@ const QUESTIONS = [
     explanation: "Galaxy Watch9 BT 44mm 建議售價為 $13,900。"
   },
   {
-    id: 128,
+    id: 117,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Watch9 LTE 40mm 的建議售價為多少？",
     options: ["$14,900", "$13,900", "$15,900", "$12,900"],
@@ -1239,7 +1147,7 @@ const QUESTIONS = [
     explanation: "Galaxy Watch9 LTE 40mm 建議售價為 $14,900。"
   },
   {
-    id: 129,
+    id: 118,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Watch9 BT 40mm 的建議售價為多少？",
     options: ["$12,900", "$11,900", "$13,900", "$14,900"],
@@ -1247,7 +1155,7 @@ const QUESTIONS = [
     explanation: "Galaxy Watch9 BT 40mm 建議售價為 $12,900。"
   },
   {
-    id: 130,
+    id: 119,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds4 Pro 的建議售價為多少？",
     options: ["$7,490", "$6,990", "$7,990", "$5,190"],
@@ -1255,7 +1163,7 @@ const QUESTIONS = [
     explanation: "Galaxy Buds4 Pro 建議售價為 $7,490。"
   },
   {
-    id: 131,
+    id: 120,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds4 的建議售價為多少？",
     options: ["$5,190", "$4,990", "$5,490", "$3,990"],
@@ -1263,7 +1171,7 @@ const QUESTIONS = [
     explanation: "Galaxy Buds4 建議售價為 $5,190。"
   },
   {
-    id: 132,
+    id: 121,
     category: "RRP｜穿戴",
     question: "【RRP 12月】Galaxy Buds3 FE 的建議售價為多少？",
     options: ["$3,990", "$3,490", "$4,490", "$2,990"],
@@ -1271,7 +1179,7 @@ const QUESTIONS = [
     explanation: "Galaxy Buds3 FE 建議售價為 $3,990。"
   },
   {
-    id: 133,
+    id: 122,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra 5G (512G) 的建議售價為多少？",
     options: ["$56,990", "$54,990", "$50,990", "$52,490"],
@@ -1279,7 +1187,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra 5G (512G) 建議售價為 $56,990。"
   },
   {
-    id: 134,
+    id: 123,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra 5G (256G) 的建議售價為多少？",
     options: ["$50,990", "$49,990", "$52,490", "$46,490"],
@@ -1287,7 +1195,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra 5G (256G) 建議售價為 $50,990。"
   },
   {
-    id: 135,
+    id: 124,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (1TB+KBD) 的建議售價為多少？",
     options: ["$67,590", "$65,590", "$69,590", "$55,590"],
@@ -1295,7 +1203,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (1TB+KBD) 建議售價為 $67,590。"
   },
   {
-    id: 136,
+    id: 125,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (512G+KBD) 的建議售價為多少？",
     options: ["$55,590", "$52,490", "$56,990", "$49,590"],
@@ -1303,7 +1211,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (512G+KBD) 建議售價為 $55,590。"
   },
   {
-    id: 137,
+    id: 126,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 單機 (512G) 的建議售價為多少？",
     options: ["$52,490", "$55,590", "$49,590", "$46,490"],
@@ -1311,7 +1219,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi 單機 (512G) 建議售價為 $52,490。"
   },
   {
-    id: 138,
+    id: 127,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 鍵盤組 (256G+KBD) 的建議售價為多少？",
     options: ["$49,590", "$46,490", "$50,990", "$52,490"],
@@ -1319,7 +1227,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi (256G+KBD) 建議售價為 $49,590。"
   },
   {
-    id: 139,
+    id: 128,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12 Ultra Wi-Fi 單機 (256G) 的建議售價為多少？",
     options: ["$46,490", "$49,590", "$43,990", "$45,490"],
@@ -1327,7 +1235,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12 Ultra Wi-Fi 單機 (256G) 建議售價為 $46,490。"
   },
   {
-    id: 140,
+    id: 129,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ 5G (512G) 的建議售價為多少？",
     options: ["$49,990", "$45,490", "$50,990", "$43,990"],
@@ -1335,7 +1243,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ 5G (512G) 建議售價為 $49,990。"
   },
   {
-    id: 141,
+    id: 130,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ 5G (256G) 的建議售價為多少？",
     options: ["$43,990", "$45,490", "$39,490", "$49,990"],
@@ -1343,7 +1251,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ 5G (256G) 建議售價為 $43,990。"
   },
   {
-    id: 142,
+    id: 131,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ Wi-Fi (512G) 的建議售價為多少？",
     options: ["$45,490", "$43,990", "$49,990", "$39,490"],
@@ -1351,7 +1259,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ Wi-Fi (512G) 建議售價為 $45,490。"
   },
   {
-    id: 143,
+    id: 132,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S12+ Wi-Fi (256G) 的建議售價為多少？",
     options: ["$39,490", "$43,990", "$34,990", "$41,490"],
@@ -1359,7 +1267,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S12+ Wi-Fi (256G) 建議售價為 $39,490。"
   },
   {
-    id: 144,
+    id: 133,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 5G (256G) 的建議售價為多少？",
     options: ["$39,990", "$36,990", "$34,990", "$41,990"],
@@ -1367,7 +1275,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 5G (256G) 建議售價為 $39,990。"
   },
   {
-    id: 145,
+    id: 134,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 5G (128G) 的建議售價為多少？",
     options: ["$36,990", "$39,990", "$34,990", "$31,990"],
@@ -1375,7 +1283,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 5G (128G) 建議售價為 $36,990。"
   },
   {
-    id: 146,
+    id: 135,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 Wi-Fi (256G) 的建議售價為多少？",
     options: ["$34,990", "$31,990", "$36,990", "$39,990"],
@@ -1383,7 +1291,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 Wi-Fi (256G) 建議售價為 $34,990。"
   },
   {
-    id: 147,
+    id: 136,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S11 Wi-Fi (128G) 的建議售價為多少？",
     options: ["$31,990", "$34,990", "$29,990", "$36,990"],
@@ -1391,7 +1299,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S11 Wi-Fi (128G) 建議售價為 $31,990。"
   },
   {
-    id: 148,
+    id: 137,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ 5G (8+128G) 的建議售價為多少？",
     options: ["$26,490", "$27,490", "$23,490", "$24,490"],
@@ -1399,7 +1307,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ 5G (8+128G) 建議售價為 $26,490。"
   },
   {
-    id: 149,
+    id: 138,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ Wi-Fi (12+256G) 的建議售價為多少？",
     options: ["$27,490", "$26,490", "$23,490", "$28,490"],
@@ -1407,7 +1315,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ Wi-Fi (12+256G) 建議售價為 $27,490。"
   },
   {
-    id: 150,
+    id: 139,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE+ Wi-Fi (8+128G) 的建議售價為多少？",
     options: ["$23,490", "$26,490", "$21,490", "$20,490"],
@@ -1415,7 +1323,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE+ Wi-Fi (8+128G) 建議售價為 $23,490。"
   },
   {
-    id: 151,
+    id: 140,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE 5G (8+128G) 的建議售價為多少？",
     options: ["$20,490", "$21,490", "$17,490", "$23,490"],
@@ -1423,7 +1331,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE 5G (8+128G) 建議售價為 $20,490。"
   },
   {
-    id: 152,
+    id: 141,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE Wi-Fi (12+256G) 的建議售價為多少？",
     options: ["$21,490", "$20,490", "$17,490", "$23,490"],
@@ -1431,7 +1339,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE Wi-Fi (12+256G) 建議售價為 $21,490。"
   },
   {
-    id: 153,
+    id: 142,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 FE Wi-Fi (8+128G) 的建議售價為多少？",
     options: ["$17,490", "$16,490", "$20,490", "$15,490"],
@@ -1439,7 +1347,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 FE Wi-Fi (8+128G) 建議售價為 $17,490。"
   },
   {
-    id: 154,
+    id: 143,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite 5G (6+128G) 的建議售價為多少？",
     options: ["$15,490", "$16,490", "$13,490", "$17,490"],
@@ -1447,7 +1355,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite 5G (6+128G) 建議售價為 $15,490。"
   },
   {
-    id: 155,
+    id: 144,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite Wi-Fi (8+256G) 的建議售價為多少？",
     options: ["$16,490", "$15,490", "$13,490", "$17,490"],
@@ -1455,7 +1363,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite Wi-Fi (8+256G) 建議售價為 $16,490。"
   },
   {
-    id: 156,
+    id: 145,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab S10 Lite Wi-Fi (6+128G) 的建議售價為多少？",
     options: ["$13,490", "$15,490", "$12,990", "$11,990"],
@@ -1463,7 +1371,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab S10 Lite Wi-Fi (6+128G) 建議售價為 $13,490。"
   },
   {
-    id: 157,
+    id: 146,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ Wi-Fi (8+256G) 的建議售價為多少？",
     options: ["$12,990", "$11,990", "$9,990", "$13,490"],
@@ -1471,7 +1379,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab A11+ Wi-Fi (8+256G) 建議售價為 $12,990。"
   },
   {
-    id: 158,
+    id: 147,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ Wi-Fi (6+128G) 的建議售價為多少？",
     options: ["$9,990", "$11,990", "$12,990", "$8,990"],
@@ -1479,7 +1387,7 @@ const QUESTIONS = [
     explanation: "Galaxy Tab A11+ Wi-Fi (6+128G) 建議售價為 $9,990。"
   },
   {
-    id: 159,
+    id: 148,
     category: "RRP｜平板",
     question: "【RRP 12月】Galaxy Tab A11+ 5G (6+128G) 的建議售價為多少？",
     options: ["$11,990", "$9,990", "$12,990", "$13,490"],
