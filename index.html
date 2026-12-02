@@ -639,9 +639,16 @@
     }
 
     /* Check-in Wall & Skeleton Shimmer */
+    .wall-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
     .wall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 10px;
     }
 
@@ -652,7 +659,7 @@
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
 
     .wall-item.passed {
@@ -660,8 +667,62 @@
       border-color: var(--status-ok);
     }
 
+    .wall-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .wall-today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .wall-today-pill.done {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .wall-today-pill.done-perfect {
+      border-color: var(--status-ok);
+      color: var(--status-ok);
+      background: var(--status-ok-bg);
+    }
+
+    .wall-today-pill.pending {
+      border-color: var(--status-warn);
+      color: var(--status-warn);
+      background: var(--status-warn-bg);
+    }
+
+    .wall-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .wall-metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .skeleton-box {
-      height: 58px;
+      height: 82px;
       border-radius: var(--radius-sm);
       background: var(--surface);
       animation: shimmer 1.2s ease-in-out infinite;
@@ -932,14 +993,15 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <div>
               <h2 class="serif" style="margin:0;font-size:18px;"><span id="wall-month"></span> 門市正向打卡牆</h2>
-              <div style="font-size:12.5px;color:var(--muted);">只紀錄練習次數與達標狀態（滿 <span id="wall-pass-score" class="mono">80</span> 分即達標），不公開未達標分數。</div>
+              <div style="font-size:12.5px;color:var(--muted);">滿 <span id="wall-pass-score" class="mono">100</span> 分即達標，獨立顯示達標次數、已練習次數與今日應考狀態，不公開未達標分數。</div>
             </div>
             <button type="button" onclick="loadWallData()" class="btn btn-primary">
               <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               重新整理
             </button>
           </div>
-          <div id="wall-status" role="status" aria-live="polite" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;"></div>
+          <div id="wall-status" role="status" aria-live="polite" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
+          <div id="wall-filter-bar" class="wall-filter-bar" role="group" aria-label="打卡牆狀態篩選"></div>
           <div id="wall-grid" class="wall-grid"></div>
         </div>
 
@@ -1000,10 +1062,10 @@
       <div class="guide-step">
         <div><span class="guide-num">STEP 2</span><strong>推薦 4 階段記憶順序（花 10 分鐘最有效）</strong></div>
         <ul style="margin:6px 0 0 0;padding-left:18px;color:var(--ink);">
-          <li><strong>1. 先看「7大記憶卡片」</strong>：先抓活動併用口訣、上下半月穿戴切換與 RRP 容量跳階公式，不用從頭死背。</li>
+          <li><strong>1. 先看「8大記憶卡片」</strong>：先抓本月異動、活動併用口訣、星級禮遇與 RRP 容量跳階公式，不用從頭死背。</li>
           <li><strong>2. 玩「挖空遮罩速記」</strong>：遮住關鍵數字與機型，心裡默念後點擊核對，把記憶印進大腦。</li>
-          <li><strong>3. 刷「自由練習 (162題)」</strong>：可依活動（如教育優惠、MEMBERS）或 RRP 分類練習，答錯會自動收進「錯題本」。</li>
-          <li><strong>4. 考「正式模擬考 (10題)」</strong>：固定配比「6 活動＋4 售價」，交卷後成績與錯題將同步至後台，滿 <strong>80 分</strong> 即登上打卡牆。</li>
+          <li><strong>3. 刷「自由練習 (159題)」</strong>：可依活動（如教育優惠、MEMBERS、星級禮遇）或 RRP 分類練習，答錯會自動收進「錯題本」。</li>
+          <li><strong>4. 考「正式模擬考 (10題)」</strong>：固定配比「8 活動與星級禮遇＋2 售價」，交卷後成績與錯題將同步至後台，滿 <strong>100 分</strong> 即登上打卡牆。</li>
         </ul>
       </div>
 
@@ -1037,7 +1099,7 @@
     document.getElementById('tab-exam-label').textContent = `正式模擬考 (${APP_CONFIG.examQuestionCount || 10}題)`;
     document.getElementById('tab-cards-label').textContent = `${MEMORY_CARDS.length}大記憶卡片`;
     document.getElementById('wall-month').textContent = APP_CONFIG.monthLabel;
-    document.getElementById('wall-pass-score').textContent = APP_CONFIG.passScore || 80;
+    document.getElementById('wall-pass-score').textContent = APP_CONFIG.passScore || 100;
 
     const KEY_MISTAKES = `samsung_audit_mistakes_${APP_CONFIG.announcementId}`;
     const KEY_PROGRESS = `samsung_audit_progress_${APP_CONFIG.announcementId}`;
@@ -1060,6 +1122,27 @@
     let showJumpGrid = false;
     let storeTopWrongIds = [];
     let lastExamWrongIds = [];
+    let currentWallFilter = 'all';
+    let latestWallRecordMap = {};
+    let latestWallTodayStr = '';
+    let wallBackendIsLegacy = false;
+
+    function getTaipeiTodayStr() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Taipei',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+    }
 
     let examState = {
       phase: 'intro',
@@ -1575,6 +1658,7 @@
               month: APP_CONFIG.monthLabel,
               name: partnerName,
               score: score,
+              passScore: APP_CONFIG.passScore || 100,
               correct: correct,
               total: total,
               wrongIds: wrongIds,
@@ -1601,7 +1685,7 @@
       const container = document.getElementById('exam-container');
       const partnerName = getActivePartnerName();
       const count = APP_CONFIG.examQuestionCount || 10;
-      const passScore = APP_CONFIG.passScore || 80;
+      const passScore = APP_CONFIG.passScore || 100;
 
       if (examState.phase === 'intro') {
         container.innerHTML = `
@@ -1717,13 +1801,106 @@
     function saveLocalWallRecord(name, score) {
       if (!name || name === 'other') return;
       try {
+        const passScore = APP_CONFIG.passScore || 100;
+        const todayStr = getTaipeiTodayStr();
         const raw = localStorage.getItem(KEY_WALL_LOCAL);
         const data = raw ? JSON.parse(raw) : {};
-        if (!data[name]) data[name] = { name, attempts: 0, passed: false };
-        data[name].attempts += 1;
-        if (score >= (APP_CONFIG.passScore || 80)) data[name].passed = true;
+        if (!data[name]) {
+          data[name] = {
+            name,
+            attempts: 0,
+            passCount: 0,
+            passed: false,
+            testedToday: false,
+            todayAttempts: 0,
+            todayPassed: false,
+            lastExamDate: ''
+          };
+        }
+        const rec = data[name];
+        if (typeof rec.passCount !== 'number') rec.passCount = rec.passed ? 1 : 0;
+        if (rec.lastExamDate !== todayStr) {
+          rec.todayAttempts = 0;
+          rec.todayPassed = false;
+        }
+        rec.attempts += 1;
+        rec.testedToday = true;
+        rec.todayAttempts += 1;
+        rec.lastExamDate = todayStr;
+        if (score >= passScore) {
+          rec.passCount += 1;
+          rec.passed = true;
+          rec.todayPassed = true;
+        }
         localStorage.setItem(KEY_WALL_LOCAL, JSON.stringify(data));
       } catch (e) {}
+    }
+
+    function normalizeWallRecord(rec, todayStr) {
+      if (!rec) {
+        return {
+          attempts: 0,
+          passCount: 0,
+          passed: false,
+          testedToday: false,
+          todayAttempts: 0,
+          todayPassed: false,
+          lastExamDate: ''
+        };
+      }
+      const attempts = Number(rec.attempts) || 0;
+      const hasPassCount = typeof rec.passCount === 'number';
+      const passCount = hasPassCount ? rec.passCount : (rec.passed ? 1 : 0);
+      const passed = hasPassCount ? passCount > 0 : Boolean(rec.passed);
+      const lastExamDate = rec.lastExamDate || '';
+      const testedToday = typeof rec.testedToday === 'boolean'
+        ? rec.testedToday
+        : (lastExamDate === todayStr && attempts > 0);
+      const todayAttempts = testedToday ? (Number(rec.todayAttempts) || 1) : 0;
+      const todayPassed = testedToday ? Boolean(rec.todayPassed) : false;
+      return { attempts, passCount, passed, testedToday, todayAttempts, todayPassed, lastExamDate };
+    }
+
+    function getAllWallPartnerNames(recordMap) {
+      const namedPartners = PARTNERS.filter(p => p !== 'other');
+      Object.keys(recordMap || {}).forEach(k => {
+        if (k && k !== 'other' && !namedPartners.includes(k)) namedPartners.push(k);
+      });
+      return namedPartners;
+    }
+
+    function setWallFilter(filter) {
+      currentWallFilter = filter;
+      renderWallFilters(latestWallRecordMap);
+      renderWallGrid(latestWallRecordMap);
+    }
+
+    function renderWallFilters(recordMap) {
+      const bar = document.getElementById('wall-filter-bar');
+      if (!bar) return;
+      const todayStr = latestWallTodayStr || getTaipeiTodayStr();
+      const names = getAllWallPartnerNames(recordMap);
+      let passedCnt = 0;
+      let todayCnt = 0;
+      names.forEach(name => {
+        const st = normalizeWallRecord(recordMap[name], todayStr);
+        if (st.passed) passedCnt++;
+        if (st.testedToday) todayCnt++;
+      });
+      const notTodayCnt = names.length - todayCnt;
+
+      const tabs = [
+        { key: 'all', label: `全部 (${names.length})` },
+        { key: 'notToday', label: `今日未考 (${notTodayCnt})` },
+        { key: 'today', label: `今日已考 (${todayCnt})` },
+        { key: 'passed', label: `本月已達標 (${passedCnt})` }
+      ];
+
+      bar.innerHTML = tabs.map(t => `
+        <button type="button" onclick="setWallFilter('${t.key}')" class="pill-btn ${currentWallFilter === t.key ? 'active' : ''}" aria-pressed="${currentWallFilter === t.key ? 'true' : 'false'}">
+          ${t.label}
+        </button>
+      `).join('');
     }
 
     function renderWallSkeleton() {
@@ -1739,7 +1916,11 @@
 
     async function loadWallData() {
       const statusEl = document.getElementById('wall-status');
+      const passScore = APP_CONFIG.passScore || 100;
       let recordMap = {};
+      latestWallTodayStr = getTaipeiTodayStr();
+      wallBackendIsLegacy = false;
+
       try {
         const raw = localStorage.getItem(KEY_WALL_LOCAL);
         if (raw) recordMap = JSON.parse(raw);
@@ -1749,29 +1930,55 @@
         statusEl.textContent = '正在同步雲端打卡紀錄...';
         renderWallSkeleton();
         try {
-          const res = await fetch(`${APP_CONFIG.gasWebAppUrl}?month=${encodeURIComponent(APP_CONFIG.monthLabel)}`);
+          const url = `${APP_CONFIG.gasWebAppUrl}?month=${encodeURIComponent(APP_CONFIG.monthLabel)}&passScore=${encodeURIComponent(passScore)}`;
+          const res = await fetch(url);
           const json = await res.json();
           if (json.status === 'ok' && Array.isArray(json.records)) {
             recordMap = {};
             json.records.forEach(r => {
               if (r.name && r.name !== 'other') recordMap[r.name] = r;
             });
-            const passedCount = Object.values(recordMap).filter(r => r.passed).length;
-            statusEl.textContent = `已同步雲端紀錄：目前全店共有 ${passedCount} 位夥伴達標。`;
+            if (json.today) latestWallTodayStr = json.today;
+            const hasV3 = Number(json.version) >= 3 || json.records.some(r => typeof r.passCount === 'number');
+            wallBackendIsLegacy = !hasV3;
+
+            const names = getAllWallPartnerNames(recordMap);
+            let passedCount = 0;
+            let todayCount = 0;
+            names.forEach(name => {
+              const st = normalizeWallRecord(recordMap[name], latestWallTodayStr);
+              if (st.passed) passedCount++;
+              if (st.testedToday) todayCount++;
+            });
+
+            if (wallBackendIsLegacy) {
+              statusEl.innerHTML = `已同步雲端紀錄（目前 Apps Script 仍為舊版，請更新並建立新版本部署以啟用 <strong>100 分達標次數</strong> 與 <strong>今日已考</strong> 判斷）。`;
+            } else {
+              statusEl.innerHTML = `已同步雲端紀錄（今日 <span class="mono">${latestWallTodayStr}</span>）：本月達標 <strong class="mono">${passedCount}/${names.length}</strong> 人 ｜ 今日已考 <strong class="mono">${todayCount}/${names.length}</strong> 人。`;
+            }
+
+            latestWallRecordMap = recordMap;
+            renderWallFilters(recordMap);
             renderWallGrid(recordMap);
             renderTopWrong(Array.isArray(json.topWrong) ? json.topWrong : []);
           } else {
             statusEl.textContent = '無法讀取雲端紀錄，目前顯示本機資料。';
+            latestWallRecordMap = recordMap;
+            renderWallFilters(recordMap);
             renderWallGrid(recordMap);
             renderTopWrong(null);
           }
         } catch (err) {
           statusEl.textContent = '同步雲端失敗，目前顯示本機資料。';
+          latestWallRecordMap = recordMap;
+          renderWallFilters(recordMap);
           renderWallGrid(recordMap);
           renderTopWrong(null);
         }
       } else {
         statusEl.textContent = '尚未設定 Google Apps Script 網址，目前僅顯示本機紀錄。';
+        latestWallRecordMap = recordMap;
+        renderWallFilters(recordMap);
         renderWallGrid(recordMap);
         renderTopWrong(null);
       }
@@ -1779,28 +1986,53 @@
 
     function renderWallGrid(recordMap) {
       const grid = document.getElementById('wall-grid');
-      const namedPartners = PARTNERS.filter(p => p !== 'other');
-      Object.keys(recordMap).forEach(k => {
-        if (k && k !== 'other' && !namedPartners.includes(k)) namedPartners.push(k);
+      const todayStr = latestWallTodayStr || getTaipeiTodayStr();
+      const namedPartners = getAllWallPartnerNames(recordMap);
+
+      const items = namedPartners.map(name => ({
+        name,
+        displayName: name.startsWith('other:') ? name.replace('other:', '') : name,
+        st: normalizeWallRecord(recordMap[name], todayStr)
+      })).filter(entry => {
+        if (currentWallFilter === 'notToday') return !entry.st.testedToday;
+        if (currentWallFilter === 'today') return entry.st.testedToday;
+        if (currentWallFilter === 'passed') return entry.st.passed;
+        return true;
       });
 
-      grid.innerHTML = namedPartners.map(name => {
-        const rec = recordMap[name];
-        const attempts = rec ? rec.attempts : 0;
-        const passed = rec ? rec.passed : false;
-        const displayName = name.startsWith('other:') ? name.replace('other:', '') : name;
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);padding:12px 2px;">目前沒有符合此篩選條件的夥伴。</div>`;
+        return;
+      }
 
-        let badge = `<span style="font-size:12.5px;color:var(--muted);">尚未挑戰</span>`;
-        if (passed) {
-          badge = `<span style="font-size:12.5px;color:var(--status-ok);font-weight:700;display:inline-flex;align-items:center;gap:4px;">${ICON_CHECK}已達標 (<span class="mono">${attempts}</span>次)</span>`;
-        } else if (attempts > 0) {
-          badge = `<span style="font-size:12.5px;color:var(--status-warn);font-weight:600;">已練習 <span class="mono">${attempts}</span> 次</span>`;
+      grid.innerHTML = items.map(({ displayName, st }) => {
+        let todayBadge = '';
+        if (wallBackendIsLegacy) {
+          todayBadge = `<span class="wall-today-pill">待更新後端</span>`;
+        } else if (st.testedToday) {
+          const pillCls = st.todayPassed ? 'wall-today-pill done-perfect' : 'wall-today-pill done';
+          const countTxt = st.todayAttempts > 1 ? ` ${st.todayAttempts}次` : '';
+          todayBadge = `<span class="${pillCls}">${ICON_CHECK}今日已考${countTxt}</span>`;
+        } else {
+          todayBadge = `<span class="wall-today-pill pending">今日未考</span>`;
         }
 
+        const passLabel = st.passed
+          ? `<span style="color:var(--status-ok);font-weight:700;display:inline-flex;align-items:center;gap:3px;">${ICON_CHECK}已達標 <span class="mono">${st.passCount}</span> 次</span>`
+          : `<span style="color:var(--muted);">${st.attempts > 0 ? '尚未達標 (0次)' : '尚未挑戰'}</span>`;
+
+        const practiceLabel = `<span style="color:var(--muted);">已練習 <strong class="mono" style="color:var(--ink);">${st.attempts}</strong> 次</span>`;
+
         return `
-          <div class="wall-item ${passed ? 'passed' : ''}">
-            <div style="font-weight:700;font-size:14.5px;">${displayName}</div>
-            <div>${badge}</div>
+          <div class="wall-item ${st.passed ? 'passed' : ''}">
+            <div class="wall-head">
+              <div style="font-weight:700;font-size:14.5px;">${displayName}</div>
+              ${todayBadge}
+            </div>
+            <div class="wall-metrics">
+              <div class="wall-metric-row">${passLabel}</div>
+              <div class="wall-metric-row">${practiceLabel}</div>
+            </div>
           </div>
         `;
       }).join('');
@@ -1816,18 +2048,20 @@
         return;
       }
 
-      if (topWrongList.length === 0) {
+      const validList = topWrongList.filter(item => QUESTIONS.some(x => x.id === item.id));
+
+      if (validList.length === 0) {
+        storeTopWrongIds = [];
         btn.classList.add('hidden');
         listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:8px 0;">目前尚無模擬考錯題紀錄，大家表現都很棒！</div>`;
         return;
       }
 
-      storeTopWrongIds = topWrongList.map(it => it.id);
+      storeTopWrongIds = validList.map(it => it.id);
       btn.classList.remove('hidden');
 
-      listEl.innerHTML = topWrongList.map((item, idx) => {
+      listEl.innerHTML = validList.map((item, idx) => {
         const q = QUESTIONS.find(x => x.id === item.id);
-        if (!q) return '';
         return `
           <div class="top-wrong-item">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12.5px;">
