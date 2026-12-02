@@ -1,20 +1,23 @@
 /**
  * ============================================================================
- * 三星門市公告稽核練習系統 - Google 試算表後端 (v2 升級版)
+ * 三星門市公告稽核練習系統 - Google 試算表後端 (v3 升級版)
  * ============================================================================
  * 更新說明：
- * 1. 新增「作答耗時」欄位紀錄（例如：1分28秒）
- * 2. 新增「全店高頻錯題 TOP 5」自動統計（不公開姓名，供網頁顯示與早會帶讀）
+ * 1. 達標標準調整為 100 分（滿分達標）
+ * 2. 獨立計算「達標次數 (passCount)」與「總練習次數 (attempts)」，未達標不再計入達標次數
+ * 3. 新增「今日是否已作答正式模擬考 (testedToday / todayAttempts / todayPassed)」判斷（Asia/Taipei 時區）
+ * 4. 維持「全店高頻錯題 TOP 5（本月累計）」匿名統計
  *
- * 更新步驟（若您之前已部署過，想啟用耗時與全店 TOP 5 統計）：
+ * 更新步驟：
  * 1. 打開原本的 Google 試算表 >「擴充功能」>「Apps Script」
- * 2. 全選取代為以下程式碼並存檔
+ * 2. 全選取代為以下程式碼並按 Ctrl+S 存檔
  * 3. 點右上角「部署」>「管理部署作業」> 點編輯鉛筆圖示 > 版本選「建立新版本」> 按「部署」
- *    （網址會維持完全相同，不需要改 data.js！）
+ *    （部署網址會維持完全相同，不需要修改網頁或 data.js！）
  */
 
 const SHEET_NAME = "成績紀錄";
-const PASS_SCORE = 80;
+const PASS_SCORE = 100;
+const TIMEZONE = "Asia/Taipei";
 
 function getOrCreateSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -27,13 +30,34 @@ function getOrCreateSheet() {
   return sheet;
 }
 
+function toTaipeiDateStr(val) {
+  if (!val) return "";
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, TIMEZONE, "yyyy-MM-dd");
+  }
+  const str = String(val).trim();
+  const m = str.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+  if (m) {
+    const y = m[1];
+    const mo = ("0" + m[2]).slice(-2);
+    const d = ("0" + m[3]).slice(-2);
+    return `${y}-${mo}-${d}`;
+  }
+  const parsed = new Date(str);
+  if (!isNaN(parsed.getTime())) {
+    return Utilities.formatDate(parsed, TIMEZONE, "yyyy-MM-dd");
+  }
+  return "";
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const sheet = getOrCreateSheet();
-    const now = Utilities.formatDate(new Date(), "Asia/Taipei", "yyyy-MM-dd HH:mm:ss");
+    const now = Utilities.formatDate(new Date(), TIMEZONE, "yyyy-MM-dd HH:mm:ss");
     const score = Number(data.score) || 0;
-    const passed = score >= PASS_SCORE ? "已達標" : "未達標";
+    const passThreshold = Number(data.passScore) || PASS_SCORE;
+    const passed = score >= passThreshold ? "已達標" : "未達標";
     const wrongIds = Array.isArray(data.wrongIds) && data.wrongIds.length > 0
       ? data.wrongIds.map(id => "#" + id).join(", ")
       : "全對";
@@ -63,12 +87,18 @@ function doPost(e) {
 function doGet(e) {
   try {
     const targetMonth = (e && e.parameter && e.parameter.month) ? e.parameter.month : "";
+    const passThreshold = (e && e.parameter && Number(e.parameter.passScore))
+      ? Number(e.parameter.passScore)
+      : PASS_SCORE;
+    const todayStr = Utilities.formatDate(new Date(), TIMEZONE, "yyyy-MM-dd");
+
     const sheet = getOrCreateSheet();
     const rows = sheet.getDataRange().getValues();
     const summary = {};
     const wrongCounts = {};
 
     for (let i = 1; i < rows.length; i++) {
+      const rowDateStr = toTaipeiDateStr(rows[i][0]);
       const rowMonth = String(rows[i][1] || "");
       const name = String(rows[i][2] || "").trim();
       const score = Number(rows[i][3]) || 0;
@@ -78,14 +108,38 @@ function doGet(e) {
       if (targetMonth && rowMonth !== targetMonth) continue;
 
       if (!summary[name]) {
-        summary[name] = { name: name, attempts: 0, passed: false };
+        summary[name] = {
+          name: name,
+          attempts: 0,
+          passCount: 0,
+          passed: false,
+          testedToday: false,
+          todayAttempts: 0,
+          todayPassed: false,
+          lastExamDate: ""
+        };
       }
+
       summary[name].attempts += 1;
-      if (score >= PASS_SCORE) {
+
+      if (score >= passThreshold) {
+        summary[name].passCount += 1;
         summary[name].passed = true;
       }
 
-      // 統計全店錯題次數（不紀錄姓名）
+      if (rowDateStr === todayStr) {
+        summary[name].testedToday = true;
+        summary[name].todayAttempts += 1;
+        if (score >= passThreshold) {
+          summary[name].todayPassed = true;
+        }
+      }
+
+      if (rowDateStr && rowDateStr > summary[name].lastExamDate) {
+        summary[name].lastExamDate = rowDateStr;
+      }
+
+      // 統計全店錯題次數（本月累計、不紀錄姓名）
       const matches = wrongStr.match(/#(\d+)/g);
       if (matches) {
         matches.forEach(token => {
@@ -103,7 +157,10 @@ function doGet(e) {
     return ContentService
       .createTextOutput(JSON.stringify({
         status: "ok",
+        version: 3,
         month: targetMonth,
+        today: todayStr,
+        passScore: passThreshold,
         records: Object.values(summary),
         topWrong: topWrong
       }))
