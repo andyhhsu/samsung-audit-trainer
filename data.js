@@ -10,7 +10,7 @@ const APP_CONFIG = {
   subtitle: "159題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
   examQuestionCount: 10,
   passScore: 100,
-  gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwGJeYZTGKQ7F1GhtID1FZk4AQpxRXgL3AxR6vKT6PeIPgc_ZIvcJO9bGrFd6lARzK97Q/exec"
+  gasWebAppUrl: "https://script.google.com/macros/s/AKfycbz5_qKFDfvuM9MovUpRkNUy13BorOc1ulAoWTOmxc5rMccVjJ3_mi3pqX73OrKwL-57Ag/exec"
 };
 
 const PARTNERS = [
