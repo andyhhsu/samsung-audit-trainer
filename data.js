@@ -888,10 +888,10 @@ const QUESTIONS = [
   {
     id: 86,
     category: "情境實務試算",
-    question: "顧客想買「Watch9 LTE 44mm（$15,900）」，於 12/20 同時單購 Buds4（$5,190），兩件各自的最佳單品方案為何？",
-    options: ["Watch9 用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）", "Watch9 與 Buds4 一起走聖誕 85 折", "買 Watch9 加價購 Buds4 打 9 折（$4,671）最便宜", "兩者皆用教育優惠"],
+    question: "一般顧客（非教育資格）想買「Watch9 LTE 44mm（$15,900）」，於 12/20 同時單購 Buds4（$5,190），兩件各自的最佳單品方案為何？",
+    options: ["Watch9 用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）", "Watch9 與 Buds4 一起走聖誕 85 折", "買 Watch9 加價購 Buds4 打 9 折（$4,671）最便宜", "Watch9 用 Members 折 $3,000（$12,900）；Buds4 走聖誕 85 折（約 $4,412）"],
     answer: 0,
-    explanation: "Watch9 不在聖誕 85 折內，單購用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）比聖誕 85 折（$4,412）和加價購 9 折（$4,671）更便宜！"
+    explanation: "Watch9 不在聖誕 85 折內，單購用 Members 折 $3,000（$12,900）；Buds4 用 Members 折 $800（$4,390）比聖誕 85 折（$4,412）和加價購 9 折（$4,671）更便宜！（註：若具教育優惠資格，手錶 8 折 $12,720、耳機 7 折 $3,633 會更優惠。）"
   },
   {
     id: 87,
