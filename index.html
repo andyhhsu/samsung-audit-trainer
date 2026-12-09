@@ -1382,28 +1382,34 @@
       renderCategoryDropdown();
     }
 
+    function shuffleUnansweredFirst(list) {
+      const unanswered = list.filter(q => userAnswers[q.id] === undefined);
+      const answered = list.filter(q => userAnswers[q.id] !== undefined);
+      return [...shuffleArray(unanswered), ...shuffleArray(answered)];
+    }
+
     function setQuizFilter(filter) {
       clearTimeout(autoNextTimer);
       currentFilter = filter;
       optionShuffleCache = {};
       if (filter === 'all') {
-        filteredQuestions = [...QUESTIONS];
+        filteredQuestions = shuffleUnansweredFirst(QUESTIONS);
       } else if (filter === '活動全部') {
-        filteredQuestions = QUESTIONS.filter(q => !q.category.startsWith('RRP'));
+        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => !q.category.startsWith('RRP')));
       } else if (filter === 'RRP全部') {
-        filteredQuestions = QUESTIONS.filter(q => q.category.startsWith('RRP'));
+        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category.startsWith('RRP')));
       } else if (filter === '隨機10題') {
-        filteredQuestions = shuffleArray(QUESTIONS).slice(0, 10);
+        filteredQuestions = shuffleUnansweredFirst(QUESTIONS).slice(0, 10);
       } else if (filter === 'mistakes') {
-        filteredQuestions = QUESTIONS.filter(q => mistakeIds.has(q.id));
+        filteredQuestions = shuffleArray(QUESTIONS.filter(q => mistakeIds.has(q.id)));
       } else if (filter === 'top5') {
-        filteredQuestions = storeTopWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+        filteredQuestions = shuffleArray(storeTopWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
       } else if (filter === 'examWrong') {
-        filteredQuestions = lastExamWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+        filteredQuestions = shuffleArray(lastExamWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
         lastExamWrongIds.forEach(id => { delete userAnswers[id]; });
         saveState();
       } else {
-        filteredQuestions = QUESTIONS.filter(q => q.category === filter);
+        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category === filter));
       }
       currentIndex = 0;
       renderCategoryDropdown();
@@ -1438,14 +1444,9 @@
       userAnswers = {};
       optionShuffleCache = {};
       saveState();
-      if (currentFilter === '隨機10題') {
-        setQuizFilter('隨機10題');
-      } else {
-        currentIndex = 0;
-        renderQuestion();
-      }
+      setQuizFilter(currentFilter);
       updateStats();
-      showToast('已清除本輪練習進度');
+      showToast('已清除本輪練習進度，題目已重新隨機洗牌');
     }
 
     function toggleJumpGrid() {
