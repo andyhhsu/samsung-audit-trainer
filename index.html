@@ -544,6 +544,99 @@
       gap: 6px;
     }
 
+    /* RRP Dictation (Manual Input) Mode */
+    .rrp-mode-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .rrp-dictation-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 6px;
+    }
+
+    .rrp-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rrp-input-wrap {
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      min-height: 46px;
+      transition: border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .rrp-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .rrp-price-prefix {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 6px;
+      user-select: none;
+    }
+
+    .rrp-price-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.02em;
+    }
+
+    .rrp-price-input::placeholder {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .rrp-result-card {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .rrp-result-card.ok {
+      border-color: var(--status-ok);
+      background: var(--status-ok-bg);
+    }
+
+    .rrp-result-card.err {
+      border-color: var(--status-err);
+      background: var(--status-err-bg);
+    }
+
     .nav-row {
       display: flex;
       justify-content: space-between;
@@ -967,9 +1060,14 @@
           <div class="filter-left">
             <select id="category-select" onchange="setQuizFilter(this.value)" class="select-input" style="max-width:225px;" aria-label="篩選練習題庫分類"></select>
             <button type="button" onclick="setQuizFilter('隨機10題')" id="pill-rand10" class="pill-btn">隨機 10 題</button>
+            <button type="button" onclick="startRrpDictation()" id="pill-rrp-dictation" class="pill-btn" title="切換至全部 RRP 並開啟手動輸入默寫模式">RRP 默寫</button>
             <button type="button" onclick="setQuizFilter('mistakes')" id="pill-mistakes" class="pill-btn" style="color:var(--status-err);">錯題本 (0)</button>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <label class="toggle-label" title="開啟後，RRP 售價題不顯示選項，改以手動輸入金額默寫">
+              <input type="checkbox" id="rrp-input-toggle" onchange="toggleRrpInputMode(this.checked)" />
+              RRP 默寫模式
+            </label>
             <label class="toggle-label">
               <input type="checkbox" id="auto-next-toggle" onchange="toggleAutoNext(this.checked)" />
               答對自動下一題
@@ -979,7 +1077,7 @@
         </div>
 
         <div id="quiz-container" class="paper-card" aria-live="polite"></div>
-        <div class="kbd-hint">鍵盤快捷鍵：1~4 選答案 ｜ Enter 或 → 下一題 ｜ ← 上一題</div>
+        <div id="quiz-kbd-hint" class="kbd-hint">鍵盤快捷鍵：1~4 選答案 ｜ Enter 或 → 下一題 ｜ ← 上一題</div>
       </section>
 
       <!-- TAB 2: SCORED EXAM -->
@@ -1064,7 +1162,7 @@
         <ul style="margin:6px 0 0 0;padding-left:18px;color:var(--ink);">
           <li><strong>1. 先看「8大記憶卡片」</strong>：先抓本月異動、活動併用口訣、星級禮遇與 RRP 容量跳階公式，不用從頭死背。</li>
           <li><strong>2. 玩「挖空遮罩速記」</strong>：遮住關鍵數字與機型，心裡默念後點擊核對，把記憶印進大腦。</li>
-          <li><strong>3. 刷「自由練習 (200題)」</strong>：可依活動（如教育優惠、MEMBERS、星級禮遇）或 RRP 分類練習，答錯會自動收進「錯題本」。</li>
+          <li><strong>3. 刷「自由練習 (200題)」</strong>：可依活動或 RRP 分類練習，答錯自動收進「錯題本」；想挑戰不看選項背售價，可點「<strong>RRP 默寫</strong>」或勾選「<strong>RRP 默寫模式</strong>」直接手動輸入金額。</li>
           <li><strong>4. 考「正式模擬考 (10題)」</strong>：固定配比「8 活動與星級禮遇＋2 售價」，交卷後成績與錯題將同步至後台，滿 <strong>100 分</strong> 即登上打卡牆。</li>
         </ul>
       </div>
@@ -1108,6 +1206,7 @@
     const KEY_WALL_LOCAL = `samsung_audit_local_wall_${APP_CONFIG.announcementId}`;
     const KEY_THEME = `samsung_audit_theme`;
     const KEY_AUTONEXT = `samsung_audit_autonext`;
+    const KEY_RRP_INPUT = `samsung_audit_rrp_input_mode`;
 
     let currentTab = 'quiz';
     let currentFilter = 'all';
@@ -1117,6 +1216,7 @@
     let mistakeIds = new Set();
     let optionShuffleCache = {};
     let autoNextEnabled = false;
+    let rrpInputMode = false;
     let autoNextTimer = null;
     let toastTimer = null;
     let showJumpGrid = false;
@@ -1184,6 +1284,11 @@
         autoNextEnabled = true;
         document.getElementById('auto-next-toggle').checked = true;
       }
+      if (localStorage.getItem(KEY_RRP_INPUT) === 'true') {
+        rrpInputMode = true;
+        const rrpToggle = document.getElementById('rrp-input-toggle');
+        if (rrpToggle) rrpToggle.checked = true;
+      }
     } catch (e) {}
 
     function saveState() {
@@ -1220,6 +1325,47 @@
       autoNextEnabled = val;
       try { localStorage.setItem(KEY_AUTONEXT, val ? 'true' : 'false'); } catch (e) {}
       showToast(val ? '已開啟：答對後自動跳下一題' : '已關閉自動跳題');
+    }
+
+    function toggleRrpInputMode(val) {
+      rrpInputMode = Boolean(val);
+      const toggleEl = document.getElementById('rrp-input-toggle');
+      if (toggleEl) toggleEl.checked = rrpInputMode;
+      try { localStorage.setItem(KEY_RRP_INPUT, rrpInputMode ? 'true' : 'false'); } catch (e) {}
+      renderCategoryDropdown();
+      renderQuestion();
+      showToast(rrpInputMode ? '已開啟 RRP 默寫模式（不顯示選項，手動輸入售價）' : '已關閉 RRP 默寫模式（恢復四選一）');
+    }
+
+    function startRrpDictation() {
+      rrpInputMode = true;
+      const toggleEl = document.getElementById('rrp-input-toggle');
+      if (toggleEl) toggleEl.checked = true;
+      try { localStorage.setItem(KEY_RRP_INPUT, 'true'); } catch (e) {}
+      setQuizFilter('RRP全部');
+      showToast('已進入 RRP 默寫練習（不顯示選項，未作答題目優先隨機排序）');
+    }
+
+    function parsePriceNumber(str) {
+      if (str === null || str === undefined) return null;
+      let s = String(str).trim();
+      // 全形數字轉半形
+      s = s.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      // 移除常見貨幣與千分位符號
+      s = s.replace(/nt\$/gi, '').replace(/[\$,，元\s]/g, '');
+      if (!/^\d+$/.test(s)) return null;
+      const num = Number(s);
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function formatPrice(num) {
+      return '$' + Number(num).toLocaleString('en-US');
+    }
+
+    function isAnswerCorrect(q, ans) {
+      if (!q || ans === undefined || ans === null) return false;
+      if (typeof ans === 'object' && ans.type === 'rrpInput') return Boolean(ans.correct);
+      return ans === q.answer;
     }
 
     function shuffleArray(arr) {
@@ -1361,6 +1507,8 @@
       select.value = ['隨機10題', 'mistakes'].includes(currentFilter) ? 'all' : currentFilter;
 
       document.getElementById('pill-rand10').classList.toggle('active', currentFilter === '隨機10題');
+      const rrpDictBtn = document.getElementById('pill-rrp-dictation');
+      if (rrpDictBtn) rrpDictBtn.classList.toggle('active', rrpInputMode && currentFilter === 'RRP全部');
       const mBtn = document.getElementById('pill-mistakes');
       mBtn.textContent = `錯題本 (${mistakeIds.size})`;
       mBtn.classList.toggle('active', currentFilter === 'mistakes');
@@ -1372,7 +1520,7 @@
       let correctCount = 0;
       answeredIds.forEach(id => {
         const q = QUESTIONS.find(item => item.id === Number(id));
-        if (q && userAnswers[id] === q.answer) correctCount++;
+        if (q && isAnswerCorrect(q, userAnswers[id])) correctCount++;
       });
       document.getElementById('stat-practiced').textContent = `${totalPracticed}/${QUESTIONS.length}`;
       document.getElementById('stat-accuracy').textContent = totalPracticed > 0
@@ -1439,6 +1587,59 @@
       }
     }
 
+    function submitRrpInput(questionId, giveUp = false) {
+      if (userAnswers[questionId] !== undefined) return;
+      const q = QUESTIONS.find(item => item.id === questionId);
+      if (!q) return;
+
+      const expected = parsePriceNumber(q.options[q.answer]);
+      let raw = '';
+      let value = null;
+      let isCorrect = false;
+
+      if (!giveUp) {
+        const inputEl = document.getElementById('rrp-answer-input');
+        raw = inputEl ? inputEl.value.trim() : '';
+        value = parsePriceNumber(raw);
+        if (value === null) {
+          showToast('請輸入售價數字（例如 49900），或點「不知道／看答案」');
+          if (inputEl) inputEl.focus();
+          return;
+        }
+        isCorrect = expected !== null && value === expected;
+      }
+
+      userAnswers[questionId] = {
+        type: 'rrpInput',
+        raw: raw,
+        value: value,
+        correct: isCorrect,
+        gaveUp: Boolean(giveUp)
+      };
+
+      if (!isCorrect) {
+        mistakeIds.add(q.id);
+      } else if (currentFilter === 'mistakes' || currentFilter === 'examWrong') {
+        mistakeIds.delete(q.id);
+      }
+      saveState();
+      updateStats();
+      renderQuestion();
+
+      if (isCorrect && autoNextEnabled && currentIndex < filteredQuestions.length - 1) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = setTimeout(() => { nextQuestion(); }, 850);
+      }
+    }
+
+    function handleRrpInputKeydown(e, questionId) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        submitRrpInput(questionId, false);
+      }
+    }
+
     function resetQuizProgress() {
       if (!confirm('確定要清除「自由練習」的已作答進度嗎？（錯題本會保留）')) return;
       userAnswers = {};
@@ -1478,39 +1679,99 @@
       const q = filteredQuestions[currentIndex];
       const selectedOrig = userAnswers[q.id];
       const isAnswered = selectedOrig !== undefined;
+      const answeredCorrectly = isAnswerCorrect(q, selectedOrig);
+      const isRrpQuestion = Boolean(q.category && q.category.startsWith('RRP'));
+      const isManualAnswered = isAnswered && typeof selectedOrig === 'object' && selectedOrig !== null && selectedOrig.type === 'rrpInput';
+      const useManualUI = isRrpQuestion && ((!isAnswered && rrpInputMode) || isManualAnswered);
       const order = getOptionOrder(q.id);
       const progressPct = Math.round(((currentIndex + 1) / filteredQuestions.length) * 100);
 
-      const optionsHtml = order.map((origIdx, displayIdx) => {
-        const letter = ['A', 'B', 'C', 'D'][displayIdx];
-        let cls = "option-btn";
-        let tag = "";
-        if (isAnswered) {
-          if (origIdx === q.answer) {
-            cls += " correct";
-            tag = `<span style="color:var(--status-ok);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_CHECK}正解</span>`;
-          } else if (origIdx === selectedOrig) {
-            cls += " wrong";
-            tag = `<span style="color:var(--status-err);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_X}誤選</span>`;
-          }
-        }
-        return `
-          <button type="button" onclick="selectAnswer(${q.id}, ${origIdx})" ${isAnswered ? 'disabled' : ''} class="${cls}">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span class="opt-letter mono" aria-hidden="true">${letter}</span>
-              <span>${q.options[origIdx]}</span>
+      let answerAreaHtml = '';
+      if (useManualUI) {
+        if (!isAnswered) {
+          answerAreaHtml = `
+            <div class="rrp-dictation-box">
+              <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+                默寫模式已開啟：不顯示選項，請直接輸入建議售價金額（免打逗號或 $ 符號，例如 <span class="mono">49900</span>）。
+              </div>
+              <div class="rrp-input-row">
+                <div class="rrp-input-wrap">
+                  <span class="rrp-price-prefix mono">NT$</span>
+                  <input
+                    id="rrp-answer-input"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="輸入建議售價，例如 49900"
+                    class="rrp-price-input"
+                    aria-label="手動輸入建議售價金額"
+                    onkeydown="handleRrpInputKeydown(event, ${q.id})"
+                  />
+                </div>
+                <button type="button" onclick="submitRrpInput(${q.id}, false)" class="btn btn-primary">送出核對</button>
+                <button type="button" onclick="submitRrpInput(${q.id}, true)" class="btn">不知道／看答案</button>
+              </div>
             </div>
-            ${tag}
-          </button>
-        `;
-      }).join('');
+          `;
+        } else {
+          const expectedPrice = parsePriceNumber(q.options[q.answer]);
+          let diffHtml = '';
+          if (!answeredCorrectly && !selectedOrig.gaveUp && selectedOrig.value !== null && expectedPrice !== null) {
+            const diff = selectedOrig.value - expectedPrice;
+            const diffStr = diff > 0
+              ? `+${formatPrice(diff)}（偏高）`
+              : `-${formatPrice(Math.abs(diff))}（偏低）`;
+            diffHtml = `<div style="font-size:13px;color:var(--muted);">與正解差額：<strong class="mono">${diffStr}</strong></div>`;
+          }
+          const userDisplay = selectedOrig.gaveUp
+            ? '已選擇直接看答案'
+            : (selectedOrig.value !== null ? formatPrice(selectedOrig.value) : (selectedOrig.raw || '未填寫'));
+          answerAreaHtml = `
+            <div class="rrp-result-card ${answeredCorrectly ? 'ok' : 'err'}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span>您的輸入：<strong class="mono" style="font-size:16px;">${userDisplay}</strong></span>
+                <span style="font-weight:700;display:inline-flex;align-items:center;gap:4px;color:${answeredCorrectly ? 'var(--status-ok)' : 'var(--status-err)'};">
+                  ${answeredCorrectly ? ICON_CHECK + '默寫正確' : ICON_X + '默寫未中'}
+                </span>
+              </div>
+              <div style="color:var(--status-ok);font-weight:700;">正確售價：<span class="mono" style="font-size:16px;">${q.options[q.answer]}</span></div>
+              ${diffHtml}
+            </div>
+          `;
+        }
+      } else {
+        answerAreaHtml = order.map((origIdx, displayIdx) => {
+          const letter = ['A', 'B', 'C', 'D'][displayIdx];
+          let cls = "option-btn";
+          let tag = "";
+          if (isAnswered) {
+            if (origIdx === q.answer) {
+              cls += " correct";
+              tag = `<span style="color:var(--status-ok);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_CHECK}正解</span>`;
+            } else if (origIdx === selectedOrig) {
+              cls += " wrong";
+              tag = `<span style="color:var(--status-err);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${ICON_X}誤選</span>`;
+            }
+          }
+          return `
+            <button type="button" onclick="selectAnswer(${q.id}, ${origIdx})" ${isAnswered ? 'disabled' : ''} class="${cls}">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="opt-letter mono" aria-hidden="true">${letter}</span>
+                <span>${q.options[origIdx]}</span>
+              </div>
+              ${tag}
+            </button>
+          `;
+        }).join('');
+      }
 
       const correctLetter = ['A', 'B', 'C', 'D'][order.indexOf(q.answer)];
+      const answerSummaryLabel = useManualUI ? `正確售價：${q.options[q.answer]}` : `正確答案：${correctLetter}`;
       const formulaHint = getRrpFormulaHint(q);
       const explanationHtml = isAnswered ? `
         <div class="explanation-box">
-          <div style="font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:${selectedOrig === q.answer ? 'var(--status-ok)' : 'var(--status-err)'}">
-            ${selectedOrig === q.answer ? ICON_CHECK + '答對了！' : ICON_X + '答錯了，已收錄進錯題本'}（正確答案：${correctLetter}）
+          <div style="font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:${answeredCorrectly ? 'var(--status-ok)' : 'var(--status-err)'}">
+            ${answeredCorrectly ? ICON_CHECK + '答對了！' : ICON_X + '答錯了，已收錄進錯題本'}（${answerSummaryLabel}）
           </div>
           <div>${q.explanation}</div>
           ${formulaHint ? `<div class="formula-tip">${ICON_BULB}<span>${formulaHint}</span></div>` : ''}
@@ -1523,22 +1784,30 @@
             const ans = userAnswers[item.id];
             let cls = "dot-btn mono";
             if (idx === currentIndex) cls += " current";
-            if (ans !== undefined) cls += ans === item.answer ? " ok" : " err";
+            if (ans !== undefined) cls += isAnswerCorrect(item, ans) ? " ok" : " err";
             return `<button type="button" onclick="goToQuestion(${idx})" class="${cls}" aria-label="跳至第 ${idx + 1} 題">${idx + 1}</button>`;
           }).join('')}
         </div>
       ` : '';
 
+      const kbdHintEl = document.getElementById('quiz-kbd-hint');
+      if (kbdHintEl) {
+        kbdHintEl.textContent = useManualUI
+          ? '默寫快捷鍵：輸入售價按 Enter 送出核對 ｜ 答完按 Enter 或 → 下一題 ｜ ← 上一題'
+          : '鍵盤快捷鍵：1~4 選答案 ｜ Enter 或 → 下一題 ｜ ← 上一題';
+      }
+
       container.innerHTML = `
         <div class="question-meta">
           <div>
             <span class="cat-tag">${q.category}</span>
+            ${useManualUI ? '<span class="rrp-mode-badge">默寫模式</span>' : ''}
             <span class="mono" style="margin-left:8px;">${currentIndex + 1} / ${filteredQuestions.length} (#${q.id})</span>
           </div>
           ${mistakeIds.has(q.id) ? '<span style="color:var(--status-err);font-weight:700;">曾答錯</span>' : ''}
         </div>
         <div class="question-text">${q.question}</div>
-        <div>${optionsHtml}</div>
+        <div>${answerAreaHtml}</div>
         ${explanationHtml}
         <div class="nav-row">
           <button type="button" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''} class="btn">上一題</button>
@@ -1552,6 +1821,11 @@
         </div>
         ${dotsHtml}
       `;
+
+      if (useManualUI && !isAnswered && window.innerWidth >= 768) {
+        const inputEl = document.getElementById('rrp-answer-input');
+        if (inputEl) inputEl.focus();
+      }
     }
 
     function prevQuestion() { clearTimeout(autoNextTimer); if (currentIndex > 0) { currentIndex--; renderQuestion(); scrollToQuizCard(); } }
@@ -2186,8 +2460,9 @@
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (currentTab === 'quiz' && filteredQuestions.length > 0) {
         const q = filteredQuestions[currentIndex];
+        const isRrpManualWaiting = rrpInputMode && q.category && q.category.startsWith('RRP') && userAnswers[q.id] === undefined;
         const order = getOptionOrder(q.id);
-        if (['1', '2', '3', '4'].includes(e.key)) {
+        if (!isRrpManualWaiting && ['1', '2', '3', '4'].includes(e.key)) {
           const idx = Number(e.key) - 1;
           if (order[idx] !== undefined) selectAnswer(q.id, order[idx]);
         } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
