@@ -981,18 +981,52 @@
       border: none;
       background: transparent;
       color: var(--ink);
-      padding: 15px 18px;
+      padding: 14px 16px;
       text-align: left;
       cursor: pointer;
       font-family: inherit;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
     }
 
     .prod-head:hover {
       background: var(--bg);
+    }
+
+    .prod-thumb {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .prod-head {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .prod-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+      }
     }
 
     .prod-title-row {
@@ -2804,9 +2838,15 @@
           </div>
         ` : '';
 
+        const thumbHtml = p.image ? `
+              <div class="prod-thumb">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+              </div>` : '';
+
         return `
           <article class="prod-card ${isOpen ? 'open' : ''}">
             <button type="button" onclick="toggleProductCard('${p.id}')" class="prod-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+              ${thumbHtml}
               <div style="flex:1;min-width:0;">
                 <div class="prod-title-row">
                   <span class="m-tag ${tagClass}">${p.series}</span>
