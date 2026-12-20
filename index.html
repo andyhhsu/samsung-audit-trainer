@@ -3126,12 +3126,37 @@
         .replace(/'/g, '&#39;');
     }
 
-    function highlightProdText(text, query) {
+    function normalizeProdSearch(str) {
+      return String(str == null ? '' : str)
+        .toLowerCase()
+        .replace(/[\s,，]+/g, '');
+    }
+
+    function buildFlexSearchRegex(term) {
+      const compact = String(term || '').replace(/[\s,，]+/g, '');
+      if (!compact) return null;
+      const chars = Array.from(compact).map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      return new RegExp(chars.join('[\\s,，]*'), 'gi');
+    }
+
+    function highlightProdText(text, query, multiTermMode = false) {
       const safe = escapeHtml(text);
       const q = (query || '').trim();
       if (!q) return safe;
-      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return safe.replace(new RegExp(escapedQ, 'gi'), m => `<mark class="prod-hl">${m}</mark>`);
+
+      const fullRe = buildFlexSearchRegex(q);
+      if (fullRe && fullRe.test(safe)) {
+        fullRe.lastIndex = 0;
+        return safe.replace(fullRe, m => `<mark class="prod-hl">${m}</mark>`);
+      }
+
+      if (!multiTermMode) return safe;
+
+      const terms = q.split(/\s+/).map(t => t.replace(/[\s,，]+/g, '')).filter(Boolean);
+      if (terms.length <= 1) return safe;
+      const parts = terms.map(t => Array.from(t).map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s,，]*'));
+      const multiRe = new RegExp(`(${parts.join('|')})`, 'gi');
+      return safe.replace(multiRe, m => `<mark class="prod-hl">${m}</mark>`);
     }
 
     function getProductBasePrice(p) {
@@ -3144,19 +3169,23 @@
 
     function getFilteredProducts() {
       const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
-      const q = prodSearchQuery.trim().toLowerCase();
+      const rawQ = prodSearchQuery.trim();
+      const compactQ = normalizeProdSearch(rawQ);
+      const terms = rawQ ? rawQ.split(/\s+/).map(normalizeProdSearch).filter(Boolean) : [];
       const filtered = list.filter(p => {
         if (prodCategoryFilter !== '全部' && p.category !== prodCategoryFilter) return false;
         if (prodSeriesFilter !== '全部' && p.series !== prodSeriesFilter) return false;
-        if (!q) return true;
+        if (!compactQ) return true;
         const haystack = [
           p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
           ...(p.highlights || []),
           ...(p.vsPrev || []),
           ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
           p.faq ? `${p.faq.q} ${p.faq.a}` : ''
-        ].join(' ').toLowerCase();
-        return haystack.includes(q);
+        ].join(' ');
+        const compactHay = normalizeProdSearch(haystack);
+        if (compactHay.includes(compactQ)) return true;
+        return terms.length > 1 && terms.every(t => compactHay.includes(t));
       });
 
       if (prodSortMode === 'price-asc' || prodSortMode === 'price-desc') {
@@ -3449,8 +3478,8 @@
       if (!container) return;
       const items = getFilteredProducts();
       const q = prodSearchQuery.trim();
+      const compactQ = normalizeProdSearch(q);
       const hasSearch = q.length > 0;
-      const hl = (txt) => highlightProdText(txt, q);
 
       if (items.length === 0) {
         container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字或切換分類。</div>`;
@@ -3458,6 +3487,14 @@
       }
 
       container.innerHTML = items.map(p => {
+        const cardHay = hasSearch ? normalizeProdSearch([
+          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
+          ...(p.highlights || []), ...(p.vsPrev || []),
+          ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
+          p.faq ? `${p.faq.q} ${p.faq.a}` : ''
+        ].join(' ')) : '';
+        const isMultiTermMatch = hasSearch && !cardHay.includes(compactQ);
+        const hl = (txt) => highlightProdText(txt, q, isMultiTermMatch);
         const isOpen = hasSearch ? !prodClosedDuringSearch.has(p.id) : prodOpenIds.has(p.id);
         const isCompared = prodCompareIds.includes(p.id);
         const tagClass = p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn');
