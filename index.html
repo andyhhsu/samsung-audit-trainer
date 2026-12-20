@@ -916,6 +916,190 @@
       margin-top: 4px;
     }
 
+    /* Product Features Tab */
+    .prod-filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .prod-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .prod-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .prod-search {
+      flex: 1 1 200px;
+      max-width: 280px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .prod-search:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--ease);
+    }
+
+    .prod-card.open {
+      border-color: var(--primary);
+    }
+
+    .prod-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 15px 18px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .prod-head:hover {
+      background: var(--bg);
+    }
+
+    .prod-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .prod-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prod-tagline {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .prod-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .prod-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .prod-price-note {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .prod-chevron {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .prod-body {
+      border-top: 1px solid var(--border);
+      padding: 16px 18px 18px 18px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .prod-section-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prod-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .prod-spec-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .prod-spec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .prod-bullets {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .prod-bullets li {
+      margin-bottom: 4px;
+    }
+
+    .prod-faq {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
     .site-footer {
       margin-top: 32px;
       padding-top: 12px;
@@ -1050,6 +1234,10 @@
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span id="tab-cards-label">7大記憶卡片</span>
       </button>
+      <button type="button" role="tab" id="tab-products" aria-selected="false" aria-controls="view-products" onclick="switchTab('products')" class="tab-btn">
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span id="tab-products-label">產品特點 (23)</span>
+      </button>
     </nav>
 
     <main id="main-content">
@@ -1132,6 +1320,30 @@
 
       <!-- TAB 5: MEMORY CARDS -->
       <section id="view-cards" role="tabpanel" aria-labelledby="tab-cards" class="hidden"></section>
+
+      <!-- TAB 6: PRODUCT FEATURES -->
+      <section id="view-products" role="tabpanel" aria-labelledby="tab-products" class="hidden">
+        <div class="paper-card" style="padding:16px 18px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 class="serif" style="margin:0;font-size:18px;color:var(--primary);">產品特點速查｜三大賣點與前代差異</h2>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選任一機型卡片即可展開三大特點、關鍵規格、與上一代差異及選購 Q&amp;A（價格為 12 月 RRP 最低建議售價）。</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" onclick="toggleAllProducts(true)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部展開</button>
+              <button type="button" onclick="toggleAllProducts(false)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部收合</button>
+            </div>
+          </div>
+          <div class="prod-filter-panel">
+            <div class="prod-filter-row">
+              <div id="prod-cat-bar" class="prod-pills" role="group" aria-label="產品大分類篩選"></div>
+              <input id="prod-search-input" type="search" placeholder="搜尋機型或關鍵字（如：防窺、2億、IP68）" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
+            </div>
+            <div id="prod-series-bar" class="prod-pills" role="group" aria-label="產品系列篩選"></div>
+          </div>
+        </div>
+        <div id="prod-list" class="prod-list"></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -1196,6 +1408,10 @@
     document.getElementById('tab-quiz-label').textContent = `自由練習 (${QUESTIONS.length})`;
     document.getElementById('tab-exam-label').textContent = `正式模擬考 (${APP_CONFIG.examQuestionCount || 10}題)`;
     document.getElementById('tab-cards-label').textContent = `${MEMORY_CARDS.length}大記憶卡片`;
+    if (Array.isArray(PRODUCT_FEATURES)) {
+      const tp = document.getElementById('tab-products-label');
+      if (tp) tp.textContent = `產品特點 (${PRODUCT_FEATURES.length})`;
+    }
     document.getElementById('wall-month').textContent = APP_CONFIG.monthLabel;
     document.getElementById('wall-pass-score').textContent = APP_CONFIG.passScore || 100;
 
@@ -1467,7 +1683,7 @@
       }
 
       currentTab = tab;
-      ['quiz', 'exam', 'wall', 'cloze', 'cards'].forEach(t => {
+      ['quiz', 'exam', 'wall', 'cloze', 'cards', 'products'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tab-' + t);
         btn.classList.toggle('active', t === tab);
@@ -1475,6 +1691,7 @@
       });
       if (tab === 'exam') renderExam();
       if (tab === 'wall') loadWallData();
+      if (tab === 'products') renderProducts();
     }
 
     // ==================== PRACTICE QUIZ ====================
@@ -2473,11 +2690,164 @@
       }
     });
 
+    // ==================== PRODUCT FEATURES ====================
+    let prodCategoryFilter = '全部';
+    let prodSeriesFilter = '全部';
+    let prodSearchQuery = '';
+    const prodOpenIds = new Set();
+
+    function getFilteredProducts() {
+      const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
+      const q = prodSearchQuery.trim().toLowerCase();
+      return list.filter(p => {
+        if (prodCategoryFilter !== '全部' && p.category !== prodCategoryFilter) return false;
+        if (prodSeriesFilter !== '全部' && p.series !== prodSeriesFilter) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom,
+          ...(p.highlights || []),
+          ...(p.vsPrev || []),
+          ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
+          p.faq ? `${p.faq.q} ${p.faq.a}` : ''
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function setProductCategory(cat) {
+      prodCategoryFilter = cat;
+      prodSeriesFilter = '全部';
+      renderProducts();
+    }
+
+    function setProductSeries(series) {
+      prodSeriesFilter = series;
+      renderProducts();
+    }
+
+    function onProductSearch(val) {
+      prodSearchQuery = val || '';
+      renderProductList();
+    }
+
+    function toggleProductCard(id) {
+      if (prodOpenIds.has(id)) prodOpenIds.delete(id);
+      else prodOpenIds.add(id);
+      renderProductList();
+    }
+
+    function toggleAllProducts(open) {
+      const filtered = getFilteredProducts();
+      filtered.forEach(p => {
+        if (open) prodOpenIds.add(p.id);
+        else prodOpenIds.delete(p.id);
+      });
+      renderProductList();
+    }
+
+    function renderProducts() {
+      const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
+      const catBar = document.getElementById('prod-cat-bar');
+      const seriesBar = document.getElementById('prod-series-bar');
+      if (!catBar || !seriesBar) return;
+
+      const cats = ['全部', '手機', '平板', '穿戴'];
+      catBar.innerHTML = cats.map(c => {
+        const cnt = c === '全部' ? list.length : list.filter(p => p.category === c).length;
+        return `<button type="button" onclick="setProductCategory('${c}')" class="pill-btn ${prodCategoryFilter === c ? 'active' : ''}" aria-pressed="${prodCategoryFilter === c ? 'true' : 'false'}">${c} (${cnt})</button>`;
+      }).join('');
+
+      const seriesPool = prodCategoryFilter === '全部'
+        ? list
+        : list.filter(p => p.category === prodCategoryFilter);
+      const seriesList = [...new Set(seriesPool.map(p => p.series))];
+      if (prodCategoryFilter === '全部') {
+        seriesBar.innerHTML = '';
+        seriesBar.classList.add('hidden');
+      } else {
+        seriesBar.classList.remove('hidden');
+        seriesBar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:2px;">系列：</span>` +
+          ['全部', ...seriesList].map(s => {
+            const cnt = s === '全部' ? seriesPool.length : seriesPool.filter(p => p.series === s).length;
+            return `<button type="button" onclick="setProductSeries('${s}')" class="pill-btn ${prodSeriesFilter === s ? 'active' : ''}" aria-pressed="${prodSeriesFilter === s ? 'true' : 'false'}">${s} (${cnt})</button>`;
+          }).join('');
+      }
+
+      renderProductList();
+    }
+
+    function renderProductList() {
+      const container = document.getElementById('prod-list');
+      if (!container) return;
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字或切換分類。</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(p => {
+        const isOpen = prodOpenIds.has(p.id);
+        const tagClass = p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn');
+        const specsHtml = (p.keySpecs || []).map(s => `
+          <div class="prod-spec-item">
+            <div class="prod-spec-label">${s.label}</div>
+            <div>${s.value}</div>
+          </div>
+        `).join('');
+        const highlightsHtml = (p.highlights || []).map(h => `<li>${h}</li>`).join('');
+        const vsPrevHtml = (p.vsPrev || []).map(v => `<li>${v}</li>`).join('');
+        const faqHtml = p.faq ? `
+          <div class="prod-faq">
+            <div style="font-weight:700;margin-bottom:3px;">Q：${p.faq.q}</div>
+            <div style="color:var(--ink);">A：${p.faq.a}</div>
+          </div>
+        ` : '';
+
+        return `
+          <article class="prod-card ${isOpen ? 'open' : ''}">
+            <button type="button" onclick="toggleProductCard('${p.id}')" class="prod-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div style="flex:1;min-width:0;">
+                <div class="prod-title-row">
+                  <span class="m-tag ${tagClass}">${p.series}</span>
+                  <span class="prod-name">${p.name}</span>
+                </div>
+                <div class="prod-tagline">${p.tagline}</div>
+              </div>
+              <div class="prod-right">
+                <span class="prod-price mono">${p.rrpFrom}</span>
+                ${p.rrpNote ? `<span class="prod-price-note">${p.rrpNote}</span>` : ''}
+                <span class="prod-chevron">${isOpen ? '收合 ▲' : '展開 ▼'}</span>
+              </div>
+            </button>
+            ${isOpen ? `
+              <div class="prod-body">
+                <div>
+                  <div class="prod-section-title">三大產品特點</div>
+                  <ul class="prod-bullets">${highlightsHtml}</ul>
+                </div>
+                <div>
+                  <div class="prod-section-title">與上一代差異（vs ${p.compareWith}）</div>
+                  <ul class="prod-bullets">${vsPrevHtml}</ul>
+                </div>
+                <div>
+                  <div class="prod-section-title">關鍵規格速查</div>
+                  <div class="prod-spec-grid">${specsHtml}</div>
+                </div>
+                ${faqHtml}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
     initPartnerSelector();
     setQuizFilter('all');
     updateStats();
     renderCloze();
     renderMemoryCards();
+    renderProducts();
     loadWallData();
   </script>
 </body>
