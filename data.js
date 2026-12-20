@@ -6,8 +6,8 @@ const APP_CONFIG = {
   monthLabel: "2026年12月號",
   announcementId: "202611020 / 202611017 / 202611018",
   period: "2026/12/01 - 2026/12/31",
-  title: "SES 門市知識庫｜活動規範與售價測驗平台",
-  subtitle: "200題 12月活動・星級禮遇・RRP 題庫 + 10題模擬考 + 挖空記憶 + 打卡牆",
+  title: "SES 門市知識庫",
+  subtitle: "產品・活動・售價一站通",
   examQuestionCount: 10,
   passScore: 100,
   gasWebAppUrl: "https://script.google.com/macros/s/AKfycbz5_qKFDfvuM9MovUpRkNUy13BorOc1ulAoWTOmxc5rMccVjJ3_mi3pqX73OrKwL-57Ag/exec"

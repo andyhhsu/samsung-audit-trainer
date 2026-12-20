@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SES 門市知識庫｜活動規範與售價測驗平台</title>
+  <title>SES 門市知識庫｜產品・活動・售價一站通</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -163,6 +163,14 @@
       font-weight: 700;
       letter-spacing: 0.015em;
       line-height: 1.35;
+    }
+
+    .masthead-tagline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 3px;
+      letter-spacing: 0.02em;
     }
 
     .masthead-sub {
@@ -1531,8 +1539,9 @@
     <!-- Editorial Masthead -->
     <header class="masthead">
       <div>
-        <div id="app-month" class="issue-tag">2026年11月號</div>
-        <h1 id="app-title" class="serif">SES 門市知識庫｜活動規範與售價測驗平台</h1>
+        <div id="app-month" class="issue-tag">2026年12月號</div>
+        <h1 id="app-title" class="serif">SES 門市知識庫</h1>
+        <div id="app-subtitle" class="masthead-tagline">產品・活動・售價一站通</div>
         <div id="app-meta" class="masthead-sub mono"></div>
       </div>
       <div>
@@ -1813,6 +1822,9 @@
 
     document.getElementById('app-month').textContent = APP_CONFIG.monthLabel;
     document.getElementById('app-title').textContent = APP_CONFIG.title;
+    const appSubEl = document.getElementById('app-subtitle');
+    if (appSubEl) appSubEl.textContent = APP_CONFIG.subtitle || '';
+    document.title = APP_CONFIG.subtitle ? `${APP_CONFIG.title}｜${APP_CONFIG.subtitle}` : APP_CONFIG.title;
     document.getElementById('app-meta').textContent = `公告編號 ${APP_CONFIG.announcementId} (${APP_CONFIG.period}) ｜ 共 ${QUESTIONS.length} 題精選題庫`;
     document.getElementById('tab-quiz-label').textContent = `自由練習 (${QUESTIONS.length})`;
     document.getElementById('tab-exam-label').textContent = `正式模擬考 (${APP_CONFIG.examQuestionCount || 10}題)`;
