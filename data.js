@@ -1839,7 +1839,7 @@ const PRODUCT_FEATURES = [
       { label: "防護", value: "IP48 防塵防水、雙層 Flex Titanium 鈦金屬鉸鏈" }
     ],
     highlights: [
-      "極致纖薄與 3,000 nits 巨幕：展開僅 4.1mm、重 215g，8.0 吋內頁支援 AR 抗反光與並排多重視窗 Galaxy AI。",
+      "超薄機身與 3,000 nits 高亮大螢幕：展開僅 4.1mm、重 215g，8.0 吋內頁支援 AR 抗反光與並排多重視窗 Galaxy AI。",
       "摺疊機頂級三鏡頭：2 億畫素主鏡頭搭配 5,000 萬畫素超廣角與 3 倍光學長焦，影像直逼 S 系列 Ultra。",
       "續航與快充雙升級：內建 5,000mAh 雙電池與 45W 超快速充電，重度辦公一天更安心。"
     ],
@@ -2054,7 +2054,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A56 5G",
     rrpFrom: "$19,990 起",
     rrpNote: "8+256G",
-    tagline: "質感、效能與防護最接近旗艦的中階王者，升級 IP68 防水與超薄 6.9mm 機身。",
+    tagline: "質感、效能與防護最接近旗艦的中階主力機，升級 IP68 防水與超薄 6.9mm 機身。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1680 (Xclipse 550 GPU)" },
       { label: "螢幕", value: "6.7\" FHD+ Super AMOLED (120Hz, Victus+)" },
@@ -2210,7 +2210,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S11 Ultra",
     rrpFrom: "$46,490 起",
     rrpNote: "Wi-Fi 12+256G",
-    tagline: "14.6 吋超大巨幕＋天璣 9500 旗艦晶片，直接取代筆電的頂規創作與商務平板。",
+    tagline: "14.6 吋超大螢幕＋天璣 9500 旗艦晶片，直接取代筆電的頂規創作與商務平板。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9500" },
       { label: "螢幕", value: "14.6\" Dynamic AMOLED 2X (120Hz)" },
@@ -2219,13 +2219,13 @@ const PRODUCT_FEATURES = [
     ],
     highlights: [
       "天璣 9500＋NPU 速度提升 61%：高負載繪圖、剪輯與 Galaxy AI 筆記／寫作助理明顯更快。",
-      "14.6 吋巨幕沉浸體驗：修圖、多視窗分割與簡報展示視野震撼，搭配鍵盤套就是行動工作站。",
+      "14.6 吋大螢幕沉浸體驗：修圖、多視窗分割與簡報展示視野開闊，搭配鍵盤套就是行動工作站。",
       "11,600mAh 長效續航（最長 23 小時）＋IP68：大螢幕依然兼顧全天電力與防塵防水。"
     ],
     vsPrev: [
       "處理器由天璣 9400+ → 天璣 9500，NPU 運算速度提升高達 61%。",
       "搭配升級版 3D 均熱板，長時間高負載運算與渲染散熱表現更穩定。",
-      "維持 14.6 吋巨幕、11,600mAh 電池、IP68 防護與隨附 S Pen。"
+      "維持 14.6 吋大螢幕、11,600mAh 電池、IP68 防護與隨附 S Pen。"
     ],
     faq: {
       q: "鍵盤組跟單機差多少？",
@@ -2270,7 +2270,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S10 Ultra",
     rrpFrom: "依門市公告為主",
     rrpNote: "12月 RRP 未列",
-    tagline: "14.6 吋、5.1mm 極薄機身搭配 1,600 nits 高亮巨幕，預算友善的前代巨幕旗艦。",
+    tagline: "14.6 吋、5.1mm 超薄機身搭配 1,600 nits 高亮大螢幕，預算友善的前代大尺寸旗艦。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9400+" },
       { label: "螢幕", value: "14.6\" Dynamic AMOLED 2X (120Hz, 1,600 nits)" },
@@ -2279,7 +2279,7 @@ const PRODUCT_FEATURES = [
       { label: "配件 / 防護", value: "隨附 IP68 S Pen / IP68 防塵防水" }
     ],
     highlights: [
-      "5.1mm 極薄＋692g 輕量化巨幕：14.6 吋大平板依然纖薄好拿，邊框僅 5.2mm。",
+      "5.1mm 超薄＋692g 輕量化大螢幕：14.6 吋大平板依然纖薄好拿，邊框僅 5.2mm。",
       "1,600 nits 峰值亮度＋抗反射：戶外強光或窗邊閱讀、追 HDR 影片依然清晰通透。",
       "天璣 9400+ ＋完整 Galaxy AI & DeX：支援 microSD 最高 2TB 擴充，多工依然強悍。"
     ],
