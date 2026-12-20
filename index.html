@@ -939,9 +939,18 @@
       align-items: center;
     }
 
+    .prod-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
     .prod-search {
-      flex: 1 1 200px;
-      max-width: 280px;
+      flex: 1 1 190px;
+      max-width: 270px;
       min-height: 38px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
@@ -952,16 +961,45 @@
       font-family: inherit;
     }
 
-    .prod-search:focus {
+    .prod-search:focus,
+    .prod-sort:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .prod-sort {
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .prod-mask-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--ink);
+      font-size: 12.5px;
+      margin-top: 10px;
     }
 
     .prod-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-bottom: 12px;
     }
 
     .prod-card {
@@ -969,26 +1007,25 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color var(--ease);
+      transition: border-color var(--ease), box-shadow var(--ease);
     }
 
     .prod-card.open {
       border-color: var(--primary);
     }
 
+    .prod-card.compared {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
     .prod-head {
       width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      padding: 14px 16px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 12px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      transition: background var(--ease);
     }
 
     .prod-head:hover {
@@ -996,6 +1033,7 @@
     }
 
     .prod-thumb {
+      position: relative;
       width: 68px;
       height: 68px;
       flex-shrink: 0;
@@ -1007,6 +1045,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .prod-thumb:hover {
+      transform: scale(1.04);
+      border-color: var(--primary);
     }
 
     .prod-thumb img {
@@ -1016,16 +1061,285 @@
       display: block;
     }
 
-    @media (max-width: 560px) {
+    .prod-thumb-hint {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .prod-thumb:hover .prod-thumb-hint,
+    .prod-thumb:focus-visible .prod-thumb-hint {
+      opacity: 1;
+    }
+
+    .prod-head-main {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 2px 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prod-cmp-btn {
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .prod-cmp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .prod-cmp-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    mark.prod-hl {
+      background: #fef08a;
+      color: #1e293b;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .prod-price-masked {
+      font-size: 12px !important;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted) !important;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .prod-mask-cover {
+      width: 100%;
+      border: 1.5px dashed var(--primary);
+      background: var(--card);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.16s ease;
+    }
+
+    .prod-mask-cover:hover {
+      background: var(--primary-soft);
+    }
+
+    .prod-mask-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    /* Floating Compare Dock */
+    .prod-compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(760px, calc(100vw - 24px));
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 60;
+    }
+
+    .prod-compare-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .prod-compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .prod-compare-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    /* Compare Modal & Lightbox */
+    .compare-dialog {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .compare-diff-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .compare-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .compare-col-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .compare-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .compare-hero-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compare-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .compare-sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 12px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-dialog {
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-img-box {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      margin: 8px auto 14px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
       .prod-head {
+        flex-wrap: wrap;
         align-items: flex-start;
         gap: 10px;
-        padding: 12px 14px;
+        padding: 12px;
       }
       .prod-thumb {
         width: 56px;
         height: 56px;
         border-radius: 10px;
+      }
+      .prod-head-main {
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .prod-cmp-btn {
+        margin-left: auto;
+      }
+      .compare-cols {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1361,9 +1675,10 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <div>
               <h2 class="serif" style="margin:0;font-size:18px;color:var(--primary);">產品特點速查｜三大賣點與前代差異</h2>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選任一機型卡片即可展開三大特點、關鍵規格、與上一代差異及選購 Q&amp;A（價格為 12 月 RRP 最低建議售價）。</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選機型展開三大特點與前代差異，點縮圖可放大，也可任選 2 款進行「雙機 PK 比較」或開啟「口試遮罩」抽考。</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="btn-prod-mask" onclick="toggleProductQuizMask()" class="btn" aria-pressed="false" style="min-height:36px;padding:0 12px;font-size:12.5px;">口試遮罩：關</button>
               <button type="button" onclick="toggleAllProducts(true)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部展開</button>
               <button type="button" onclick="toggleAllProducts(false)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部收合</button>
             </div>
@@ -1371,9 +1686,20 @@
           <div class="prod-filter-panel">
             <div class="prod-filter-row">
               <div id="prod-cat-bar" class="prod-pills" role="group" aria-label="產品大分類篩選"></div>
-              <input id="prod-search-input" type="search" placeholder="搜尋機型或關鍵字（如：防窺、2億、IP68）" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
+              <div class="prod-controls-right">
+                <input id="prod-search-input" type="search" placeholder="搜尋機型或關鍵字（如：防窺、2億、IP68）" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
+                <select id="prod-sort-select" class="prod-sort" onchange="setProductSort(this.value)" aria-label="產品排序方式">
+                  <option value="default">預設排序（系列）</option>
+                  <option value="price-asc">價格：低 → 高</option>
+                  <option value="price-desc">價格：高 → 低</option>
+                </select>
+              </div>
             </div>
             <div id="prod-series-bar" class="prod-pills" role="group" aria-label="產品系列篩選"></div>
+          </div>
+          <div id="prod-mask-banner" class="prod-mask-banner hidden" role="status" aria-live="polite">
+            <span><strong>口試遮罩模式已開啟</strong>：已遮蓋起跳價、三大特點與前代差異，心裡默講後點擊色塊即可核對。</span>
+            <button type="button" onclick="resetProductMask()" class="btn" style="min-height:30px;padding:0 10px;font-size:12px;">重新全部遮住</button>
           </div>
         </div>
         <div id="prod-list" class="prod-list"></div>
@@ -1418,6 +1744,11 @@
         <div style="color:var(--muted);margin-top:3px;">「打卡牆 & 易錯榜」只顯示練習次數與達標狀態，不公開未達標分數；下方會自動列出全店最常答錯的 <strong>TOP 5</strong>，考前按「一鍵練習這 5 題」就能快速排雷。</div>
       </div>
 
+      <div class="guide-step">
+        <div><span class="guide-num">STEP 4</span><strong>「產品特點 (23)」銷售速查與雙機 PK</strong></div>
+        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型。支援<strong>關鍵字搜尋自動展開標記</strong>、<strong>價格高低排序</strong>、點縮圖放大檢視；勾選任意 2 款按「<strong>+ 比較</strong>」可開出<strong>雙機 PK 並排對照（自動計算價差）</strong>，或開啟「<strong>口試遮罩</strong>」做早會自測抽考。</div>
+      </div>
+
       <div class="guide-step" style="margin-bottom:0;">
         <div><span class="guide-num">TIP</span><strong>手機與電腦實用小技巧</strong></div>
         <div style="color:var(--muted);margin-top:3px;">
@@ -1425,6 +1756,50 @@
           • <strong>夜間與快刷</strong>：右上角可切換「夜間閱讀」；自由練習可勾選「答對自動下一題」（電腦可用鍵盤 <span class="mono">1~4</span> 選答、<span class="mono">Enter</span> 換題）。
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Floating Compare Dock (Product Features Tab) -->
+  <div id="prod-compare-dock" class="prod-compare-dock hidden" role="region" aria-label="雙機比較列">
+    <div id="prod-compare-chips" class="prod-compare-chips"></div>
+    <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+      <button type="button" onclick="clearProductCompare()" class="btn" style="min-height:34px;padding:0 10px;font-size:12.5px;">清除</button>
+      <button type="button" id="btn-open-compare" onclick="openCompareModal()" class="btn btn-primary" style="min-height:34px;padding:0 14px;font-size:12.5px;">立即 PK 比較 (2/2)</button>
+    </div>
+  </div>
+
+  <!-- Dual Device Compare Modal -->
+  <div id="compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" onclick="if(event.target===this) closeCompareModal()">
+    <div class="modal-dialog compare-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="issue-tag" style="margin-bottom:4px;">雙機 PK 並排對照</div>
+          <h2 id="compare-modal-title" class="serif" style="margin:0;font-size:18px;color:var(--primary);">產品規格與賣點比較</h2>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" onclick="swapProductCompare()" class="btn" style="min-height:34px;padding:0 10px;font-size:12.5px;">左右互換</button>
+          <button type="button" onclick="closeCompareModal()" class="btn" aria-label="關閉比較視窗">關閉</button>
+        </div>
+      </div>
+      <div id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Product Image Lightbox Modal -->
+  <div id="prod-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="if(event.target===this) closeProductLightbox()">
+    <div class="modal-dialog lightbox-dialog">
+      <div class="modal-header" style="margin-bottom:8px;">
+        <div style="text-align:left;">
+          <span id="lightbox-series" class="m-tag" style="margin-bottom:4px;display:inline-block;"></span>
+          <h2 id="lightbox-title" class="serif" style="margin:0;font-size:18px;color:var(--primary);"></h2>
+        </div>
+        <button type="button" onclick="closeProductLightbox()" class="btn" aria-label="關閉圖片預覽">關閉</button>
+      </div>
+      <div class="lightbox-img-box">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div id="lightbox-price" class="prod-price mono" style="font-size:16px;margin-bottom:6px;"></div>
+      <div id="lightbox-tagline" style="font-size:13px;color:var(--muted);line-height:1.55;"></div>
     </div>
   </div>
 
@@ -1726,6 +2101,7 @@
       if (tab === 'exam') renderExam();
       if (tab === 'wall') loadWallData();
       if (tab === 'products') renderProducts();
+      renderCompareDock();
     }
 
     // ==================== PRACTICE QUIZ ====================
@@ -2708,6 +3084,12 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const cmpModal = document.getElementById('compare-modal');
+        if (cmpModal && !cmpModal.classList.contains('hidden')) { closeCompareModal(); return; }
+        const lbModal = document.getElementById('prod-lightbox');
+        if (lbModal && !lbModal.classList.contains('hidden')) { closeProductLightbox(); return; }
+      }
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (currentTab === 'quiz' && filteredQuestions.length > 0) {
         const q = filteredQuestions[currentIndex];
@@ -2728,17 +3110,47 @@
     let prodCategoryFilter = '全部';
     let prodSeriesFilter = '全部';
     let prodSearchQuery = '';
+    let prodSortMode = 'default';
+    let prodQuizMask = false;
+    let prodCompareIds = [];
     const prodOpenIds = new Set();
+    const prodClosedDuringSearch = new Set();
+    const prodRevealedKeys = new Set();
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightProdText(text, query) {
+      const safe = escapeHtml(text);
+      const q = (query || '').trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(escapedQ, 'gi'), m => `<mark class="prod-hl">${m}</mark>`);
+    }
+
+    function getProductBasePrice(p) {
+      if (!p || !p.rrpFrom) return null;
+      const m = String(p.rrpFrom).match(/\$\s*([\d,]+)/);
+      if (!m) return null;
+      const n = Number(m[1].replace(/,/g, ''));
+      return Number.isFinite(n) ? n : null;
+    }
 
     function getFilteredProducts() {
       const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
       const q = prodSearchQuery.trim().toLowerCase();
-      return list.filter(p => {
+      const filtered = list.filter(p => {
         if (prodCategoryFilter !== '全部' && p.category !== prodCategoryFilter) return false;
         if (prodSeriesFilter !== '全部' && p.series !== prodSeriesFilter) return false;
         if (!q) return true;
         const haystack = [
-          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom,
+          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
           ...(p.highlights || []),
           ...(p.vsPrev || []),
           ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
@@ -2746,6 +3158,19 @@
         ].join(' ').toLowerCase();
         return haystack.includes(q);
       });
+
+      if (prodSortMode === 'price-asc' || prodSortMode === 'price-desc') {
+        const dir = prodSortMode === 'price-asc' ? 1 : -1;
+        return [...filtered].sort((a, b) => {
+          const pa = getProductBasePrice(a);
+          const pb = getProductBasePrice(b);
+          if (pa === null && pb === null) return 0;
+          if (pa === null) return 1;
+          if (pb === null) return -1;
+          return (pa - pb) * dir;
+        });
+      }
+      return filtered;
     }
 
     function setProductCategory(cat) {
@@ -2759,24 +3184,232 @@
       renderProducts();
     }
 
+    function setProductSort(mode) {
+      prodSortMode = mode || 'default';
+      renderProductList();
+    }
+
     function onProductSearch(val) {
       prodSearchQuery = val || '';
+      prodClosedDuringSearch.clear();
       renderProductList();
     }
 
     function toggleProductCard(id) {
-      if (prodOpenIds.has(id)) prodOpenIds.delete(id);
-      else prodOpenIds.add(id);
+      const hasSearch = prodSearchQuery.trim().length > 0;
+      if (hasSearch) {
+        if (prodClosedDuringSearch.has(id)) prodClosedDuringSearch.delete(id);
+        else prodClosedDuringSearch.add(id);
+      } else {
+        if (prodOpenIds.has(id)) prodOpenIds.delete(id);
+        else prodOpenIds.add(id);
+      }
       renderProductList();
     }
 
     function toggleAllProducts(open) {
       const filtered = getFilteredProducts();
+      const hasSearch = prodSearchQuery.trim().length > 0;
       filtered.forEach(p => {
-        if (open) prodOpenIds.add(p.id);
-        else prodOpenIds.delete(p.id);
+        if (hasSearch) {
+          if (open) prodClosedDuringSearch.delete(p.id);
+          else prodClosedDuringSearch.add(p.id);
+        } else {
+          if (open) prodOpenIds.add(p.id);
+          else prodOpenIds.delete(p.id);
+        }
       });
       renderProductList();
+    }
+
+    function toggleProductQuizMask() {
+      prodQuizMask = !prodQuizMask;
+      prodRevealedKeys.clear();
+      const btn = document.getElementById('btn-prod-mask');
+      const banner = document.getElementById('prod-mask-banner');
+      if (btn) {
+        btn.textContent = prodQuizMask ? '口試遮罩：開' : '口試遮罩：關';
+        btn.classList.toggle('btn-primary', prodQuizMask);
+        btn.setAttribute('aria-pressed', prodQuizMask ? 'true' : 'false');
+      }
+      if (banner) banner.classList.toggle('hidden', !prodQuizMask);
+      if (prodQuizMask) {
+        showToast('已開啟口試遮罩模式：點開卡片默講後點擊色塊核對');
+      }
+      renderProductList();
+    }
+
+    function revealProductPart(id, part) {
+      const key = `${id}:${part}`;
+      if (prodRevealedKeys.has(key)) prodRevealedKeys.delete(key);
+      else prodRevealedKeys.add(key);
+      renderProductList();
+    }
+
+    function resetProductMask() {
+      prodRevealedKeys.clear();
+      renderProductList();
+      showToast('已重新全部遮住');
+    }
+
+    function toggleProductCompare(id) {
+      const idx = prodCompareIds.indexOf(id);
+      if (idx >= 0) {
+        prodCompareIds.splice(idx, 1);
+      } else {
+        if (prodCompareIds.length >= 2) {
+          showToast('最多同時比較 2 款，請先取消一款或點下方立即比較');
+          return;
+        }
+        prodCompareIds.push(id);
+      }
+      renderProductList();
+      renderCompareDock();
+    }
+
+    function clearProductCompare() {
+      prodCompareIds = [];
+      closeCompareModal();
+      renderProductList();
+      renderCompareDock();
+    }
+
+    function swapProductCompare() {
+      if (prodCompareIds.length === 2) {
+        prodCompareIds.reverse();
+        renderCompareDock();
+        openCompareModal();
+      }
+    }
+
+    function renderCompareDock() {
+      const dock = document.getElementById('prod-compare-dock');
+      const chips = document.getElementById('prod-compare-chips');
+      const openBtn = document.getElementById('btn-open-compare');
+      if (!dock || !chips || !openBtn) return;
+
+      if (currentTab !== 'products' || prodCompareIds.length === 0) {
+        dock.classList.add('hidden');
+        return;
+      }
+
+      const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
+      const selected = prodCompareIds.map(id => list.find(p => p.id === id)).filter(Boolean);
+      dock.classList.remove('hidden');
+
+      chips.innerHTML = selected.map(p => `
+        <span class="prod-compare-chip">
+          ${escapeHtml(p.name)}
+          <button type="button" onclick="toggleProductCompare('${p.id}')" aria-label="移除 ${escapeHtml(p.name)}">×</button>
+        </span>
+      `).join('') + (selected.length === 1 ? `<span style="font-size:12px;color:var(--muted);">請再選 1 款機型進行並排 PK</span>` : '');
+
+      if (selected.length === 2) {
+        openBtn.disabled = false;
+        openBtn.textContent = '立即 PK 比較 (2/2)';
+      } else {
+        openBtn.disabled = true;
+        openBtn.textContent = '再選 1 款即可 PK (1/2)';
+      }
+    }
+
+    function openCompareModal() {
+      if (prodCompareIds.length !== 2) return;
+      const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
+      const a = list.find(p => p.id === prodCompareIds[0]);
+      const b = list.find(p => p.id === prodCompareIds[1]);
+      if (!a || !b) return;
+
+      const pa = getProductBasePrice(a);
+      const pb = getProductBasePrice(b);
+      let diffHtml = '';
+      if (pa !== null && pb !== null) {
+        const diff = Math.abs(pa - pb);
+        if (diff === 0) {
+          diffHtml = `12 月 RRP 起跳價相同（皆為 ${formatPrice(pa)}）`;
+        } else {
+          const higher = pa > pb ? a.name : b.name;
+          diffHtml = `12 月 RRP 起跳價差：<strong>NT$${diff.toLocaleString('en-US')}</strong>（${escapeHtml(higher)} 較高）`;
+        }
+      } else {
+        diffHtml = `部分機型未列於 12 月 RRP 表，實際價格請依門市公告為主`;
+      }
+
+      const heroCard = (p) => `
+        <div class="compare-col-card compare-hero">
+          <span class="m-tag ${p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn')}">${escapeHtml(p.series)}</span>
+          ${p.image ? `<div class="compare-hero-img"><img src="${p.image}" alt="${escapeHtml(p.name)}"></div>` : ''}
+          <div style="font-size:16px;font-weight:700;">${escapeHtml(p.name)}</div>
+          <div class="prod-price mono">${escapeHtml(p.rrpFrom)} ${p.rrpNote ? `<span class="prod-price-note">(${escapeHtml(p.rrpNote)})</span>` : ''}</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">${escapeHtml(p.tagline)}</div>
+        </div>
+      `;
+
+      const bulletsCard = (items, subLabel) => `
+        <div class="compare-col-card">
+          ${subLabel ? `<div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">${escapeHtml(subLabel)}</div>` : ''}
+          <ul class="prod-bullets" style="font-size:13px;line-height:1.6;">
+            ${(items || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      const specsCard = (p) => `
+        <div class="compare-col-card" style="display:flex;flex-direction:column;gap:6px;">
+          ${(p.keySpecs || []).map(s => `
+            <div style="font-size:12.5px;line-height:1.5;">
+              <span style="font-weight:700;color:var(--muted);">${escapeHtml(s.label)}：</span>${escapeHtml(s.value)}
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const faqCard = (p) => `
+        <div class="compare-col-card" style="font-size:12.5px;line-height:1.55;">
+          ${p.faq ? `<div style="font-weight:700;margin-bottom:4px;">Q：${escapeHtml(p.faq.q)}</div><div>A：${escapeHtml(p.faq.a)}</div>` : '<span style="color:var(--muted);">—</span>'}
+        </div>
+      `;
+
+      document.getElementById('compare-modal-body').innerHTML = `
+        <div class="compare-diff-banner">${diffHtml}</div>
+        <div class="compare-cols">${heroCard(a)}${heroCard(b)}</div>
+        <div class="compare-sec-label">三大產品特點</div>
+        <div class="compare-cols">${bulletsCard(a.highlights)}${bulletsCard(b.highlights)}</div>
+        <div class="compare-sec-label">關鍵規格速查</div>
+        <div class="compare-cols">${specsCard(a)}${specsCard(b)}</div>
+        <div class="compare-sec-label">與上一代差異</div>
+        <div class="compare-cols">${bulletsCard(a.vsPrev, 'vs ' + a.compareWith)}${bulletsCard(b.vsPrev, 'vs ' + b.compareWith)}</div>
+        <div class="compare-sec-label">常見選購 Q&amp;A</div>
+        <div class="compare-cols">${faqCard(a)}${faqCard(b)}</div>
+      `;
+
+      document.getElementById('compare-modal').classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      const m = document.getElementById('compare-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function openProductLightbox(id) {
+      const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
+      const p = list.find(item => item.id === id);
+      if (!p || !p.image) return;
+      const seriesEl = document.getElementById('lightbox-series');
+      seriesEl.className = 'm-tag ' + (p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn'));
+      seriesEl.textContent = p.series;
+      document.getElementById('lightbox-title').textContent = p.name;
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.src = p.image;
+      imgEl.alt = p.name;
+      document.getElementById('lightbox-price').textContent = `${p.rrpFrom}${p.rrpNote ? '（' + p.rrpNote + '）' : ''}`;
+      document.getElementById('lightbox-tagline').textContent = p.tagline;
+      document.getElementById('prod-lightbox').classList.remove('hidden');
+    }
+
+    function closeProductLightbox() {
+      const m = document.getElementById('prod-lightbox');
+      if (m) m.classList.add('hidden');
     }
 
     function renderProducts() {
@@ -2808,12 +3441,16 @@
       }
 
       renderProductList();
+      renderCompareDock();
     }
 
     function renderProductList() {
       const container = document.getElementById('prod-list');
       if (!container) return;
       const items = getFilteredProducts();
+      const q = prodSearchQuery.trim();
+      const hasSearch = q.length > 0;
+      const hl = (txt) => highlightProdText(txt, q);
 
       if (items.length === 0) {
         container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字或切換分類。</div>`;
@@ -2821,54 +3458,85 @@
       }
 
       container.innerHTML = items.map(p => {
-        const isOpen = prodOpenIds.has(p.id);
+        const isOpen = hasSearch ? !prodClosedDuringSearch.has(p.id) : prodOpenIds.has(p.id);
+        const isCompared = prodCompareIds.includes(p.id);
         const tagClass = p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn');
+
+        const priceHidden = prodQuizMask && !prodRevealedKeys.has(`${p.id}:price`);
+        const hlHidden = prodQuizMask && !prodRevealedKeys.has(`${p.id}:highlights`);
+        const vsHidden = prodQuizMask && !prodRevealedKeys.has(`${p.id}:vsPrev`);
+
         const specsHtml = (p.keySpecs || []).map(s => `
           <div class="prod-spec-item">
-            <div class="prod-spec-label">${s.label}</div>
-            <div>${s.value}</div>
+            <div class="prod-spec-label">${hl(s.label)}</div>
+            <div>${hl(s.value)}</div>
           </div>
         `).join('');
-        const highlightsHtml = (p.highlights || []).map(h => `<li>${h}</li>`).join('');
-        const vsPrevHtml = (p.vsPrev || []).map(v => `<li>${v}</li>`).join('');
+        const highlightsHtml = (p.highlights || []).map(h => `<li>${hl(h)}</li>`).join('');
+        const vsPrevHtml = (p.vsPrev || []).map(v => `<li>${hl(v)}</li>`).join('');
         const faqHtml = p.faq ? `
           <div class="prod-faq">
-            <div style="font-weight:700;margin-bottom:3px;">Q：${p.faq.q}</div>
-            <div style="color:var(--ink);">A：${p.faq.a}</div>
+            <div style="font-weight:700;margin-bottom:3px;">Q：${hl(p.faq.q)}</div>
+            <div style="color:var(--ink);">A：${hl(p.faq.a)}</div>
           </div>
         ` : '';
 
         const thumbHtml = p.image ? `
-              <div class="prod-thumb">
-                <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
-              </div>` : '';
+          <button type="button" class="prod-thumb" onclick="openProductLightbox('${p.id}')" title="點擊放大產品圖" aria-label="放大檢視 ${escapeHtml(p.name)} 圖片">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+            <span class="prod-thumb-hint" aria-hidden="true">+</span>
+          </button>` : '';
+
+        const maskPriceRow = prodQuizMask ? `
+          <div class="prod-mask-price-row">
+            <span style="font-size:12.5px;font-weight:700;color:var(--muted);">12 月 RRP 起跳價（口試抽考）</span>
+            ${priceHidden
+              ? `<button type="button" onclick="revealProductPart('${p.id}', 'price')" class="btn" style="min-height:30px;padding:0 12px;font-size:12.5px;">默念售價後點擊揭曉</button>`
+              : `<div style="display:flex;align-items:center;gap:8px;"><span class="prod-price mono">${hl(p.rrpFrom)} ${p.rrpNote ? `(${hl(p.rrpNote)})` : ''}</span><button type="button" onclick="revealProductPart('${p.id}', 'price')" class="btn" style="min-height:26px;padding:0 8px;font-size:11.5px;">遮住</button></div>`}
+          </div>` : '';
+
+        const highlightsBlock = hlHidden
+          ? `<button type="button" class="prod-mask-cover" onclick="revealProductPart('${p.id}', 'highlights')">先在心中默講「三大產品特點」，再點擊揭曉核對</button>`
+          : `<ul class="prod-bullets">${highlightsHtml}</ul>`;
+
+        const vsPrevBlock = vsHidden
+          ? `<button type="button" class="prod-mask-cover" onclick="revealProductPart('${p.id}', 'vsPrev')">先在心中默講「與 ${escapeHtml(p.compareWith)} 差異」，再點擊揭曉核對</button>`
+          : `<ul class="prod-bullets">${vsPrevHtml}</ul>`;
 
         return `
-          <article class="prod-card ${isOpen ? 'open' : ''}">
-            <button type="button" onclick="toggleProductCard('${p.id}')" class="prod-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+          <article class="prod-card ${isOpen ? 'open' : ''} ${isCompared ? 'compared' : ''}">
+            <div class="prod-head">
               ${thumbHtml}
-              <div style="flex:1;min-width:0;">
-                <div class="prod-title-row">
-                  <span class="m-tag ${tagClass}">${p.series}</span>
-                  <span class="prod-name">${p.name}</span>
+              <button type="button" onclick="toggleProductCard('${p.id}')" class="prod-head-main" aria-expanded="${isOpen ? 'true' : 'false'}">
+                <div style="flex:1;min-width:0;">
+                  <div class="prod-title-row">
+                    <span class="m-tag ${tagClass}">${hl(p.series)}</span>
+                    <span class="prod-name">${hl(p.name)}</span>
+                  </div>
+                  <div class="prod-tagline">${hl(p.tagline)}</div>
                 </div>
-                <div class="prod-tagline">${p.tagline}</div>
-              </div>
-              <div class="prod-right">
-                <span class="prod-price mono">${p.rrpFrom}</span>
-                ${p.rrpNote ? `<span class="prod-price-note">${p.rrpNote}</span>` : ''}
-                <span class="prod-chevron">${isOpen ? '收合 ▲' : '展開 ▼'}</span>
-              </div>
-            </button>
+                <div class="prod-right">
+                  ${priceHidden
+                    ? `<span class="prod-price prod-price-masked">售價已遮蓋</span>`
+                    : `<span class="prod-price mono">${hl(p.rrpFrom)}</span>`}
+                  ${!priceHidden && p.rrpNote ? `<span class="prod-price-note">${hl(p.rrpNote)}</span>` : ''}
+                  <span class="prod-chevron">${isOpen ? '收合 ▲' : '展開 ▼'}</span>
+                </div>
+              </button>
+              <button type="button" class="prod-cmp-btn ${isCompared ? 'active' : ''}" onclick="toggleProductCompare('${p.id}')" aria-pressed="${isCompared ? 'true' : 'false'}">
+                ${isCompared ? '✓ 已選比較' : '+ 比較'}
+              </button>
+            </div>
             ${isOpen ? `
               <div class="prod-body">
+                ${maskPriceRow}
                 <div>
                   <div class="prod-section-title">三大產品特點</div>
-                  <ul class="prod-bullets">${highlightsHtml}</ul>
+                  ${highlightsBlock}
                 </div>
                 <div>
-                  <div class="prod-section-title">與上一代差異（vs ${p.compareWith}）</div>
-                  <ul class="prod-bullets">${vsPrevHtml}</ul>
+                  <div class="prod-section-title">與上一代差異（vs ${hl(p.compareWith)}）</div>
+                  ${vsPrevBlock}
                 </div>
                 <div>
                   <div class="prod-section-title">關鍵規格速查</div>
