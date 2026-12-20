@@ -1815,3 +1815,729 @@ const QUESTIONS = [
     explanation: "Watch8 Classic LTE 聖誕 85 折為 $18,990 × 0.85 = $16,141.5（約 $16,142）；Samsung Members 直折 $5,000 為 $13,990，故 Members 更划算。"
   }
 ];
+
+// =========================================================================
+// 產品特點速查（手機 12 款・平板 7 款・穿戴 4 款，共 23 款）
+// =========================================================================
+const PRODUCT_FEATURES = [
+  // ---------- 手機｜Z 系列（3 款） ----------
+  {
+    id: "z-fold8-ultra",
+    category: "手機",
+    series: "Z 系列",
+    name: "Galaxy Z Fold8 Ultra",
+    compareWith: "Z Fold7",
+    rrpFrom: "$65,900 起",
+    rrpNote: "12+256G",
+    tagline: "想要最薄大螢幕、2 億畫素旗艦相機與 5,000mAh 大電量的頂規生產力代表。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
+      { label: "螢幕", value: "內頁 8.0\" Dynamic AMOLED 2X (1–120Hz, 3,000 nits, AR 抗反光) / 封面 6.5\"" },
+      { label: "電池 / 快充", value: "5,000mAh (45W 有線 / 20W 無線)" },
+      { label: "相機", value: "2 億主鏡 + 5,000 萬超廣角 + 1,000 萬 3 倍長焦" },
+      { label: "厚度 / 重量", value: "展開 4.1mm / 摺疊 8.9mm / 215g" },
+      { label: "防護", value: "IP48 防塵防水、雙層 Flex Titanium 鈦金屬鉸鏈" }
+    ],
+    highlights: [
+      "極致纖薄與 3,000 nits 巨幕：展開僅 4.1mm、重 215g，8.0 吋內頁支援 AR 抗反光與並排多重視窗 Galaxy AI。",
+      "摺疊機頂級三鏡頭：2 億畫素主鏡頭搭配 5,000 萬畫素超廣角與 3 倍光學長焦，影像直逼 S 系列 Ultra。",
+      "續航與快充雙升級：內建 5,000mAh 雙電池與 45W 超快速充電，重度辦公一天更安心。"
+    ],
+    vsPrev: [
+      "電池由 4,400mAh → 5,000mAh、有線快充 25W → 45W。",
+      "超廣角鏡頭 1,200 萬 → 5,000 萬畫素。",
+      "展開厚度 4.2mm → 4.1mm（同為 215g），處理器升級 Snapdragon 8 Elite Gen 5 for Galaxy。"
+    ],
+    faq: {
+      q: "Z Fold8 Ultra 跟 Z Fold8 怎麼選？",
+      a: "要 2 億主鏡 + 3 倍長焦 + 8.0 吋最大螢幕 + 5,000mAh 選 Ultra；要更輕巧（201g）、更寬的 4:3 黃金比例好單手握選 Z Fold8。"
+    }
+  },
+  {
+    id: "z-fold8",
+    category: "手機",
+    series: "Z 系列",
+    name: "Galaxy Z Fold8",
+    compareWith: "Z Fold7",
+    rrpFrom: "$59,900 起",
+    rrpNote: "12+256G",
+    tagline: "三星歷來最輕的大摺疊，全新 4:3 寬螢幕展開像平板、合上好握不窄長。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
+      { label: "螢幕", value: "內頁 7.6\" QXGA+ (4:3, 1–120Hz) / 封面 5.5\" (10:16)" },
+      { label: "電池 / 快充", value: "4,800mAh (45W 有線)" },
+      { label: "相機", value: "5,000 萬主鏡 (OIS) + 5,000 萬超廣角" },
+      { label: "厚度 / 重量", value: "展開 4.5mm / 摺疊 9.7mm / 201g" },
+      { label: "防護", value: "IP48 防塵防水" }
+    ],
+    highlights: [
+      "歷來最輕大摺疊（201g）：重量比 Ultra 再輕 14g，口袋與單手負擔明顯更低。",
+      "全新寬摺疊 4:3 比例：封面 5.5 吋（10:16）更好打字、內頁 7.6 吋（4:3）閱讀文件與追劇視野更接近書本／平板。",
+      "效能與快充同步旗艦：同樣搭載 Snapdragon 8 Elite Gen 5 for Galaxy 與 45W 快充、IP48 防護。"
+    ],
+    vsPrev: [
+      "螢幕改採全新 4:3 寬摺疊比例，重量 215g → 201g。",
+      "電池 4,400mAh → 4,800mAh、快充 25W → 45W。",
+      "相機調整為 5,000 萬雙鏡頭（主鏡 + 5,000 萬超廣角），與 2 億三鏡頭的 Ultra 拉開價格與定位區隔。"
+    ],
+    faq: {
+      q: "沒長焦鏡頭夠用嗎？",
+      a: "日常生活、人像與風景主力使用主鏡頭＋超廣角已非常清晰，若常拍遠景或演唱會建議直上 Z Fold8 Ultra。"
+    }
+  },
+  {
+    id: "z-flip8",
+    category: "手機",
+    series: "Z 系列",
+    name: "Galaxy Z Flip8",
+    compareWith: "Z Flip7",
+    rrpFrom: "$38,900 起",
+    rrpNote: "12+256G",
+    tagline: "歷來最輕巧口袋小摺疊，合起來 4.1 吋大封面直接回訊息、打開是 6.9 吋大螢幕。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600（依市場版本）" },
+      { label: "螢幕", value: "內頁 6.9\" Dynamic AMOLED 2X (1–120Hz) / 封面 4.1\" (120Hz, 2,600 nits)" },
+      { label: "電池 / 快充", value: "4,300mAh (25W 有線 / 15W 無線)" },
+      { label: "相機", value: "5,000 萬主鏡 (OIS) + 1,200 萬超廣角 / 前鏡 1,000 萬" },
+      { label: "厚度 / 重量", value: "展開 6.1mm / 摺疊 13.1mm / 180g" },
+      { label: "防護", value: "IP48 防塵防水、Android 17 / One UI 9" }
+    ],
+    highlights: [
+      "最輕薄 Flip 機身：重量僅 180g、展開薄至 6.1mm，摺疊後 13.1mm 放小廢包零負擔。",
+      "4.1 吋大封面螢幕體驗升級：搭配 Android 17 / One UI 9，封面小工具編排與應用支援更完整。",
+      "旗艦級晶片與實用續航：4,300mAh 雙電池搭配新一代旗艦晶片，兼顧效能、AI 與日常電力。"
+    ],
+    vsPrev: [
+      "更輕薄：重量 188g → 180g、展開厚度 6.5mm → 6.1mm。",
+      "處理器升級至新一代旗艦晶片（Z Flip7 為 Exynos 2500），Galaxy AI 反應更流暢。",
+      "出廠系統升級為 Android 17 / One UI 9，內側邊框手感微調更易單手開合。"
+    ],
+    faq: {
+      q: "小摺疊防水夠嗎？",
+      a: "具備 IP48（防生活潑水與浸水），日常安心，但仍建議避免細沙與強烈水柱沖洗。"
+    }
+  },
+
+  // ---------- 手機｜S 系列（4 款） ----------
+  {
+    id: "s26-ultra",
+    category: "手機",
+    series: "S 系列",
+    name: "Galaxy S26 Ultra",
+    compareWith: "S25 Ultra",
+    rrpFrom: "$49,900 起",
+    rrpNote: "12+256G",
+    tagline: "唯一內建 S Pen、2 億畫素四鏡頭、硬體防窺螢幕加上 60W 快充的安卓機皇。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
+      { label: "螢幕", value: "6.9\" QHD+ Dynamic AMOLED 2X (Gorilla Glass Armor 2)" },
+      { label: "電池 / 快充", value: "5,000mAh (60W 有線快充)" },
+      { label: "相機", value: "2 億主鏡 + 雙望遠（支援 100x 變焦）" },
+      { label: "厚度 / 重量", value: "約 7.9mm / 214g" },
+      { label: "特色", value: "內建 S Pen、硬體智慧防窺螢幕 (Privacy Display)" }
+    ],
+    highlights: [
+      "獨家硬體級智慧防窺螢幕（Privacy Display）：可透過設定限制側面視角，通勤與商務場合不必再貼防窺保護貼。",
+      "首次突破 60W 有線快充：5,000mAh 電池搭配 60W 快充，充電速度為 S26 系列最快。",
+      "2 億畫素全能影像＋內建 S Pen：Gorilla Glass Armor 2 抗反射螢幕搭配雙望遠鏡頭與 AI 錄影／編輯功能，兼顧商務與創作。"
+    ],
+    vsPrev: [
+      "處理器升級 Snapdragon 8 Elite Gen 5 for Galaxy。",
+      "獨家新增硬體智慧防窺螢幕，充電功率由前代 45W → 60W。",
+      "機身更圓潤輕薄（約 7.9mm / 214g），長時間單手握持更舒適。"
+    ],
+    faq: {
+      q: "S26 Ultra 跟 S26+ 差 NT$7,000 值得嗎？",
+      a: "多出 S Pen、硬體防窺螢幕、2 億主鏡＋雙望遠、Gorilla Glass Armor 2 抗反射與 60W 快充，非常超值。"
+    }
+  },
+  {
+    id: "s26-plus",
+    category: "手機",
+    series: "S 系列",
+    name: "Galaxy S26+",
+    compareWith: "S25+",
+    rrpFrom: "$42,900 起",
+    rrpNote: "12+256G",
+    tagline: "不常用 S Pen，但想要大螢幕、大電量與完整旗艦效能的平衡首選。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
+      { label: "螢幕", value: "6.7\" QHD+ Dynamic AMOLED 2X (Victus 2)" },
+      { label: "電池 / 快充", value: "4,900mAh (45W 有線快充)" },
+      { label: "相機", value: "5,000 萬主鏡 + 超廣角 + 望遠" },
+      { label: "容量", value: "12GB + 256GB / 512GB" }
+    ],
+    highlights: [
+      "6.7 吋 QHD+ 高畫質大螢幕：追劇、瀏覽文件與多工分割皆清楚細膩。",
+      "4,900mAh 續航＋45W 快充：電力逼近 Ultra，但機身更輕巧好拿。",
+      "滿血旗艦晶片＋Galaxy AI：與 Ultra 同級 Snapdragon 8 Elite Gen 5 for Galaxy，效能不打折。"
+    ],
+    vsPrev: [
+      "處理器升級 Snapdragon 8 Elite Gen 5 for Galaxy，CPU/GPU 與 NPU AI 運算同步提升。",
+      "強化低光源夜拍與 AI 影像後製，加入新一代專業級錄影與水平鎖定功能。",
+      "系統與 AI 助理互動更主動流暢。"
+    ],
+    faq: {
+      q: "S26+ 512G ($48,900) 和 S26 Ultra 256G ($49,900) 只差 $1,000 怎麼推？",
+      a: "容量要求不高就推直上 S26 Ultra（多防窺、S Pen、長焦與 60W 快充）；一定要 512G 大容量又偏好輕巧手感則推 S26+。"
+    }
+  },
+  {
+    id: "s26",
+    category: "手機",
+    series: "S 系列",
+    name: "Galaxy S26",
+    compareWith: "S25",
+    rrpFrom: "$33,900 起",
+    rrpNote: "12+256G",
+    tagline: "單手就能輕鬆掌握的輕巧小旗艦，螢幕微幅放大到 6.3 吋一樣好握。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
+      { label: "螢幕", value: "6.3\" FHD+ Dynamic AMOLED 2X (Victus 2)" },
+      { label: "電池 / 快充", value: "4,300mAh (25W 有線快充)" },
+      { label: "相機", value: "5,000 萬主鏡 + 超廣角 + 望遠" },
+      { label: "容量", value: "12GB + 256GB / 512GB" }
+    ],
+    highlights: [
+      "單手小旗艦黃金手感：6.3 吋機身輕巧好放口袋，同時享有完整 12GB RAM 與旗艦晶片。",
+      "完整三鏡頭不縮水：具備主鏡頭、超廣角與望遠鏡頭，日常與旅遊拍攝都好用。",
+      "新一代 Galaxy AI 全功能支援：通話翻譯、筆記整理與生成式修圖皆與高階款同步。"
+    ],
+    vsPrev: [
+      "螢幕由 6.2 吋 → 6.3 吋（微幅放大但機身仍維持俐落）。",
+      "處理器升級 Snapdragon 8 Elite Gen 5 for Galaxy，電池提升至 4,300mAh。",
+      "強化低光源夜拍與 AI 錄影穩定性。"
+    ],
+    faq: {
+      q: "S26 跟 S26 FE 差 $8,000 怎麼選？",
+      a: "偏好單手輕巧、頂級高通旗艦效能與 12GB RAM 選 S26；偏好 6.7 吋大螢幕、4,900mAh 大電量＋45W 快充與高 CP 值選 S26 FE。"
+    }
+  },
+  {
+    id: "s26-fe",
+    category: "手機",
+    series: "S 系列",
+    name: "Galaxy S26 FE",
+    compareWith: "S25 FE",
+    rrpFrom: "$25,900 起",
+    rrpNote: "8+256G",
+    tagline: "不到兩萬六就能買到 6.7 吋 AMOLED 大螢幕、45W 快充與 7 代更新的超值輕旗艦。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 2500 (10 核心)" },
+      { label: "螢幕", value: "6.7\" FHD+ Dynamic AMOLED 2X (120Hz)" },
+      { label: "電池 / 快充", value: "4,900mAh (45W 有線 / 15W 無線)" },
+      { label: "相機", value: "5,000 萬三鏡頭（超廣角 + 望遠）" },
+      { label: "容量 / 防護", value: "8GB + 256GB / IP68 / Android 17" }
+    ],
+    highlights: [
+      "旗艦級螢幕與續航下放：6.7 吋 120Hz AMOLED、4,900mAh 大電池、45W 快充＋15W 無線充電與 IP68 防水。",
+      "AI 錄影功能再進化：新增「超穩定動態攝影－水平鎖定」與影片「專屬聚焦」功能。",
+      "7 代 OS ＋ 7 年安全更新：使用週期與正統旗艦 S26 看齊，長期使用更划算。"
+    ],
+    vsPrev: [
+      "處理器由 Exynos 2400 → Exynos 2500，運算效能與 AI 反應更有感。",
+      "出廠搭載 Android 17 / One UI 9（S25 FE 為 Android 16），軟體支援週期更長。",
+      "新增水平鎖定／專屬聚焦錄影與新色；上市價 NT$25,900（S25 FE 為 NT$22,990）。"
+    ],
+    faq: {
+      q: "S26 FE 可以用 KOL 截圖現折 $2,000 嗎？",
+      a: "不行，12 月 KOL 現折不含 S26 FE，但可以參加 KOL 抽獎（美型購物車）。"
+    }
+  },
+
+  // ---------- 手機｜A 系列（5 款） ----------
+  {
+    id: "a57-5g",
+    category: "手機",
+    series: "A 系列",
+    name: "Galaxy A57 5G",
+    compareWith: "A56 5G",
+    rrpFrom: "$19,990 起",
+    rrpNote: "8+256G",
+    tagline: "質感、效能與防護最接近旗艦的中階王者，升級 IP68 防水與超薄 6.9mm 機身。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1680 (Xclipse 550 GPU)" },
+      { label: "螢幕", value: "6.7\" FHD+ Super AMOLED (120Hz, Victus+)" },
+      { label: "電池 / 快充", value: "5,000mAh (45W 快充)" },
+      { label: "相機", value: "5,000 萬 OIS 主鏡 + 1,200 萬超廣角 + 微距 / 前 1,200 萬" },
+      { label: "厚度 / 防護", value: "約 6.9mm / IP68 防塵防水" }
+    ],
+    highlights: [
+      "IP68 防塵防水＋Victus+ 玻璃：防護等級向 S 系列旗艦看齊，耐用度在同價位段極突出。",
+      "纖薄機身＋旗艦級快充：厚度僅約 6.9mm，內建 5,000mAh 電池與 45W 快充。",
+      "1,200 萬超廣角與前鏡 10-bit HDR：拍照細節與錄影動態範圍比入門 A 系列更強。"
+    ],
+    vsPrev: [
+      "處理器由 Exynos 1580 → Exynos 1680（圖形與 AI 運算提升）。",
+      "防護等級由 IP67 → IP68。",
+      "機身更纖薄（約 6.9mm），邊框進一步收窄，質感更精緻。"
+    ],
+    faq: {
+      q: "A57 跟 S26 FE 差 $5,910 怎麼推薦？",
+      a: "一般日常、在意省預算與質感選 A57；需要長焦鏡頭、無線充電、更高階效能與 7 代更新建議加預算上 S26 FE。"
+    }
+  },
+  {
+    id: "a37-5g",
+    category: "手機",
+    series: "A 系列",
+    name: "Galaxy A37 5G",
+    compareWith: "A36 5G",
+    rrpFrom: "$16,990 起",
+    rrpNote: "8+128G",
+    tagline: "主流高 CP 值中階首選，升級 IP68 防水、內建散熱板且首度支援 eSIM。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1480" },
+      { label: "螢幕", value: "6.7\" FHD+ Super AMOLED (120Hz, Vision Booster)" },
+      { label: "電池 / 快充", value: "5,000mAh (45W 超快速充電 2.0)" },
+      { label: "相機", value: "5,000 萬 OIS 主鏡 + 800 萬超廣角 + 500 萬微距 / 前 1,200 萬" },
+      { label: "防護 / 連線", value: "IP68 防塵防水 / 首度支援 eSIM" }
+    ],
+    highlights: [
+      "首度支援 eSIM＋IP68 防水：出國旅遊免換實體 SIM 卡，日常遇到大雨或潑水也安心。",
+      "45W 超快速充電 2.0＋散熱板：同價位少見的快充規格，追劇與輕度遊戲溫度更穩。",
+      "6 代作業系統升級與安全性更新：長輩或學生族群買一台可以安心用很久。"
+    ],
+    vsPrev: [
+      "防護升級至 IP68、導入 Exynos 1480 處理器與散熱板。",
+      "首度支援 eSIM（實體雙卡或 eSIM 組合），出國商旅更便利。",
+      "維持 6.7 吋 120Hz AMOLED 與 45W 快充，並收窄螢幕邊框。"
+    ],
+    faq: {
+      q: "A37 和 A57 主要差在哪？",
+      a: "差在處理器（Exynos 1480 vs 1680）、超廣角（800 萬 vs 1,200 萬）與機身材質／厚度。"
+    }
+  },
+  {
+    id: "a27-5g",
+    category: "手機",
+    series: "A 系列",
+    name: "Galaxy A27 5G",
+    compareWith: "A26 5G",
+    rrpFrom: "$13,490 起",
+    rrpNote: "8+128G",
+    tagline: "預算一萬三左右就能買到高通晶片、120Hz AMOLED 螢幕＋OIS 防手震的實用好機。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon 6 Gen 3" },
+      { label: "螢幕", value: "6.7\" FHD+ Super AMOLED (120Hz)" },
+      { label: "電池 / 快充", value: "5,000mAh (25W 快充)" },
+      { label: "相機", value: "5,000 萬 OIS 主鏡 + 500 萬超廣角 + 200 萬微距 / 前 1,200 萬" },
+      { label: "防護 / 擴充", value: "IP64 / microSD 最高 2TB（無 eSIM）" }
+    ],
+    highlights: [
+      "高通 Snapdragon 6 Gen 3＋120Hz AMOLED：滑社群與看影片順暢度與色彩表現勝過同級 LCD 機型。",
+      "5,000 萬 OIS 主鏡＋最高 2TB 記憶卡擴充：照片不模糊，三選二卡槽方便存大量照片影片。",
+      "6 代 OS 升級＋IP64 防護：實用耐用度高，適合當主力平價機或公務機。"
+    ],
+    vsPrev: [
+      "處理器升級至高通 Snapdragon 6 Gen 3，能耗與穩定度更均衡。",
+      "延續 6.7 吋 120Hz AMOLED、5,000 萬 OIS 與 microSD 2TB 擴充。",
+      "與 A37 明確區隔（A27 為 IP64 / 25W / 無 eSIM，A37 為 IP68 / 45W / 有 eSIM）。"
+    ],
+    faq: {
+      q: "這台有支援 eSIM 或無線充電嗎？",
+      a: "皆無；需要 eSIM 與 IP68 防水建議往上選 A37 5G。"
+    }
+  },
+  {
+    id: "a17-5g",
+    category: "手機",
+    series: "A 系列",
+    name: "Galaxy A17 5G",
+    compareWith: "A16 5G",
+    rrpFrom: "$10,490 起",
+    rrpNote: "6+128G",
+    tagline: "萬元出頭就有 6.7 吋 Super AMOLED 螢幕與 OIS 防手震相機，孝親與學生入門首選。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1330" },
+      { label: "螢幕", value: "6.7\" FHD+ Super AMOLED (90Hz)" },
+      { label: "電池 / 快充", value: "5,000mAh (25W 快充)" },
+      { label: "相機", value: "5,000 萬 OIS 主鏡 + 超廣角 + 微距" },
+      { label: "防護", value: "IP54 防塵防水" }
+    ],
+    highlights: [
+      "萬元級少見 AMOLED＋OIS 防手震：螢幕顯色漂亮，拍文件或孫子比較不易手震模糊。",
+      "5,000mAh 大電量＋25W 快充：日常通話、LINE 與看影片續航穩定。",
+      "IP54 日常防潑水＋長期安全更新：簡單耐用、維修據點方便。"
+    ],
+    vsPrev: [
+      "同為 Exynos 1330 與 6.7 吋 90Hz Super AMOLED，主要在於 OIS 主鏡頭導入與外觀細節微調。",
+      "延續 5,000mAh / 25W 快充與 IP54 防護。"
+    ],
+    faq: {
+      q: "6+128G ($10,490) 還是 8+128G ($11,490) 比較好？",
+      a: "只差 $1,000 多 2GB RAM，LINE 與多 App 切換會更順，建議優先推 8+128G。"
+    }
+  },
+  {
+    id: "a07-5g",
+    category: "手機",
+    series: "A 系列",
+    name: "Galaxy A07 5G",
+    compareWith: "A06",
+    rrpFrom: "$8,090 起",
+    rrpNote: "4+128G",
+    tagline: "八千出頭就有 5G、120Hz 大螢幕與 6,000mAh 超大電池，超強續航入門機。",
+    keySpecs: [
+      { label: "處理器", value: "MediaTek Dimensity 6300" },
+      { label: "螢幕", value: "6.7\" HD+ LCD (120Hz, Gorilla Glass 5)" },
+      { label: "電池 / 快充", value: "6,000mAh (25W 快充)" },
+      { label: "相機", value: "5,000 萬主鏡 + 200 萬景深 / 前 800 萬" },
+      { label: "防護", value: "IP54 防塵防水" }
+    ],
+    highlights: [
+      "6,000mAh 超大電量：全手機產品線中電池容量最大，外送、長輩、備用機超耐用。",
+      "120Hz 螢幕＋搜尋圈 AI 下放：入門價位也能享受高流暢滑動與圈選搜尋便利。",
+      "IP54 防塵防水＋Gorilla Glass 5：比同級塑膠感入門機更耐刮耐潑水。"
+    ],
+    vsPrev: [
+      "網路升級為 5G（搭載天璣 6300；A06 為 4G Helio G85）。",
+      "電池由 5,000mAh → 6,000mAh、螢幕更新率由 60Hz → 120Hz。",
+      "新增 IP54 防護與搜尋圈等基礎 AI 功能。"
+    ],
+    faq: {
+      q: "預算一萬內要選 A07 還是加 $2,400 上 A17？",
+      a: "重視超大電池、最省錢選 A07；重視螢幕細緻度（FHD+ AMOLED）與相機防手震（OIS）建議上 A17。"
+    }
+  },
+
+  // ---------- 平板｜旗艦平板（4 款） ----------
+  {
+    id: "tab-s12-ultra",
+    category: "平板",
+    series: "旗艦平板",
+    name: "Galaxy Tab S12 Ultra",
+    compareWith: "Tab S11 Ultra",
+    rrpFrom: "$46,490 起",
+    rrpNote: "Wi-Fi 12+256G",
+    tagline: "14.6 吋超大巨幕＋天璣 9500 旗艦晶片，直接取代筆電的頂規創作與商務平板。",
+    keySpecs: [
+      { label: "處理器", value: "MediaTek Dimensity 9500" },
+      { label: "螢幕", value: "14.6\" Dynamic AMOLED 2X (120Hz)" },
+      { label: "電池", value: "11,600mAh（續航最長 23 小時）" },
+      { label: "配件 / 防護", value: "隨附 S Pen / IP68 防塵防水" }
+    ],
+    highlights: [
+      "天璣 9500＋NPU 速度提升 61%：高負載繪圖、剪輯與 Galaxy AI 筆記／寫作助理明顯更快。",
+      "14.6 吋巨幕沉浸體驗：修圖、多視窗分割與簡報展示視野震撼，搭配鍵盤套就是行動工作站。",
+      "11,600mAh 長效續航（最長 23 小時）＋IP68：大螢幕依然兼顧全天電力與防塵防水。"
+    ],
+    vsPrev: [
+      "處理器由天璣 9400+ → 天璣 9500，NPU 運算速度提升高達 61%。",
+      "搭配升級版 3D 均熱板，長時間高負載運算與渲染散熱表現更穩定。",
+      "維持 14.6 吋巨幕、11,600mAh 電池、IP68 防護與隨附 S Pen。"
+    ],
+    faq: {
+      q: "鍵盤組跟單機差多少？",
+      a: "12 月 RRP 同容量 +KBD 鍵盤組統一加 $3,100（例：Wi-Fi 256G 單機 $46,490 / 鍵盤組 $49,590）。"
+    }
+  },
+  {
+    id: "tab-s12-plus",
+    category: "平板",
+    series: "旗艦平板",
+    name: "Galaxy Tab S12+",
+    compareWith: "Tab S10+",
+    rrpFrom: "$39,490 起",
+    rrpNote: "Wi-Fi 12+256G",
+    tagline: "12.6 吋黃金比例大螢幕，比 Ultra 更輕巧好帶，一樣搭最新天璣 9500。",
+    keySpecs: [
+      { label: "處理器", value: "MediaTek Dimensity 9500" },
+      { label: "螢幕", value: "12.6\" Dynamic AMOLED 2X (120Hz)" },
+      { label: "電池", value: "10,600mAh（續航最長 21 小時）" },
+      { label: "厚度 / 防護", value: "約 5.3mm / 隨附 S Pen / IP68" }
+    ],
+    highlights: [
+      "12.6 吋攜帶與視野最佳平衡：塞進公事包或背包剛剛好，比 14.6 吋更適合通勤帶出門。",
+      "最新天璣 9500＋升級散熱：效能與 AI 助理速度與 Tab S12 Ultra 完全同級。",
+      "10,600mAh 電池（最長 21 小時）＋IP68：全天筆記與會議不斷電。"
+    ],
+    vsPrev: [
+      "處理器由天璣 9300+ → 天璣 9500，效能與 NPU 大幅躍升。",
+      "機身更薄（約 5.6mm → 5.3mm），電池由 10,090mAh → 10,600mAh。",
+      "螢幕峰值亮度與抗反射升級，磁吸接點與周邊配件調整（舊款鍵盤套不共用）。"
+    ],
+    faq: {
+      q: "Tab S12+ 跟 S12 Ultra 差 $7,000 怎麼選？",
+      a: "主要放在定點辦公、繪圖或追求最大螢幕選 S12 Ultra；常背出門咖啡廳／上課選 S12+。"
+    }
+  },
+  {
+    id: "tab-s11-ultra",
+    category: "平板",
+    series: "旗艦平板",
+    name: "Galaxy Tab S11 Ultra",
+    compareWith: "Tab S10 Ultra",
+    rrpFrom: "依門市公告為主",
+    rrpNote: "12月 RRP 未列",
+    tagline: "14.6 吋、5.1mm 極薄機身搭配 1,600 nits 高亮巨幕，預算友善的前代巨幕旗艦。",
+    keySpecs: [
+      { label: "處理器", value: "MediaTek Dimensity 9400+" },
+      { label: "螢幕", value: "14.6\" Dynamic AMOLED 2X (120Hz, 1,600 nits)" },
+      { label: "電池 / 快充", value: "11,600mAh (45W 快充)" },
+      { label: "厚度 / 重量", value: "5.1mm / 約 692g" },
+      { label: "配件 / 防護", value: "隨附 IP68 S Pen / IP68 防塵防水" }
+    ],
+    highlights: [
+      "5.1mm 極薄＋692g 輕量化巨幕：14.6 吋大平板依然纖薄好拿，邊框僅 5.2mm。",
+      "1,600 nits 峰值亮度＋抗反射：戶外強光或窗邊閱讀、追 HDR 影片依然清晰通透。",
+      "天璣 9400+ ＋完整 Galaxy AI & DeX：支援 microSD 最高 2TB 擴充，多工依然強悍。"
+    ],
+    vsPrev: [
+      "處理器由天璣 9300+ → 天璣 9400+。",
+      "機身更薄更輕（5.4mm → 5.1mm、718g → 692g）。",
+      "峰值亮度大幅提升（930 nits → 1,600 nits）。"
+    ],
+    faq: {
+      q: "跟新款 Tab S12 Ultra 怎麼比？",
+      a: "兩者螢幕尺寸與電池相同，主要差在處理器（天璣 9400+ vs 9500）與 12 月購機活動／贈品資格。"
+    }
+  },
+  {
+    id: "tab-s11",
+    category: "平板",
+    series: "旗艦平板",
+    name: "Galaxy Tab S11",
+    compareWith: "Tab S9（前代標準旗艦）",
+    rrpFrom: "$31,990 起",
+    rrpNote: "Wi-Fi 12+128G",
+    tagline: "唯一 11 吋輕巧 AMOLED 旗艦平板，單手追劇、做筆記毫無負擔。",
+    keySpecs: [
+      { label: "處理器", value: "MediaTek Dimensity 9400+" },
+      { label: "螢幕", value: "11.0\" Dynamic AMOLED 2X (2560×1600, 120Hz, 1,600 nits)" },
+      { label: "電池 / 快充", value: "8,400mAh (45W 快充)" },
+      { label: "容量 / 擴充", value: "12GB + 128/256GB（microSD 最高 2TB）" },
+      { label: "配件 / 防護", value: "隨附 IP68 S Pen / IP68 防塵防水" }
+    ],
+    highlights: [
+      "11 吋小巧旗艦 AMOLED：色彩與黑位比 FE/Lite 的 LCD 面板明顯更細緻通透。",
+      "滿血天璣 9400+ ＋12GB RAM：小尺寸依然保有頂級遊戲、繪圖與 Galaxy AI 體驗。",
+      "全機＋S Pen 皆 IP68 防塵防水：泡澡追劇或戶外寫筆記更安心。"
+    ],
+    vsPrev: [
+      "（註：Tab S10 系列未推出標準 11 吋款）處理器跨級升級為天璣 9400+。",
+      "峰值亮度達 1,600 nits，且 microSD 擴充最高支援至 2TB。"
+    ],
+    faq: {
+      q: "Tab S11 還是 Tab S10 FE？",
+      a: "兩者都是約 11 吋，但 S11 是 AMOLED + 天璣 9400+ 旗艦晶片 + 12GB RAM，適合重度繪圖與追劇；預算控選 Tab S10 FE。"
+    }
+  },
+
+  // ---------- 平板｜FE / Lite 平板（3 款） ----------
+  {
+    id: "tab-s10-fe-plus",
+    category: "平板",
+    series: "FE / Lite 平板",
+    name: "Galaxy Tab S10 FE+",
+    compareWith: "Tab S9 FE+",
+    rrpFrom: "$23,490 起",
+    rrpNote: "Wi-Fi 8+128G",
+    tagline: "FE 系列歷來最大 13.1 吋螢幕＋IP68 防水＋盒裝直接送 S Pen，學生與辦公高 CP 值。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1580" },
+      { label: "螢幕", value: "13.1\" WQXGA+ TFT LCD (90Hz)" },
+      { label: "電池 / 快充", value: "10,900mAh (45W 快充)" },
+      { label: "容量 / 擴充", value: "8/12GB + 128/256GB（microSD 2TB）" },
+      { label: "相機 / 防護", value: "前 1,200 萬 / 後 1,300 萬 / IP68 / 隨附 S Pen" }
+    ],
+    highlights: [
+      "13.1 吋超大螢幕（FE 歷來最大）：同時看講義＋寫筆記分割視窗空間超寬敞。",
+      "10,900mAh 超大電池＋45W 快充：上課一整天不帶行動電源也撐得住。",
+      "IP68 防水＋隨附 S Pen＋Samsung DeX：實用功能一次給齊，價格只需旗艦約一半。"
+    ],
+    vsPrev: [
+      "螢幕由 12.4 吋 → 13.1 吋，邊框更窄。",
+      "處理器由 Exynos 1380 → Exynos 1580，效能與多工明顯提升。",
+      "電池由 10,090mAh → 10,900mAh，並導入搜尋圈、物件橡皮擦等 Galaxy AI 功能。"
+    ],
+    faq: {
+      q: "FE+ 的 S Pen 需要充電嗎？",
+      a: "不用（磁吸收納、無藍牙遙控功能），隨時拿起來就能寫。"
+    }
+  },
+  {
+    id: "tab-s10-fe",
+    category: "平板",
+    series: "FE / Lite 平板",
+    name: "Galaxy Tab S10 FE",
+    compareWith: "Tab S9 FE",
+    rrpFrom: "$17,490 起",
+    rrpNote: "Wi-Fi 8+128G",
+    tagline: "不到一萬八就享有 IP68 防水、45W 快充與隨附 S Pen 的全能國民平板。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1580" },
+      { label: "螢幕", value: "10.9\" WUXGA+ LCD (90Hz/120Hz 依市場版本標示)" },
+      { label: "電池 / 快充", value: "8,000mAh (45W 快充)" },
+      { label: "容量 / 擴充", value: "8/12GB + 128/256GB（microSD 2TB）" },
+      { label: "配件 / 防護", value: "隨附 S Pen / IP68 防塵防水" }
+    ],
+    highlights: [
+      "全能中階價位：日常筆記、追劇、視訊會議與輕度剪輯都順暢。",
+      "IP68 防塵防水＋45W 快充：同價位平板少見的高防護與快充規格。",
+      "盒裝附贈 S Pen＋支援 Samsung DeX：開箱即用，不必再額外花錢買筆。"
+    ],
+    vsPrev: [
+      "處理器由 Exynos 1380 → Exynos 1580，反應速度更有感。",
+      "新增 Galaxy AI 功能（搜尋圈、物件橡皮擦等），並支援 microSD 最高 2TB 擴充。"
+    ],
+    faq: {
+      q: "Tab S10 FE 跟 S10 FE+ 差 $6,000 怎麼挑？",
+      a: "差在螢幕（10.9\" vs 13.1\"）與電池（8,000 vs 10,900mAh），常手持或放小包包選 FE，放桌面做筆記／分屏選 FE+。"
+    }
+  },
+  {
+    id: "tab-s10-lite",
+    category: "平板",
+    series: "FE / Lite 平板",
+    name: "Galaxy Tab S10 Lite",
+    compareWith: "Tab S6 Lite (2024)",
+    rrpFrom: "$13,490 起",
+    rrpNote: "Wi-Fi 6+128G",
+    tagline: "預算一萬三就能入手，盒裝直接附 S Pen 的超值學生入門平板。",
+    keySpecs: [
+      { label: "處理器", value: "Exynos 1380" },
+      { label: "螢幕", value: "10.9\" WUXGA+ TFT LCD (90Hz, 600 nits)" },
+      { label: "電池 / 快充", value: "8,000mAh (25W 快充)" },
+      { label: "容量 / 擴充", value: "6/8GB + 128/256GB（microSD 2TB）" },
+      { label: "配件", value: "隨附 S Pen" }
+    ],
+    highlights: [
+      "價格親民卻隨附 S Pen：學生上課抄筆記、圈重點 CP 值極高。",
+      "90Hz 螢幕＋Vision Booster (600 nits)：滑動順暢且明亮，適合閱讀電子書與看網課。",
+      "8,000mAh 大電池＋microSD 2TB：續航夠用、儲存擴充彈性大。"
+    ],
+    vsPrev: [
+      "螢幕由 10.4 吋 (60Hz) → 10.9 吋 (90Hz)，視野更大更流暢。",
+      "處理器升級 Exynos 1380、電池由 7,040mAh → 8,000mAh、充電 15W → 25W。"
+    ],
+    faq: {
+      q: "Tab S10 Lite 跟 Tab S10 FE 差 $4,000 怎麼比？",
+      a: "差在處理器（Exynos 1380 vs 1580）、快充（25W vs 45W）與防水（無 IP68 vs 有 IP68）。"
+    }
+  },
+
+  // ---------- 穿戴｜智慧手錶（2 款） ----------
+  {
+    id: "watch-ultra-2",
+    category: "穿戴",
+    series: "智慧手錶",
+    name: "Galaxy Watch Ultra 2",
+    compareWith: "Watch Ultra (2025)",
+    rrpFrom: "$22,900",
+    rrpNote: "單一規格",
+    tagline: "全球最亮 5,000 nits 螢幕＋專業深潛認證＋60 小時續航的極限戶外旗艦手錶。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon Wear Elite" },
+      { label: "螢幕", value: "1.52\" 螢幕（5,000 nits 峰值亮度）" },
+      { label: "電池 / 續航", value: "800mAh（最長 60 小時、約 30 分鐘充至 40%）" },
+      { label: "材質 / 防護", value: "鈦金屬錶殼 / IP69K / 10ATM / EN13319 潛水認證" }
+    ],
+    highlights: [
+      "5,000 nits 超高亮螢幕：強烈陽光、雪地或戶外越野跑依然清晰易讀。",
+      "800mAh 最大電池＋60 小時續航：支援快充（約 30 分鐘充至 40%），多日行程免帶充電器。",
+      "專業級防護與越野運動功能：EN13319 專業潛水認證（支援約 40 公尺水下）、IP69K / 10ATM、GPX 路線載入與補水提醒。"
+    ],
+    vsPrev: [
+      "處理器升級 Snapdragon Wear Elite，機身更輕薄服貼。",
+      "電池由 590mAh → 800mAh，螢幕亮度由 3,000 nits → 5,000 nits。",
+      "防護再升級，新增 EN13319 專業潛水認證與 IP69K。"
+    ],
+    faq: {
+      q: "一般人需要買到 Ultra 2 嗎？",
+      a: "有越野跑、潛水、長距離登山或極度討厭天天充電的客群推 Ultra 2；純日常通勤與睡覺配戴推輕薄的 Watch9。"
+    }
+  },
+  {
+    id: "watch-9",
+    category: "穿戴",
+    series: "智慧手錶",
+    name: "Galaxy Watch9",
+    compareWith: "Watch8",
+    rrpFrom: "$12,900 起",
+    rrpNote: "BT 40mm",
+    tagline: "更貼手、更好戴的日常健康管家，40mm 小錶電量暴增 20%。",
+    keySpecs: [
+      { label: "處理器", value: "Snapdragon Wear Elite" },
+      { label: "螢幕", value: "1.5\" / 1.3\" 螢幕（最高 3,000 nits）" },
+      { label: "電池", value: "40mm 390mAh / 44mm 約 449mAh" },
+      { label: "系統 / 防護", value: "Wear OS 7 / One UI Watch 9 (整合 Gemini) / IP68 / 5ATM" }
+    ],
+    highlights: [
+      "全新 Vitals（生命徵象）與心肺負荷追蹤：睡眠持續追蹤心率、血氧、體溫、呼吸頻率與 HRV，並提供每日心血管負荷評估。",
+      "Snapdragon Wear Elite＋瞬扣錶帶：效能功耗更優化，錶帶貼合度提升讓健康感測更精準。",
+      "40mm 電量有感升級：小錶款電池由 325mAh 提升至 390mAh，改善一日一充焦慮。"
+    ],
+    vsPrev: [
+      "處理器由 Exynos W1000 → Snapdragon Wear Elite。",
+      "40mm 電池提升約 20%（325mAh → 390mAh）；44mm 微升至約 449mAh。",
+      "系統升級 Wear OS 7 / One UI Watch 9（整合 Gemini），新增 Vitals、Heart Health Score 與瞬扣錶帶。"
+    ],
+    faq: {
+      q: "Watch9 BT 跟 LTE 怎麼選？",
+      a: "LTE 版（+$2,000）可獨立通話與接收訊息，外出跑步不用帶手機；平常手機都在身邊選 BT 版即可。"
+    }
+  },
+
+  // ---------- 穿戴｜無線耳機（2 款） ----------
+  {
+    id: "buds-4-pro",
+    category: "穿戴",
+    series: "無線耳機",
+    name: "Galaxy Buds4 Pro",
+    compareWith: "Buds3 Pro",
+    rrpFrom: "$7,490",
+    rrpNote: "單一規格",
+    tagline: "全新金屬切割耳機柄＋上掀透明盒，音質、降噪與 IP57 防水都攻頂的入耳旗艦。",
+    keySpecs: [
+      { label: "配戴 / 防護", value: "入耳式（S/M/L 耳塞）/ IP57" },
+      { label: "單體 / 音訊", value: "雙路揚聲器（低音擴大 19.8%＋獨立高音＋雙擴大機）/ 24-bit Hi-Fi" },
+      { label: "降噪", value: "ANC 2.0（語音偵測 / 警笛偵測）" },
+      { label: "續航", value: "開 ANC 6h / 總 26h（關 ANC 7h / 30h）" }
+    ],
+    highlights: [
+      "雙路揚聲器＋24-bit Hi-Fi 無失真音質：低音單體振膜面積較前代擴大 19.8%，細節層次更震撼。",
+      "ANC 2.0 智慧降噪＋安全偵測：支援語音偵測與警笛偵測，聽到呼喚或救護車會自動切換環境音。",
+      "IP57 高防護＋16kHz 超寬頻通話：嘈雜街頭通話更清晰，雨天或流汗運動更放心。"
+    ],
+    vsPrev: [
+      "外觀全面改版：金屬切割耳機柄＋內凹式捏合觸控區＋上掀式透明充電盒。",
+      "低音單體面積擴大 19.8%，升級 ANC 2.0 與 16kHz 超寬頻通話麥克風。",
+      "深度整合 Galaxy AI 即時翻譯與 360 度頭部追蹤。"
+    ],
+    faq: {
+      q: "Buds4 Pro 跟 Buds4 怎麼推薦？",
+      a: "追求最強降噪、入耳式隔音、Hi-Fi 音質與 IP57 選 Pro；不喜歡塞耳道、重視輕盈配戴與預算選 Buds4。"
+    }
+  },
+  {
+    id: "buds-4",
+    category: "穿戴",
+    series: "無線耳機",
+    name: "Galaxy Buds4",
+    compareWith: "Buds3",
+    rrpFrom: "$5,190",
+    rrpNote: "單一規格",
+    tagline: "不愛侵入耳道的開放式配戴，這次也下放環境音與自適應主動降噪。",
+    keySpecs: [
+      { label: "配戴 / 防護", value: "開放式（無耳塞套）/ IP54" },
+      { label: "單體", value: "11mm 單動圈動態驅動單體" },
+      { label: "降噪", value: "自適應主動式降噪 (Adaptive ANC)＋環境音模式" },
+      { label: "續航", value: "開 ANC 5h / 總 24h（關 ANC 6h / 30h）" }
+    ],
+    highlights: [
+      "開放式舒適久戴：無耳塞壓迫感，適合長時間辦公、視訊與日常通勤。",
+      "首度下放環境音模式＋自適應 ANC：開放式設計也能兼顧基本消噪與聽取周遭人聲。",
+      "全新透明盒外觀＋Galaxy AI 生態：支援即時翻譯、語音助理與 360 度環繞音訊。"
+    ],
+    vsPrev: [
+      "外觀改為金屬切割耳機柄＋內凹觸控區＋上掀式透明充電盒。",
+      "低音單體放大（比前代大約 19.8%）、首度下放環境音模式。",
+      "通話升級 16kHz 超寬頻規格，嘈雜環境收音更清楚。"
+    ],
+    faq: {
+      q: "Buds4 電池可以用一整天嗎？",
+      a: "關 ANC 單次 6 小時、搭充電盒最長 30 小時；開 ANC 單次 5 小時、搭充電盒 24 小時，日常通勤絕對夠用。"
+    }
+  }
+];
