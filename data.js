@@ -1840,7 +1840,7 @@ const PRODUCT_FEATURES = [
       { label: "防護", value: "IP48 防塵防水、雙層 Flex Titanium 鈦金屬鉸鏈" }
     ],
     highlights: [
-      "超薄機身與 3,000 nits 高亮大螢幕：展開僅 4.1mm、重 215g，8.0 吋內頁支援 AR 抗反光與並排多重視窗 Galaxy AI。",
+      "超薄機身與最高 3,000 nits 大螢幕：展開僅 4.1mm、重 215g，8.0 吋內頁支援 AR 抗反光與並排多重視窗 Galaxy AI。",
       "摺疊機頂級三鏡頭：2 億畫素主鏡頭搭配 5,000 萬畫素超廣角與 3 倍光學長焦，影像直逼 S 系列 Ultra。",
       "續航與快充雙升級：內建 5,000mAh 雙電池與 45W 超快速充電，重度辦公一天更安心。"
     ],
@@ -1931,7 +1931,7 @@ const PRODUCT_FEATURES = [
     compareWith: "S25 Ultra",
     rrpFrom: "$49,900 起",
     rrpNote: "12+256G",
-    tagline: "唯一內建 S Pen、2 億畫素四鏡頭、硬體防窺螢幕加上 60W 快充的安卓機皇。",
+    tagline: "唯一內建 S Pen、2 億畫素四鏡頭、硬體防窺螢幕加上 60W 快充的 Android 頂規旗艦。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
       { label: "螢幕", value: "6.9\" QHD+ Dynamic AMOLED 2X (Gorilla Glass Armor 2)" },
@@ -1975,7 +1975,7 @@ const PRODUCT_FEATURES = [
     highlights: [
       "6.7 吋 QHD+ 高畫質大螢幕：追劇、瀏覽文件與多工分割皆清楚細膩。",
       "4,900mAh 續航＋45W 快充：電力逼近 Ultra，但機身更輕巧好拿。",
-      "滿血旗艦晶片＋Galaxy AI：與 Ultra 同級 Snapdragon 8 Elite Gen 5 for Galaxy，效能不打折。"
+      "同級旗艦晶片＋Galaxy AI：與 Ultra 同樣搭載 Snapdragon 8 Elite Gen 5 for Galaxy，效能不打折。"
     ],
     vsPrev: [
       "處理器升級 Snapdragon 8 Elite Gen 5 for Galaxy，CPU/GPU 與 NPU AI 運算同步提升。",
@@ -2140,7 +2140,7 @@ const PRODUCT_FEATURES = [
       "6 代 OS 升級＋IP64 防護：實用耐用度高，適合當主力平價機或公務機。"
     ],
     vsPrev: [
-      "處理器升級至高通 Snapdragon 6 Gen 3，能耗與穩定度更均衡。",
+      "處理器升級至高通 Snapdragon 6 Gen 3，省電與穩定度更均衡。",
       "延續 6.7 吋 120Hz AMOLED、5,000 萬 OIS 與 microSD 2TB 擴充。",
       "與 A37 明確區隔（A27 為 IP64 / 25W / 無 eSIM，A37 為 IP68 / 45W / 有 eSIM）。"
     ],
@@ -2232,12 +2232,12 @@ const PRODUCT_FEATURES = [
     ],
     highlights: [
       "天璣 9500＋NPU 速度提升 61%：高負載繪圖、剪輯與 Galaxy AI 筆記／寫作助理明顯更快。",
-      "14.6 吋大螢幕沉浸體驗：修圖、多視窗分割與簡報展示視野開闊，搭配鍵盤套就是行動工作站。",
+      "14.6 吋大螢幕使用體驗：修圖、多視窗分割與簡報展示視野開闊，搭配鍵盤套就是行動工作站。",
       "11,600mAh 長效續航（最長 23 小時）＋IP68：大螢幕依然兼顧全天電力與防塵防水。"
     ],
     vsPrev: [
       "處理器由天璣 9400+ → 天璣 9500，NPU 運算速度提升高達 61%。",
-      "搭配升級版 3D 均熱板，長時間高負載運算與渲染散熱表現更穩定。",
+      "搭配升級版 3D 均熱板，長時間高負載運算與影片輸出散熱更穩定。",
       "維持 14.6 吋大螢幕、11,600mAh 電池、IP68 防護與隨附 S Pen。"
     ],
     faq: {
@@ -2285,7 +2285,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S10 Ultra",
     rrpFrom: "依門市公告為主",
     rrpNote: "12月 RRP 未列",
-    tagline: "14.6 吋、5.1mm 超薄機身搭配 1,600 nits 高亮大螢幕，預算友善的前代大尺寸旗艦。",
+    tagline: "14.6 吋、5.1mm 超薄機身搭配 1,600 nits 高亮度大螢幕，預算友善的前代大尺寸旗艦。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9400+" },
       { label: "螢幕", value: "14.6\" Dynamic AMOLED 2X (120Hz, 1,600 nits)" },
@@ -2294,7 +2294,7 @@ const PRODUCT_FEATURES = [
       { label: "配件 / 防護", value: "隨附 IP68 S Pen / IP68 防塵防水" }
     ],
     highlights: [
-      "5.1mm 超薄＋692g 輕量化大螢幕：14.6 吋大平板依然纖薄好拿，邊框僅 5.2mm。",
+      "5.1mm 超薄＋692g 輕巧大尺寸：14.6 吋大平板依然纖薄好拿，邊框僅 5.2mm。",
       "1,600 nits 峰值亮度＋抗反射：戶外強光或窗邊閱讀、追 HDR 影片依然清晰通透。",
       "天璣 9400+ ＋完整 Galaxy AI & DeX：支援 microSD 最高 2TB 擴充，多工依然強悍。"
     ],
@@ -2327,7 +2327,7 @@ const PRODUCT_FEATURES = [
     ],
     highlights: [
       "11 吋小巧旗艦 AMOLED：色彩與黑位比 FE/Lite 的 LCD 面板明顯更細緻通透。",
-      "滿血天璣 9400+ ＋12GB RAM：小尺寸依然保有頂級遊戲、繪圖與 Galaxy AI 體驗。",
+      "同級旗艦天璣 9400+ ＋12GB RAM：小尺寸依然保有頂級遊戲、繪圖與 Galaxy AI 體驗。",
       "全機＋S Pen 皆 IP68 防塵防水：泡澡追劇或戶外寫筆記更安心。"
     ],
     vsPrev: [
@@ -2336,7 +2336,7 @@ const PRODUCT_FEATURES = [
     ],
     faq: {
       q: "Tab S11 還是 Tab S10 FE？",
-      a: "兩者都是約 11 吋，但 S11 是 AMOLED + 天璣 9400+ 旗艦晶片 + 12GB RAM，適合重度繪圖與追劇；預算控選 Tab S10 FE。"
+      a: "兩者都是約 11 吋，但 S11 是 AMOLED + 天璣 9400+ 旗艦晶片 + 12GB RAM，適合重度繪圖與追劇；重視預算的顧客選 Tab S10 FE。"
     }
   },
 
@@ -2401,7 +2401,7 @@ const PRODUCT_FEATURES = [
     ],
     faq: {
       q: "Tab S10 FE 跟 S10 FE+ 差 $6,000 怎麼挑？",
-      a: "差在螢幕（10.9\" vs 13.1\"）與電池（8,000 vs 10,900mAh），常手持或放小包包選 FE，放桌面做筆記／分屏選 FE+。"
+      a: "差在螢幕（10.9\" vs 13.1\"）與電池（8,000 vs 10,900mAh），常手持或放小包包選 FE，放桌面做筆記／分割視窗選 FE+。"
     }
   },
   {
@@ -2423,7 +2423,7 @@ const PRODUCT_FEATURES = [
     ],
     highlights: [
       "價格親民卻隨附 S Pen：學生上課抄筆記、圈重點 CP 值極高。",
-      "90Hz 螢幕＋Vision Booster (600 nits)：滑動順暢且明亮，適合閱讀電子書與看網課。",
+      "90Hz 螢幕＋Vision Booster (600 nits)：滑動順暢且明亮，適合閱讀電子書與看線上課程。",
       "8,000mAh 大電池＋microSD 2TB：續航夠用、儲存擴充彈性大。"
     ],
     vsPrev: [
@@ -2454,7 +2454,7 @@ const PRODUCT_FEATURES = [
       { label: "材質 / 防護", value: "鈦金屬錶殼 / IP69K / 10ATM / EN13319 潛水認證" }
     ],
     highlights: [
-      "5,000 nits 超高亮螢幕：強烈陽光、雪地或戶外越野跑依然清晰易讀。",
+      "最高 5,000 nits 亮度螢幕：強烈陽光、雪地或戶外越野跑依然清晰易讀。",
       "800mAh 最大電池＋60 小時續航：支援快充（約 30 分鐘充至 40%），多日行程免帶充電器。",
       "專業級防護與越野運動功能：EN13319 專業潛水認證（支援約 40 公尺水下）、IP69K / 10ATM、GPX 路線載入與補水提醒。"
     ],
@@ -2477,7 +2477,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Watch8",
     rrpFrom: "$12,900 起",
     rrpNote: "BT 40mm",
-    tagline: "更貼手、更好戴的日常健康管家，40mm 小錶電量暴增 20%。",
+    tagline: "更貼手、更好戴的日常健康管家，40mm 小錶電量提升 20%。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon Wear Elite" },
       { label: "螢幕", value: "1.5\" / 1.3\" 螢幕（最高 3,000 nits）" },
@@ -2486,7 +2486,7 @@ const PRODUCT_FEATURES = [
     ],
     highlights: [
       "全新 Vitals（生命徵象）與心肺負荷追蹤：睡眠持續追蹤心率、血氧、體溫、呼吸頻率與 HRV，並提供每日心血管負荷評估。",
-      "Snapdragon Wear Elite＋瞬扣錶帶：效能功耗更優化，錶帶貼合度提升讓健康感測更精準。",
+      "Snapdragon Wear Elite＋瞬扣錶帶：效能與省電表現更佳，錶帶貼合度提升讓健康感測更精準。",
       "40mm 電量有感升級：小錶款電池由 325mAh 提升至 390mAh，改善一日一充焦慮。"
     ],
     vsPrev: [
@@ -2510,7 +2510,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Buds3 Pro",
     rrpFrom: "$7,490",
     rrpNote: "單一規格",
-    tagline: "全新金屬切割耳機柄＋上掀透明盒，音質、降噪與 IP57 防水都攻頂的入耳旗艦。",
+    tagline: "全新金屬切割耳機柄＋上掀透明盒，音質、降噪與 IP57 防水規格齊全的入耳旗艦。",
     keySpecs: [
       { label: "配戴 / 防護", value: "入耳式（S/M/L 耳塞）/ IP57" },
       { label: "單體 / 音訊", value: "雙路揚聲器（低音擴大 19.8%＋獨立高音＋雙擴大機）/ 24-bit Hi-Fi" },
@@ -2518,7 +2518,7 @@ const PRODUCT_FEATURES = [
       { label: "續航", value: "開 ANC 6h / 總 26h（關 ANC 7h / 30h）" }
     ],
     highlights: [
-      "雙路揚聲器＋24-bit Hi-Fi 無失真音質：低音單體振膜面積較前代擴大 19.8%，細節層次更震撼。",
+      "雙路揚聲器＋24-bit Hi-Fi 無失真音質：低音單體振膜面積較前代擴大 19.8%，細節層次更豐富。",
       "ANC 2.0 智慧降噪＋安全偵測：支援語音偵測與警笛偵測，聽到呼喚或救護車會自動切換環境音。",
       "IP57 高防護＋16kHz 超寬頻通話：嘈雜街頭通話更清晰，雨天或流汗運動更放心。"
     ],
@@ -2541,16 +2541,16 @@ const PRODUCT_FEATURES = [
     compareWith: "Buds3",
     rrpFrom: "$5,190",
     rrpNote: "單一規格",
-    tagline: "不愛侵入耳道的開放式配戴，這次也下放環境音與自適應主動降噪。",
+    tagline: "不喜歡塞入耳道的開放式配戴，這次也下放環境音與智慧主動式降噪。",
     keySpecs: [
       { label: "配戴 / 防護", value: "開放式（無耳塞套）/ IP54" },
       { label: "單體", value: "11mm 單動圈動態驅動單體" },
-      { label: "降噪", value: "自適應主動式降噪 (Adaptive ANC)＋環境音模式" },
+      { label: "降噪", value: "智慧主動式降噪 (Adaptive ANC)＋環境音模式" },
       { label: "續航", value: "開 ANC 5h / 總 24h（關 ANC 6h / 30h）" }
     ],
     highlights: [
       "開放式舒適久戴：無耳塞壓迫感，適合長時間辦公、視訊與日常通勤。",
-      "首度下放環境音模式＋自適應 ANC：開放式設計也能兼顧基本消噪與聽取周遭人聲。",
+      "首度下放環境音模式＋智慧主動式降噪 (Adaptive ANC)：開放式設計也能兼顧基本消噪與聽取周遭人聲。",
       "全新透明盒外觀＋Galaxy AI 生態：支援即時翻譯、語音助理與 360 度環繞音訊。"
     ],
     vsPrev: [
