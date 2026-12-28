@@ -1823,6 +1823,12 @@ const PRODUCT_FEATURES = [
   // ---------- 手機｜Z 系列（3 款） ----------
   {
     id: "z-fold8-ultra",
+    tags: ["支援 eSIM","2億畫素"],
+    media: [
+      { type: "youtube", source: "SamsungTaiwan", title: "並排多重視窗 × Galaxy AI 即時協助", duration: "0:21", url: "https://www.youtube.com/watch?v=WRifZazxHW0" },
+      { type: "youtube", source: "星技能官方教學", title: "三種開啟多工視窗的方法", duration: "0:54", url: "https://www.youtube.com/watch?v=S6kBYkkvdAU" },
+      { type: "youtube", source: "SamsungTaiwan", title: "超薄摺疊機身與耐用結構展示", duration: "0:06", url: "https://www.youtube.com/shorts/1mGDu5J_ewM" }
+    ],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/f2607/gallery/tw-galaxy-z-fold8-ultra-f976-sm-f9760zvobri-thumb-553863122?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "Z 系列",
@@ -1856,6 +1862,12 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "z-fold8",
+    tags: ["支援 eSIM"],
+    media: [
+      { type: "youtube", source: "SamsungTaiwan", title: "並排多重視窗靈活排列與旋轉切換", duration: "0:16", url: "https://www.youtube.com/shorts/ZKBR1qN_w-M" },
+      { type: "youtube", source: "SamsungTaiwan", title: "4:3 寬螢幕多元玩法：社群、追劇、閱讀", duration: "0:36", url: "https://www.youtube.com/watch?v=ALJRoM49yA4" },
+      { type: "youtube", source: "SamsungTaiwan", title: "像口袋裡的書本：輕巧翻頁體驗", duration: "0:07", url: "https://www.youtube.com/shorts/FJwpXEgy5kc" }
+    ],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/f2607/gallery/tw-galaxy-z-fold8-f971-sm-f9710lvobri-thumb-553863218?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "Z 系列",
@@ -1889,6 +1901,12 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "z-flip8",
+    tags: ["支援 eSIM"],
+    media: [
+      { type: "youtube", source: "SamsungTaiwan", title: "FlexWindow 封面螢幕 × Galaxy AI 操作", duration: "0:25", url: "https://www.youtube.com/shorts/nAhP52vOktc" },
+      { type: "youtube", source: "SamsungTaiwan", title: "FlexCam 免手持雙向錄影拍法", duration: "0:26", url: "https://www.youtube.com/shorts/XUUitYX4eKY" },
+      { type: "youtube", source: "星技能官方教學", title: "如何在封面螢幕直接啟動水平鎖定", duration: "0:31", url: "https://www.youtube.com/watch?v=IPjlnIHk8Ew" }
+    ],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/f2607/gallery/tw-galaxy-zflip8-f776-sm-f7760lipbri-thumb-553862853?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "Z 系列",
@@ -1924,6 +1942,10 @@ const PRODUCT_FEATURES = [
   // ---------- 手機｜S 系列（4 款） ----------
   {
     id: "s26-ultra",
+    tags: ["附 S Pen","IP68+ 防水","支援 eSIM","2億畫素"],
+    media: [
+      { type: "threads", source: "Threads 實拍", title: "S26 Ultra 演唱會實拍畫面（門市社群實測）", duration: "實拍分享", url: "https://www.threads.com/share/G2bycBoCO" }
+    ],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/s2602/gallery/tw-galaxy-s26-ultra-s948-sm-s9480zvobri-thumb-550761911?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "S 系列",
@@ -1957,6 +1979,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "s26-plus",
+    tags: ["IP68+ 防水","支援 eSIM"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/s2602/gallery/tw-galaxy-s26-s947-sm-s9470zvobri-thumb-550879618?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "S 系列",
@@ -1989,6 +2012,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "s26",
+    tags: ["IP68+ 防水","支援 eSIM"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/s2602/gallery/tw-galaxy-s26-s942-sm-s9420zvpbri-thumb-550880382?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "S 系列",
@@ -2021,6 +2045,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "s26-fe",
+    tags: ["IP68+ 防水","支援 eSIM"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-s741blgcbri/gallery/tw-galaxy-s26-fe-sm-s741-sm-s741blgcbri-thumb-554201560?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "S 系列",
@@ -2055,6 +2080,7 @@ const PRODUCT_FEATURES = [
   // ---------- 手機｜A 系列（5 款） ----------
   {
     id: "a57-5g",
+    tags: ["IP68+ 防水","支援 eSIM"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-a576bdbubri/gallery/tw-galaxy-a57-5g-sm-a576-sm-a576bdbubri-thumb-551696449?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "A 系列",
@@ -2087,6 +2113,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "a37-5g",
+    tags: ["IP68+ 防水","支援 eSIM"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-a376blvtbri/gallery/tw-galaxy-a37-5g-sm-a376-sm-a376blvtbri-thumb-551696229?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "A 系列",
@@ -2119,6 +2146,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "a27-5g",
+    tags: [],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-a2760lghbri/gallery/tw-galaxy-a27-5g-sm-a276-sm-a2760lghbri-thumb-553431945?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "A 系列",
@@ -2151,6 +2179,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "a17-5g",
+    tags: [],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-a1760zkcbri/gallery/tw-galaxy-a17-5g-sm-a176-sm-a1760zkcbri-thumb-548521651?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "A 系列",
@@ -2182,6 +2211,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "a07-5g",
+    tags: [],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-a076blvbbri/gallery/tw-galaxy-a07-5g-sm-a076-sm-a076blvbbri-thumb-550535274?$Q90_330_330_F_PNG$",
     category: "手機",
     series: "A 系列",
@@ -2216,6 +2246,7 @@ const PRODUCT_FEATURES = [
   // ---------- 平板｜旗艦平板（4 款） ----------
   {
     id: "tab-s12-ultra",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x940nzaebri/gallery/tw-galaxy-tab-s12-ultra-sm-x940-sm-x940nzaebri-thumb-554547853?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "旗艦平板",
@@ -2247,6 +2278,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "tab-s12-plus",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x840nzsebri/gallery/tw-galaxy-tab-s12-plus-sm-x840-sm-x840nzsebri-thumb-554547590?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "旗艦平板",
@@ -2278,6 +2310,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "tab-s11-ultra",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x930nzaebri/gallery/tw-galaxy-tab-s11-ultra-sm-x930-562467-sm-x930nzaebri-thumb-548741926?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "旗艦平板",
@@ -2310,6 +2343,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "tab-s11",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x730nzaebri/gallery/tw-galaxy-tab-s11-sm-x730-sm-x730nzaebri-thumb-548669749?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "旗艦平板",
@@ -2343,6 +2377,7 @@ const PRODUCT_FEATURES = [
   // ---------- 平板｜FE / Lite 平板（3 款） ----------
   {
     id: "tab-s10-fe-plus",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x620nzaebri/gallery/tw-galaxy-tab-s10-fe-plus-sm-x626-sm-x620nzaebri-thumb-545655272?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "FE / Lite 平板",
@@ -2375,6 +2410,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "tab-s10-fe",
+    tags: ["附 S Pen","IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x520nlbabri/gallery/tw-galaxy-tab-s10-fe-sm-x526-sm-x520nlbabri-thumb-545654759?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "FE / Lite 平板",
@@ -2406,6 +2442,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "tab-s10-lite",
+    tags: ["附 S Pen"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/sm-x400nzaebri/gallery/tw-galaxy-tab-s10-lite-sm-x406-sm-x400nzaebri-thumb-548546538?$Q90_330_330_F_PNG$",
     category: "平板",
     series: "FE / Lite 平板",
@@ -2439,6 +2476,7 @@ const PRODUCT_FEATURES = [
   // ---------- 穿戴｜智慧手錶（2 款） ----------
   {
     id: "watch-ultra-2",
+    tags: ["IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/f2607/gallery/tw-galaxy-watch-ultra2-l710-sm-l715fzsabri-thumb-553863404?$Q90_330_330_F_PNG$",
     category: "穿戴",
     series: "智慧手錶",
@@ -2470,6 +2508,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "watch-9",
+    tags: ["IP68+ 防水"],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/f2607/gallery/tw-galaxy-watch9-l340-sm-l340nzkabri-thumb-553863628?$Q90_330_330_F_PNG$",
     category: "穿戴",
     series: "智慧手錶",
@@ -2503,6 +2542,7 @@ const PRODUCT_FEATURES = [
   // ---------- 穿戴｜無線耳機（2 款） ----------
   {
     id: "buds-4-pro",
+    tags: [],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/s2602/gallery/tw-galaxy-buds4-r640-sm-r640nzwabri-thumb-551069059?$Q90_330_330_F_PNG$",
     category: "穿戴",
     series: "無線耳機",
@@ -2534,6 +2574,7 @@ const PRODUCT_FEATURES = [
   },
   {
     id: "buds-4",
+    tags: [],
     image: "https://images.samsung.com/is/image/samsung/p6pim/tw/s2602/gallery/tw-galaxy-buds4-r540-sm-r540nzwabri-thumb-551069218?$Q90_330_330_F_PNG$",
     category: "穿戴",
     series: "無線耳機",

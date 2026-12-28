@@ -1456,6 +1456,138 @@
       padding: 10px 12px;
     }
 
+    .prod-need-bar {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .need-pill {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .need-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .need-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .prod-video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(217, 119, 87, 0.14);
+      color: #c25533;
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .prod-video-badge {
+      background: rgba(217, 119, 87, 0.22);
+      color: #f3a68c;
+      border-color: rgba(217, 119, 87, 0.45);
+    }
+
+    .prod-media-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prod-media-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .prod-media-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .prod-media-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .prod-media-src {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .prod-media-src.yt {
+      background: rgba(220, 38, 38, 0.12);
+      color: #b91c1c;
+    }
+
+    .prod-media-src.threads {
+      background: rgba(15, 23, 42, 0.1);
+      color: var(--ink);
+    }
+
+    [data-theme="dark"] .prod-media-src.yt {
+      background: rgba(248, 113, 113, 0.2);
+      color: #fca5a5;
+    }
+
+    [data-theme="dark"] .prod-media-src.threads {
+      background: rgba(248, 250, 252, 0.16);
+      color: #f1f5f9;
+    }
+
+    .prod-media-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .prod-media-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .site-footer {
       margin-top: 32px;
       padding-top: 12px;
@@ -1705,6 +1837,7 @@
               </div>
             </div>
             <div id="prod-series-bar" class="prod-pills" role="group" aria-label="產品系列篩選"></div>
+            <div id="prod-need-bar" class="prod-pills prod-need-bar" role="group" aria-label="顧客需求快篩"></div>
           </div>
           <div id="prod-mask-banner" class="prod-mask-banner hidden" role="status" aria-live="polite">
             <span><strong>口試遮罩模式已開啟</strong>：已遮蓋起跳價、三大特點與前代差異，心裡默講後點擊色塊即可核對。</span>
@@ -1755,7 +1888,7 @@
 
       <div class="guide-step">
         <div><span class="guide-num">STEP 4</span><strong>「產品特點 (23)」銷售速查與雙機 PK</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型。支援<strong>關鍵字搜尋自動展開標記</strong>、<strong>價格高低排序</strong>、點縮圖放大檢視；勾選任意 2 款按「<strong>+ 比較</strong>」可開出<strong>雙機 PK 並排對照（自動計算價差）</strong>，或開啟「<strong>口試遮罩</strong>」做早會自測抽考。</div>
+        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型。支援<strong>需求快篩（有影片、$15,000內、附 S Pen、IP68+ 防水、支援 eSIM、2億畫素）</strong>、<strong>實拍／操作短影音一鍵開啟</strong>、<strong>關鍵字搜尋自動展開標記</strong>、<strong>價格高低排序</strong>與縮圖放大；勾選任意 2 款按「<strong>+ 比較</strong>」可開出<strong>雙機 PK 並排對照（自動計算價差）</strong>，或開啟「<strong>口試遮罩</strong>」做早會自測抽考。</div>
       </div>
 
       <div class="guide-step" style="margin-bottom:0;">
@@ -3179,6 +3312,41 @@
       return Number.isFinite(n) ? n : null;
     }
 
+    const PROD_NEED_FILTERS = ['有影片', '$15,000內', '附 S Pen', 'IP68+ 防水', '支援 eSIM', '2億畫素'];
+    const prodActiveNeeds = new Set();
+
+    function productMatchesNeed(p, need) {
+      if (need === '有影片') return Array.isArray(p.media) && p.media.length > 0;
+      if (need === '$15,000內') {
+        const price = getProductBasePrice(p);
+        return price !== null && price <= 15000;
+      }
+      return Array.isArray(p.tags) && p.tags.includes(need);
+    }
+
+    function toggleProductNeed(need) {
+      if (prodActiveNeeds.has(need)) prodActiveNeeds.delete(need);
+      else prodActiveNeeds.add(need);
+      renderProducts();
+    }
+
+    function clearProductNeeds() {
+      prodActiveNeeds.clear();
+      renderProducts();
+    }
+
+    function getProductSearchHaystack(p) {
+      return [
+        p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
+        ...(p.tags || []),
+        ...(p.highlights || []),
+        ...(p.vsPrev || []),
+        ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
+        ...(p.media || []).map(m => `${m.source} ${m.title}`),
+        p.faq ? `${p.faq.q} ${p.faq.a}` : ''
+      ].join(' ');
+    }
+
     function getFilteredProducts() {
       const list = Array.isArray(PRODUCT_FEATURES) ? PRODUCT_FEATURES : [];
       const rawQ = prodSearchQuery.trim();
@@ -3187,15 +3355,11 @@
       const filtered = list.filter(p => {
         if (prodCategoryFilter !== '全部' && p.category !== prodCategoryFilter) return false;
         if (prodSeriesFilter !== '全部' && p.series !== prodSeriesFilter) return false;
+        for (const need of prodActiveNeeds) {
+          if (!productMatchesNeed(p, need)) return false;
+        }
         if (!compactQ) return true;
-        const haystack = [
-          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
-          ...(p.highlights || []),
-          ...(p.vsPrev || []),
-          ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
-          p.faq ? `${p.faq.q} ${p.faq.a}` : ''
-        ].join(' ');
-        const compactHay = normalizeProdSearch(haystack);
+        const compactHay = normalizeProdSearch(getProductSearchHaystack(p));
         if (compactHay.includes(compactQ)) return true;
         return terms.length > 1 && terms.every(t => compactHay.includes(t));
       });
@@ -3481,6 +3645,21 @@
           }).join('');
       }
 
+      const needBar = document.getElementById('prod-need-bar');
+      if (needBar) {
+        const scopedPool = seriesPool.filter(p => prodSeriesFilter === '全部' || p.series === prodSeriesFilter);
+        needBar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:2px;">需求快篩：</span>` +
+          PROD_NEED_FILTERS.map(need => {
+            const cnt = scopedPool.filter(p => productMatchesNeed(p, need)).length;
+            const active = prodActiveNeeds.has(need);
+            const icon = need === '有影片' ? '🎬 ' : '';
+            return `<button type="button" onclick="toggleProductNeed('${need}')" class="need-pill ${active ? 'active' : ''}" aria-pressed="${active ? 'true' : 'false'}">${icon}${need} (${cnt})</button>`;
+          }).join('') +
+          (prodActiveNeeds.size > 0
+            ? `<button type="button" onclick="clearProductNeeds()" class="link-btn" style="font-size:12px;margin-left:4px;">清除快篩</button>`
+            : '');
+      }
+
       renderProductList();
       renderCompareDock();
     }
@@ -3494,22 +3673,21 @@
       const hasSearch = q.length > 0;
 
       if (items.length === 0) {
-        container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字或切換分類。</div>`;
+        container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字、需求快篩或切換分類。</div>`;
         return;
       }
 
       container.innerHTML = items.map(p => {
-        const cardHay = hasSearch ? normalizeProdSearch([
-          p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
-          ...(p.highlights || []), ...(p.vsPrev || []),
-          ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
-          p.faq ? `${p.faq.q} ${p.faq.a}` : ''
-        ].join(' ')) : '';
+        const cardHay = hasSearch ? normalizeProdSearch(getProductSearchHaystack(p)) : '';
         const isMultiTermMatch = hasSearch && !cardHay.includes(compactQ);
         const hl = (txt) => highlightProdText(txt, q, isMultiTermMatch);
         const isOpen = hasSearch ? !prodClosedDuringSearch.has(p.id) : prodOpenIds.has(p.id);
         const isCompared = prodCompareIds.includes(p.id);
         const tagClass = p.category === '手機' ? '' : (p.category === '平板' ? 'm-tag-ok' : 'm-tag-warn');
+        const hasMedia = Array.isArray(p.media) && p.media.length > 0;
+        const videoBadgeHtml = hasMedia
+          ? `<span class="prod-video-badge">🎬 有影片${p.media.length > 1 ? ` (${p.media.length})` : ''}</span>`
+          : '';
 
         const priceHidden = prodQuizMask && !prodRevealedKeys.has(`${p.id}:price`);
         const hlHidden = prodQuizMask && !prodRevealedKeys.has(`${p.id}:highlights`);
@@ -3523,6 +3701,22 @@
         `).join('');
         const highlightsHtml = (p.highlights || []).map(h => `<li>${hl(h)}</li>`).join('');
         const vsPrevHtml = (p.vsPrev || []).map(v => `<li>${hl(v)}</li>`).join('');
+        const mediaHtml = hasMedia ? `
+          <div>
+            <div class="prod-section-title">實拍／操作短影音（點擊另開 App／分頁）</div>
+            <div class="prod-media-list">
+              ${p.media.map(m => `
+                <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="prod-media-link">
+                  <div class="prod-media-left">
+                    <span class="prod-media-src ${m.type === 'threads' ? 'threads' : 'yt'}">${hl(m.source)}</span>
+                    <span class="prod-media-title">${hl(m.title)}</span>
+                  </div>
+                  <span class="prod-media-meta">${escapeHtml(m.duration || '')} ↗</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
         const faqHtml = p.faq ? `
           <div class="prod-faq">
             <div style="font-weight:700;margin-bottom:3px;">Q：${hl(p.faq.q)}</div>
@@ -3561,6 +3755,7 @@
                   <div class="prod-title-row">
                     <span class="m-tag ${tagClass}">${hl(p.series)}</span>
                     <span class="prod-name">${hl(p.name)}</span>
+                    ${videoBadgeHtml}
                   </div>
                   <div class="prod-tagline">${hl(p.tagline)}</div>
                 </div>
@@ -3579,6 +3774,7 @@
             ${isOpen ? `
               <div class="prod-body">
                 ${maskPriceRow}
+                ${mediaHtml}
                 <div>
                   <div class="prod-section-title">三大產品特點</div>
                   ${highlightsBlock}
