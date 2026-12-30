@@ -321,9 +321,9 @@
     /* Editorial Tablist */
     .tabs {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       margin-bottom: 14px;
       -webkit-overflow-scrolling: touch;
     }
@@ -368,11 +368,11 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 14px;
+      gap: 5px;
+      min-height: 40px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
@@ -987,12 +987,88 @@
       margin-top: 4px;
     }
 
-    /* Product Features Tab */
+    /* Product Features Tab (Clean 2-row toolbar + collapsible advanced filters) */
+    .prod-header-card {
+      padding: 14px 16px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .prod-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+
+    .prod-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prod-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .prod-tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .prod-tool-btn.prod-tool-accent {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .prod-tool-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .prod-text-toggle {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 4px 6px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .prod-text-toggle:hover {
+      color: var(--primary);
+    }
+
     .prod-filter-panel {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 0;
     }
 
     .prod-filter-row {
@@ -1003,6 +1079,42 @@
       gap: 8px;
     }
 
+    .prod-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .prod-seg-btn {
+      height: 30px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .prod-seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .prod-seg-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(34, 37, 34, 0.1);
+    }
+
     .prod-pills {
       display: flex;
       flex-wrap: wrap;
@@ -1010,26 +1122,57 @@
       align-items: center;
     }
 
+    .prod-series-row {
+      padding-top: 2px;
+    }
+
+    .prod-series-pill {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .prod-series-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .prod-series-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
     .prod-controls-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex: 1 1 280px;
+      gap: 6px;
+      flex: 1 1 310px;
       justify-content: flex-end;
       flex-wrap: nowrap;
     }
 
     .prod-search {
-      flex: 1 1 180px;
+      flex: 1 1 160px;
       min-width: 0;
-      max-width: 280px;
-      min-height: 38px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
+      max-width: 240px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
     }
 
@@ -1041,15 +1184,64 @@
     }
 
     .prod-sort {
-      min-height: 38px;
-      padding: 0 10px;
-      border-radius: var(--radius-sm);
+      height: 36px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--card);
+      background-color: var(--card);
       color: var(--ink);
       font-size: 12.5px;
       font-family: inherit;
       cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23565B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 13px 13px;
+      flex-shrink: 0;
+    }
+
+    body.dark .prod-sort {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23AFB5AD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .prod-adv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .prod-adv-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .prod-adv-btn.has-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .prod-adv-panel {
+      margin-top: 2px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
     }
 
     .prod-mask-banner {
@@ -1396,39 +1588,41 @@
         padding: 12px 13px !important;
         margin-bottom: 10px !important;
       }
-      .prod-header-sub {
-        display: none;
+      .prod-top-bar {
+        margin-bottom: 9px;
       }
-      .prod-filter-panel {
-        gap: 8px;
-        margin-bottom: 0;
+      .prod-seg {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .prod-seg-btn {
+        padding: 0 4px;
+        font-size: 12px;
+        text-align: center;
       }
       .prod-controls-right {
         flex: 1 1 100%;
         justify-content: stretch;
         width: 100%;
+        flex-wrap: wrap;
       }
       .prod-search {
         max-width: none;
-        flex: 1 1 auto;
-        min-height: 36px;
+        flex: 1 1 100%;
+        height: 36px;
         font-size: 12.5px;
       }
       .prod-sort {
-        flex: 0 0 auto;
-        min-height: 36px;
+        flex: 1 1 0;
+        height: 34px;
         font-size: 12px;
-        padding: 0 8px;
       }
-      .prod-need-bar {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 2px;
-        scrollbar-width: none;
+      .prod-adv-btn {
+        flex: 0 0 auto;
+        height: 34px;
+        font-size: 12px;
       }
-      .prod-need-bar::-webkit-scrollbar { display: none; }
-      .prod-need-bar > * { flex-shrink: 0; }
       .prod-head {
         flex-wrap: wrap;
         align-items: flex-start;
@@ -1558,8 +1752,8 @@
     }
 
     .prod-need-bar {
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      padding-top: 0;
+      border-top: none;
     }
 
     .need-pill {
@@ -1815,25 +2009,90 @@
       margin-bottom: 16px;
     }
 
-    .guide-step {
-      padding: 12px 14px;
+    .guide-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .guide-tab-btn {
+      height: 36px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .guide-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(34, 37, 34, 0.1);
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid var(--border);
-      margin-bottom: 10px;
-      font-size: 13.5px;
-      line-height: 1.7;
     }
 
-    .guide-num {
-      display: inline-block;
-      font-size: 11px;
+    .guide-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
       font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 3px;
-      background: var(--primary);
-      color: var(--on-primary);
-      margin-right: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .guide-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .guide-item-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .guide-tip-bar {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.55;
     }
 
     .hidden { display: none !important; }
@@ -2019,37 +2278,36 @@
 
       <!-- TAB 6: PRODUCT FEATURES -->
       <section id="view-products" role="tabpanel" aria-labelledby="tab-products" class="hidden">
-        <div class="paper-card prod-header-card" style="padding:14px 16px;margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <div>
-              <h2 class="serif" style="margin:0;font-size:17.5px;color:var(--primary);">產品特點速查｜三大賣點與前代差異</h2>
-              <div class="prod-header-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選機型展開三大特點、12月全規格 RRP 與實拍短影音，也可任選 2 款進行「雙機 PK」或切換「對客展示」。</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" id="btn-prod-showcase" onclick="toggleShowcaseMode(true)" class="btn btn-primary" style="min-height:34px;padding:0 11px;font-size:12px;">對客展示</button>
-              <button type="button" id="btn-prod-mask" onclick="toggleProductQuizMask()" class="btn" aria-pressed="false" style="min-height:34px;padding:0 11px;font-size:12px;">口試遮罩：關</button>
-              <button type="button" onclick="toggleAllProducts(true)" class="btn" style="min-height:34px;padding:0 10px;font-size:12px;">全部展開</button>
-              <button type="button" onclick="toggleAllProducts(false)" class="btn" style="min-height:34px;padding:0 10px;font-size:12px;">全部收合</button>
+        <div class="paper-card prod-header-card">
+          <div class="prod-top-bar">
+            <h2 class="serif" style="margin:0;font-size:17.5px;color:var(--primary);">產品特點速查</h2>
+            <div class="prod-top-tools">
+              <button type="button" id="btn-prod-showcase" onclick="toggleShowcaseMode(true)" class="prod-tool-btn prod-tool-accent">對客展示</button>
+              <button type="button" id="btn-prod-mask" onclick="toggleProductQuizMask()" class="prod-tool-btn" aria-pressed="false">口試遮罩</button>
+              <button type="button" id="btn-prod-toggle-all" onclick="toggleAllProductsSmart()" class="prod-text-toggle">全部展開</button>
             </div>
           </div>
           <div class="prod-filter-panel">
             <div class="prod-filter-row">
-              <div id="prod-cat-bar" class="prod-pills" role="group" aria-label="產品大分類篩選"></div>
+              <div id="prod-cat-bar" class="prod-seg" role="group" aria-label="產品大分類篩選"></div>
               <div class="prod-controls-right">
                 <input id="prod-search-input" type="search" placeholder="搜機型／防窺／2億／IP68" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
                 <select id="prod-sort-select" class="prod-sort" onchange="setProductSort(this.value)" aria-label="產品排序方式">
-                  <option value="default">預設排序（系列）</option>
-                  <option value="price-asc">價格：低 → 高</option>
-                  <option value="price-desc">價格：高 → 低</option>
+                  <option value="default">預設排序</option>
+                  <option value="price-asc">價格低→高</option>
+                  <option value="price-desc">價格高→低</option>
                 </select>
+                <button type="button" id="btn-prod-adv" onclick="toggleProductAdvFilter()" class="prod-adv-btn" aria-expanded="false" aria-controls="prod-adv-panel">進階篩選 ▾</button>
               </div>
             </div>
-            <div id="prod-series-bar" class="prod-pills" role="group" aria-label="產品系列篩選"></div>
-            <div id="prod-need-bar" class="prod-pills prod-need-bar" role="group" aria-label="顧客需求快篩"></div>
+            <div id="prod-series-bar" class="prod-pills prod-series-row hidden" role="group" aria-label="產品系列篩選"></div>
+            <div id="prod-adv-panel" class="prod-adv-panel hidden">
+              <div id="prod-need-bar" class="prod-pills prod-need-bar" role="group" aria-label="顧客需求快篩"></div>
+            </div>
           </div>
           <div id="prod-mask-banner" class="prod-mask-banner hidden" role="status" aria-live="polite">
-            <span><strong>口試遮罩模式已開啟</strong>：已遮蓋起跳價、三大特點與前代差異，心裡默講後點擊色塊即可核對。</span>
-            <button type="button" onclick="resetProductMask()" class="btn" style="min-height:30px;padding:0 10px;font-size:12px;">重新全部遮住</button>
+            <span><strong>口試遮罩模式</strong>：已遮蓋售價、三大特點與前代差異，默講後點擊色塊核對。</span>
+            <button type="button" onclick="resetProductMask()" class="prod-tool-btn" style="height:28px;font-size:12px;">重新全部遮住</button>
           </div>
         </div>
         <div id="prod-list" class="prod-list"></div>
@@ -2063,48 +2321,83 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- User Guide Modal -->
+  <!-- User Guide Modal (Tabbed Compact Cards) -->
   <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title" onclick="if(event.target===this) closeGuideModal()">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div class="issue-tag" style="margin-bottom:4px;">快速上手指南</div>
-          <h2 id="guide-title" class="serif" style="margin:0;font-size:18px;color:var(--primary);">SES 門市知識庫｜網站使用教學</h2>
+    <div class="modal-dialog" style="max-width:540px;">
+      <div class="modal-header" style="margin-bottom:12px;padding-bottom:10px;">
+        <h2 id="guide-title" class="serif" style="margin:0;font-size:18px;color:var(--primary);">網站使用教學</h2>
+        <button type="button" id="guide-close-btn" onclick="closeGuideModal()" class="prod-tool-btn" aria-label="關閉使用教學">關閉</button>
+      </div>
+
+      <div class="guide-tabs" role="tablist" aria-label="使用教學分類">
+        <button type="button" role="tab" id="guide-tab-quiz" class="guide-tab-btn active" aria-selected="true" onclick="switchGuideTab('quiz')">日常測驗 ＆ 打卡</button>
+        <button type="button" role="tab" id="guide-tab-products" class="guide-tab-btn" aria-selected="false" onclick="switchGuideTab('products')">產品速查 ＆ 展示</button>
+      </div>
+
+      <div id="guide-panel-quiz" class="guide-list">
+        <div class="guide-item">
+          <div class="guide-badge mono">01</div>
+          <div>
+            <div class="guide-item-title">先選上方「夥伴名牌」</div>
+            <div class="guide-item-desc">選自己的姓名會自動記住；名單外請選 <span class="mono">other</span> 手動輸入。</div>
+          </div>
         </div>
-        <button type="button" id="guide-close-btn" onclick="closeGuideModal()" class="btn" aria-label="關閉使用教學">關閉</button>
-      </div>
-
-      <div class="guide-step">
-        <div><span class="guide-num">STEP 1</span><strong>選擇您的「夥伴名牌」</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">先在頁面上方的「夥伴名牌」下拉選單點選自己的姓名（系統會自動記住，下次不用重選）。若不在名單內可選 <span class="mono">other</span> 自行輸入。</div>
-      </div>
-
-      <div class="guide-step">
-        <div><span class="guide-num">STEP 2</span><strong>推薦 4 階段記憶順序（花 10 分鐘最有效）</strong></div>
-        <ul style="margin:6px 0 0 0;padding-left:18px;color:var(--ink);">
-          <li><strong>1. 先看「8大記憶卡片」</strong>：先抓本月異動、活動併用口訣、星級禮遇與 RRP 容量跳階公式，不用從頭死背。</li>
-          <li><strong>2. 玩「挖空遮罩速記」</strong>：遮住關鍵數字與機型，心裡默念後點擊核對，把記憶印進大腦。</li>
-          <li><strong>3. 刷「自由練習 (200題)」</strong>：可依活動或 RRP 分類練習，答錯自動收進「錯題本」；想挑戰不看選項背售價，可點「<strong>RRP 默寫</strong>」或勾選「<strong>RRP 默寫模式</strong>」直接手動輸入金額。</li>
-          <li><strong>4. 考「正式模擬考 (10題)」</strong>：固定配比「8 活動與星級禮遇＋2 售價」，交卷後成績與錯題將同步至後台，滿 <strong>100 分</strong> 即登上打卡牆。</li>
-        </ul>
-      </div>
-
-      <div class="guide-step">
-        <div><span class="guide-num">STEP 3</span><strong>打卡牆 ＆ 早會排雷</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">「打卡牆 & 易錯榜」只顯示練習次數與達標狀態，不公開未達標分數；點「<strong>複製今日提醒</strong>」可一鍵整理今日已完成／尚未作答名單貼回 LINE 群組。下方會自動列出全店最常答錯的 <strong>TOP 5</strong>，考前按「一鍵練習這 5 題」快速排雷。</div>
-      </div>
-
-      <div class="guide-step">
-        <div><span class="guide-num">STEP 4</span><strong>「產品特點 (23)」銷售速查、雙機 PK ＆ 對客展示</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型，展開即看<strong>12月全規格 RRP 價目</strong>、<strong>實拍／操作短影音</strong>、三大賣點與前代差異。支援<strong>需求快篩</strong>、<strong>智慧搜尋</strong>、<strong>價格排序</strong>、<strong>雙機 PK（自動算價差）</strong>與<strong>口試遮罩</strong>；想把螢幕轉給客人看時，按「<strong>對客展示</strong>」就會隱藏測驗與夥伴名牌變成乾淨電子型錄。</div>
-      </div>
-
-      <div class="guide-step" style="margin-bottom:0;">
-        <div><span class="guide-num">TIP</span><strong>手機與電腦實用小技巧</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">
-          • <strong>手機加入桌面</strong>：用 Safari / Chrome 開啟後按「分享 / 選單」→「加入主畫面」，就能像 App 一樣點開練習。<br>
-          • <strong>夜間與快刷</strong>：右上角可切換「夜間閱讀」；自由練習可勾選「答對自動下一題」（電腦可用鍵盤 <span class="mono">1~4</span> 選答、<span class="mono">Enter</span> 換題）。
+        <div class="guide-item">
+          <div class="guide-badge mono">02</div>
+          <div>
+            <div class="guide-item-title">10 分鐘順刷節奏</div>
+            <div class="guide-item-desc"><strong>8大記憶卡片</strong>抓重點 → <strong>挖空速記</strong>默念 → <strong>自由練習</strong>刷題（可關鍵字查題與 <strong>RRP 默寫</strong>）。</div>
+          </div>
         </div>
+        <div class="guide-item">
+          <div class="guide-badge mono">03</div>
+          <div>
+            <div class="guide-item-title">考「正式模擬考 (10題)」</div>
+            <div class="guide-item-desc">固定 8 活動＋2 RRP，滿 <strong>100 分</strong>即達標並自動同步至打卡牆。</div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-badge mono">04</div>
+          <div>
+            <div class="guide-item-title">打卡牆提醒 ＆ 早會排雷</div>
+            <div class="guide-item-desc">不公開未達標分數；可按「<strong>複製今日提醒</strong>」貼 LINE 群組，考前必刷 <strong>TOP 5 易錯題</strong>。</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="guide-panel-products" class="guide-list hidden">
+        <div class="guide-item">
+          <div class="guide-badge mono">01</div>
+          <div>
+            <div class="guide-item-title">23 款重點與全規格價目</div>
+            <div class="guide-item-desc">點開機型即看三大賣點、前代差異、<strong>12月全規格 RRP</strong> 與官網實拍短影音；點縮圖可放大。</div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-badge mono">02</div>
+          <div>
+            <div class="guide-item-title">雙機 PK 並排比較</div>
+            <div class="guide-item-desc">任選 2 款按「<strong>+ 比較</strong>」，並排對照規格與賣點並<strong>自動換算起跳價差</strong>。</div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-badge mono">03</div>
+          <div>
+            <div class="guide-item-title">一鍵切換「對客展示」</div>
+            <div class="guide-item-desc">點「<strong>對客展示</strong>」隱藏名牌與考題分頁，方便直接把手機／平板轉給顧客看。</div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-badge mono">04</div>
+          <div>
+            <div class="guide-item-title">口試遮罩 ＆ 智慧篩選</div>
+            <div class="guide-item-desc">開「<strong>口試遮罩</strong>」做早會自測；搜尋免空格逗號（如 <span class="mono">2億</span>、<span class="mono">平板 ip68</span>），點「進階篩選」可依需求快篩。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-tip-bar">
+        小技巧：手機瀏覽器可「加入主畫面」像 App 般使用 ｜ 右上角支援夜間閱讀 ｜ 電腦支援鍵盤 1–4 選答、Enter 換題
       </div>
     </div>
   </div>
@@ -2282,7 +2575,24 @@
       try { localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light'); } catch (e) {}
     }
 
+    function switchGuideTab(tab) {
+      const isProducts = tab === 'products';
+      const tQuiz = document.getElementById('guide-tab-quiz');
+      const tProd = document.getElementById('guide-tab-products');
+      const pQuiz = document.getElementById('guide-panel-quiz');
+      const pProd = document.getElementById('guide-panel-products');
+      if (tQuiz && tProd && pQuiz && pProd) {
+        tQuiz.classList.toggle('active', !isProducts);
+        tProd.classList.toggle('active', isProducts);
+        tQuiz.setAttribute('aria-selected', !isProducts ? 'true' : 'false');
+        tProd.setAttribute('aria-selected', isProducts ? 'true' : 'false');
+        pQuiz.classList.toggle('hidden', isProducts);
+        pProd.classList.toggle('hidden', !isProducts);
+      }
+    }
+
     function openGuideModal() {
+      switchGuideTab(currentTab === 'products' ? 'products' : 'quiz');
       const modal = document.getElementById('guide-modal');
       modal.classList.remove('hidden');
       document.getElementById('guide-close-btn').focus();
@@ -3743,6 +4053,27 @@
       renderProductList();
     }
 
+    let prodAdvOpen = false;
+
+    function toggleProductAdvFilter() {
+      prodAdvOpen = !prodAdvOpen;
+      renderProducts();
+    }
+
+    function updateProdExpandToggleLabel(items, hasSearch) {
+      const btn = document.getElementById('btn-prod-toggle-all');
+      if (!btn) return;
+      const allOpen = items.length > 0 && items.every(p => hasSearch ? !prodClosedDuringSearch.has(p.id) : prodOpenIds.has(p.id));
+      btn.textContent = allOpen ? '全部收合' : '全部展開';
+    }
+
+    function toggleAllProductsSmart() {
+      const items = getFilteredProducts();
+      const hasSearch = prodSearchQuery.trim().length > 0;
+      const allOpen = items.length > 0 && items.every(p => hasSearch ? !prodClosedDuringSearch.has(p.id) : prodOpenIds.has(p.id));
+      toggleAllProducts(!allOpen);
+    }
+
     function toggleAllProducts(open) {
       const filtered = getFilteredProducts();
       const hasSearch = prodSearchQuery.trim().length > 0;
@@ -3764,8 +4095,8 @@
       const btn = document.getElementById('btn-prod-mask');
       const banner = document.getElementById('prod-mask-banner');
       if (btn) {
-        btn.textContent = prodQuizMask ? '口試遮罩：開' : '口試遮罩：關';
-        btn.classList.toggle('btn-primary', prodQuizMask);
+        btn.textContent = prodQuizMask ? '口試遮罩：開' : '口試遮罩';
+        btn.classList.toggle('active', prodQuizMask);
         btn.setAttribute('aria-pressed', prodQuizMask ? 'true' : 'false');
       }
       if (banner) banner.classList.toggle('hidden', !prodQuizMask);
@@ -3967,7 +4298,7 @@
       const cats = ['全部', '手機', '平板', '穿戴'];
       catBar.innerHTML = cats.map(c => {
         const cnt = c === '全部' ? list.length : list.filter(p => p.category === c).length;
-        return `<button type="button" onclick="setProductCategory('${c}')" class="pill-btn ${prodCategoryFilter === c ? 'active' : ''}" aria-pressed="${prodCategoryFilter === c ? 'true' : 'false'}">${c} (${cnt})</button>`;
+        return `<button type="button" onclick="setProductCategory('${c}')" class="prod-seg-btn ${prodCategoryFilter === c ? 'active' : ''}" aria-pressed="${prodCategoryFilter === c ? 'true' : 'false'}">${c} ${cnt}</button>`;
       }).join('');
 
       const seriesPool = prodCategoryFilter === '全部'
@@ -3982,14 +4313,24 @@
         seriesBar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:2px;">系列：</span>` +
           ['全部', ...seriesList].map(s => {
             const cnt = s === '全部' ? seriesPool.length : seriesPool.filter(p => p.series === s).length;
-            return `<button type="button" onclick="setProductSeries('${s}')" class="pill-btn ${prodSeriesFilter === s ? 'active' : ''}" aria-pressed="${prodSeriesFilter === s ? 'true' : 'false'}">${s} (${cnt})</button>`;
+            return `<button type="button" onclick="setProductSeries('${s}')" class="prod-series-pill ${prodSeriesFilter === s ? 'active' : ''}" aria-pressed="${prodSeriesFilter === s ? 'true' : 'false'}">${s} ${cnt}</button>`;
           }).join('');
+      }
+
+      const advBtn = document.getElementById('btn-prod-adv');
+      const advPanel = document.getElementById('prod-adv-panel');
+      if (advBtn && advPanel) {
+        const n = prodActiveNeeds.size;
+        advPanel.classList.toggle('hidden', !prodAdvOpen);
+        advBtn.classList.toggle('has-active', prodAdvOpen || n > 0);
+        advBtn.setAttribute('aria-expanded', prodAdvOpen ? 'true' : 'false');
+        advBtn.textContent = `進階篩選${n > 0 ? ` (${n})` : ''} ${prodAdvOpen ? '▴' : '▾'}`;
       }
 
       const needBar = document.getElementById('prod-need-bar');
       if (needBar) {
         const scopedPool = seriesPool.filter(p => prodSeriesFilter === '全部' || p.series === prodSeriesFilter);
-        needBar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:2px;">需求快篩：</span>` +
+        needBar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:2px;">需求：</span>` +
           PROD_NEED_FILTERS.map(need => {
             const cnt = scopedPool.filter(p => productMatchesNeed(p, need)).length;
             const active = prodActiveNeeds.has(need);
@@ -3997,7 +4338,7 @@
             return `<button type="button" onclick="toggleProductNeed('${need}')" class="need-pill ${active ? 'active' : ''}" aria-pressed="${active ? 'true' : 'false'}">${icon}${need} (${cnt})</button>`;
           }).join('') +
           (prodActiveNeeds.size > 0
-            ? `<button type="button" onclick="clearProductNeeds()" class="link-btn" style="font-size:12px;margin-left:4px;">清除快篩</button>`
+            ? `<button type="button" onclick="clearProductNeeds()" class="link-btn" style="font-size:12px;margin-left:4px;">清除篩選</button>`
             : '');
       }
 
@@ -4012,6 +4353,7 @@
       const q = prodSearchQuery.trim();
       const compactQ = normalizeProdSearch(q);
       const hasSearch = q.length > 0;
+      updateProdExpandToggleLabel(items, hasSearch);
 
       if (items.length === 0) {
         container.innerHTML = `<div class="paper-card" style="text-align:center;color:var(--muted);font-size:13.5px;">找不到符合條件的產品，請清除搜尋關鍵字、需求快篩或切換分類。</div>`;
