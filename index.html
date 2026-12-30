@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SES 門市知識庫｜產品・活動・售價一站通</title>
+  <meta name="description" content="微風南山 SGC 門市知識庫：每月活動與星級禮遇題庫、RRP 售價默寫、23 款產品特點、實拍短影音與雙機 PK 比較。" />
+  <meta name="theme-color" content="#2B4C3C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SES 知識庫" />
+  <link rel="manifest" href="./manifest.json?v=20261230-1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SES 門市知識庫｜產品・活動・售價一站通" />
+  <meta property="og:description" content="微風南山 SGC 專屬工具：200 題活動與 RRP 題庫、23 款產品特點＆雙機 PK、10 題模擬考與正向打卡牆。" />
+  <meta property="og:url" content="https://andyhhsu.github.io/samsung-audit-trainer/" />
+  <meta property="og:image" content="https://andyhhsu.github.io/samsung-audit-trainer/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -132,17 +145,30 @@
       stroke-linejoin: round;
     }
 
-    /* Editorial Masthead (De-carded, clean hairline structure) */
+    /* Editorial Masthead (De-carded, compact single top action bar) */
     .masthead {
       border-top: 2.5px solid var(--primary);
-      padding-top: 16px;
-      padding-bottom: 14px;
+      padding-top: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .masthead-top-row {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .issue-tag {
@@ -154,7 +180,7 @@
       color: var(--primary);
       border-radius: 3px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 0;
     }
 
     .masthead h1 {
@@ -162,29 +188,29 @@
       font-size: clamp(1.2rem, 2.5vw, 1.55rem);
       font-weight: 700;
       letter-spacing: 0.015em;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .masthead-tagline {
       font-size: 14px;
       font-weight: 600;
       color: var(--primary);
-      margin-top: 3px;
+      margin-top: 2px;
       letter-spacing: 0.02em;
     }
 
     .masthead-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 13px;
+      gap: 5px;
+      min-height: 36px;
+      padding: 0 11px;
       background: transparent;
       border: 1px solid var(--border-strong);
       color: var(--ink);
@@ -193,6 +219,7 @@
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color var(--ease), transform var(--ease);
     }
     .theme-btn:hover { background: var(--surface); }
@@ -297,8 +324,44 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 640px) {
+      .utility-strip {
+        padding: 8px 0;
+        margin-bottom: 10px;
+        gap: 6px;
+      }
+      .select-input, .text-input {
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+      .select-input { padding-right: 34px; }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        overflow-x: visible;
+        padding-bottom: 0;
+        margin-bottom: 12px;
+      }
+      .tabs .tab-btn {
+        min-height: 40px;
+        padding: 5px 6px;
+        font-size: 12px;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tabs .tab-btn .ico {
+        width: 13px;
+        height: 13px;
+      }
     }
 
     .tab-btn {
@@ -953,12 +1016,13 @@
       gap: 8px;
       flex: 1 1 280px;
       justify-content: flex-end;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .prod-search {
-      flex: 1 1 190px;
-      max-width: 270px;
+      flex: 1 1 180px;
+      min-width: 0;
+      max-width: 280px;
       min-height: 38px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
@@ -1328,6 +1392,43 @@
     }
 
     @media (max-width: 600px) {
+      .prod-header-card {
+        padding: 12px 13px !important;
+        margin-bottom: 10px !important;
+      }
+      .prod-header-sub {
+        display: none;
+      }
+      .prod-filter-panel {
+        gap: 8px;
+        margin-bottom: 0;
+      }
+      .prod-controls-right {
+        flex: 1 1 100%;
+        justify-content: stretch;
+        width: 100%;
+      }
+      .prod-search {
+        max-width: none;
+        flex: 1 1 auto;
+        min-height: 36px;
+        font-size: 12.5px;
+      }
+      .prod-sort {
+        flex: 0 0 auto;
+        min-height: 36px;
+        font-size: 12px;
+        padding: 0 8px;
+      }
+      .prod-need-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .prod-need-bar::-webkit-scrollbar { display: none; }
+      .prod-need-bar > * { flex-shrink: 0; }
       .prod-head {
         flex-wrap: wrap;
         align-items: flex-start;
@@ -1500,10 +1601,90 @@
       white-space: nowrap;
     }
 
-    [data-theme="dark"] .prod-video-badge {
+    body.dark .prod-video-badge {
       background: rgba(217, 119, 87, 0.22);
       color: #f3a68c;
       border-color: rgba(217, 119, 87, 0.45);
+    }
+
+    .prod-rrp-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prod-rrp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+    }
+
+    .prod-rrp-spec {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .prod-rrp-val {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Customer Showcase Mode */
+    .showcase-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    body.showcase-mode .showcase-bar {
+      display: flex;
+    }
+
+    body.showcase-mode .masthead,
+    body.showcase-mode #utility-strip,
+    body.showcase-mode nav.tabs,
+    body.showcase-mode #btn-prod-mask,
+    body.showcase-mode #prod-mask-banner,
+    body.showcase-mode #btn-prod-showcase {
+      display: none !important;
+    }
+
+    .quiz-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-search-input {
+      flex: 1 1 220px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .quiz-search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .prod-media-list {
@@ -1562,12 +1743,12 @@
       color: var(--ink);
     }
 
-    [data-theme="dark"] .prod-media-src.yt {
+    body.dark .prod-media-src.yt {
       background: rgba(248, 113, 113, 0.2);
       color: #fca5a5;
     }
 
-    [data-theme="dark"] .prod-media-src.threads {
+    body.dark .prod-media-src.threads {
       background: rgba(248, 250, 252, 0.16);
       color: #f1f5f9;
     }
@@ -1668,19 +1849,34 @@
   <a href="#main-content" class="skip-link">跳至主要內容</a>
 
   <div class="container">
+    <!-- Customer Showcase Top Bar (visible only in showcase mode) -->
+    <div id="showcase-bar" class="showcase-bar" role="region" aria-label="對客展示模式列">
+      <div>
+        <div style="font-size:15.5px;font-weight:700;letter-spacing:0.02em;">Galaxy 產品特點展示｜微風南山 SGC</div>
+        <div style="font-size:12px;opacity:0.86;">點選機型看重點與實拍影片，或任選 2 款並排比較</div>
+      </div>
+      <button type="button" onclick="toggleShowcaseMode(false)" class="btn" style="min-height:34px;padding:0 12px;font-size:12.5px;background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);">退出展示模式</button>
+    </div>
+
     <!-- Editorial Masthead -->
     <header class="masthead">
-      <div>
+      <div class="masthead-top-row">
         <div id="app-month" class="issue-tag">2026年12月號</div>
+        <div class="masthead-actions">
+          <button type="button" onclick="openGuideModal()" id="guide-btn" class="theme-btn">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>使用教學</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" id="theme-btn" class="theme-btn" aria-pressed="false">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>夜間閱讀</span>
+          </button>
+        </div>
+      </div>
+      <div>
         <h1 id="app-title" class="serif">SES 門市知識庫</h1>
         <div id="app-subtitle" class="masthead-tagline">產品・活動・售價一站通</div>
         <div id="app-meta" class="masthead-sub mono"></div>
-      </div>
-      <div>
-        <button type="button" onclick="toggleTheme()" id="theme-btn" class="theme-btn" aria-pressed="false">
-          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span>夜間閱讀</span>
-        </button>
       </div>
     </header>
 
@@ -1695,7 +1891,7 @@
         <input id="partner-custom" type="text" placeholder="請輸入姓名" oninput="onCustomNameInput()" class="text-input hidden" style="width:130px;" aria-label="自訂夥伴姓名" />
       </div>
       <div class="mini-stats" aria-label="本機練習統計">
-        <span>已練<strong id="stat-practiced" class="mono">0/162</strong></span>
+        <span>已練<strong id="stat-practiced" class="mono">0/200</strong></span>
         <span>正確<strong id="stat-accuracy" class="mono" style="color:var(--status-ok)">--%</strong></span>
         <span>錯題<strong id="stat-mistakes" class="mono" style="color:var(--status-err)">0</strong></span>
       </div>
@@ -1705,7 +1901,7 @@
     <nav class="tabs" role="tablist" aria-label="主要功能選單">
       <button type="button" role="tab" id="tab-quiz" aria-selected="true" aria-controls="view-quiz" onclick="switchTab('quiz')" class="tab-btn active">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span id="tab-quiz-label">自由練習 (162)</span>
+        <span id="tab-quiz-label">自由練習 (200)</span>
       </button>
       <button type="button" role="tab" id="tab-products" aria-selected="false" aria-controls="view-products" onclick="switchTab('products')" class="tab-btn">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -1725,7 +1921,7 @@
       </button>
       <button type="button" role="tab" id="tab-cards" aria-selected="false" aria-controls="view-cards" onclick="switchTab('cards')" class="tab-btn">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span id="tab-cards-label">7大記憶卡片</span>
+        <span id="tab-cards-label">8大記憶卡片</span>
       </button>
     </nav>
 
@@ -1752,6 +1948,11 @@
             <button type="button" onclick="resetQuizProgress()" class="link-btn">清除進度</button>
           </div>
         </div>
+        <div class="quiz-search-bar">
+          <input id="quiz-search-input" type="search" placeholder="關鍵字查題（如：BUNNIT、星級禮遇、教育、S26、#86）" oninput="onQuizSearch(this.value)" class="quiz-search-input" aria-label="搜尋練習題庫關鍵字" />
+          <span id="quiz-search-meta" class="hidden" style="font-size:12px;color:var(--primary);font-weight:700;white-space:nowrap;"></span>
+          <button type="button" id="quiz-search-clear" onclick="clearQuizSearch()" class="link-btn hidden" style="font-size:12px;">清除搜尋</button>
+        </div>
 
         <div id="quiz-container" class="paper-card" aria-live="polite"></div>
         <div id="quiz-kbd-hint" class="kbd-hint">鍵盤快捷鍵：1~4 選答案 ｜ Enter 或 → 下一題 ｜ ← 上一題</div>
@@ -1770,10 +1971,16 @@
               <h2 class="serif" style="margin:0;font-size:18px;"><span id="wall-month"></span> 門市正向打卡牆</h2>
               <div style="font-size:12.5px;color:var(--muted);">滿 <span id="wall-pass-score" class="mono">100</span> 分即達標，獨立顯示達標次數、已練習次數與今日應考狀態，不公開未達標分數。</div>
             </div>
-            <button type="button" onclick="loadWallData()" class="btn btn-primary">
-              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              重新整理
-            </button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" onclick="copyWallReminder()" class="btn" title="複製今日已完成與尚未作答名單（不揭露分數），方便貼至 LINE 群組">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                複製今日提醒
+              </button>
+              <button type="button" onclick="loadWallData()" class="btn btn-primary">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                重新整理
+              </button>
+            </div>
           </div>
           <div id="wall-status" role="status" aria-live="polite" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
           <div id="wall-filter-bar" class="wall-filter-bar" role="group" aria-label="打卡牆狀態篩選"></div>
@@ -1812,23 +2019,24 @@
 
       <!-- TAB 6: PRODUCT FEATURES -->
       <section id="view-products" role="tabpanel" aria-labelledby="tab-products" class="hidden">
-        <div class="paper-card" style="padding:16px 18px;margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div class="paper-card prod-header-card" style="padding:14px 16px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
-              <h2 class="serif" style="margin:0;font-size:18px;color:var(--primary);">產品特點速查｜三大賣點與前代差異</h2>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選機型展開三大特點與前代差異，點縮圖可放大，也可任選 2 款進行「雙機 PK 比較」或開啟「口試遮罩」抽考。</div>
+              <h2 class="serif" style="margin:0;font-size:17.5px;color:var(--primary);">產品特點速查｜三大賣點與前代差異</h2>
+              <div class="prod-header-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">點選機型展開三大特點、12月全規格 RRP 與實拍短影音，也可任選 2 款進行「雙機 PK」或切換「對客展示」。</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" id="btn-prod-mask" onclick="toggleProductQuizMask()" class="btn" aria-pressed="false" style="min-height:36px;padding:0 12px;font-size:12.5px;">口試遮罩：關</button>
-              <button type="button" onclick="toggleAllProducts(true)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部展開</button>
-              <button type="button" onclick="toggleAllProducts(false)" class="btn" style="min-height:36px;padding:0 12px;font-size:12.5px;">全部收合</button>
+              <button type="button" id="btn-prod-showcase" onclick="toggleShowcaseMode(true)" class="btn btn-primary" style="min-height:34px;padding:0 11px;font-size:12px;">對客展示</button>
+              <button type="button" id="btn-prod-mask" onclick="toggleProductQuizMask()" class="btn" aria-pressed="false" style="min-height:34px;padding:0 11px;font-size:12px;">口試遮罩：關</button>
+              <button type="button" onclick="toggleAllProducts(true)" class="btn" style="min-height:34px;padding:0 10px;font-size:12px;">全部展開</button>
+              <button type="button" onclick="toggleAllProducts(false)" class="btn" style="min-height:34px;padding:0 10px;font-size:12px;">全部收合</button>
             </div>
           </div>
           <div class="prod-filter-panel">
             <div class="prod-filter-row">
               <div id="prod-cat-bar" class="prod-pills" role="group" aria-label="產品大分類篩選"></div>
               <div class="prod-controls-right">
-                <input id="prod-search-input" type="search" placeholder="搜尋機型或關鍵字（如：防窺、2億、IP68）" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
+                <input id="prod-search-input" type="search" placeholder="搜機型／防窺／2億／IP68" oninput="onProductSearch(this.value)" class="prod-search" aria-label="搜尋產品特點" />
                 <select id="prod-sort-select" class="prod-sort" onchange="setProductSort(this.value)" aria-label="產品排序方式">
                   <option value="default">預設排序（系列）</option>
                   <option value="price-asc">價格：低 → 高</option>
@@ -1883,12 +2091,12 @@
 
       <div class="guide-step">
         <div><span class="guide-num">STEP 3</span><strong>打卡牆 ＆ 早會排雷</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">「打卡牆 & 易錯榜」只顯示練習次數與達標狀態，不公開未達標分數；下方會自動列出全店最常答錯的 <strong>TOP 5</strong>，考前按「一鍵練習這 5 題」就能快速排雷。</div>
+        <div style="color:var(--muted);margin-top:3px;">「打卡牆 & 易錯榜」只顯示練習次數與達標狀態，不公開未達標分數；點「<strong>複製今日提醒</strong>」可一鍵整理今日已完成／尚未作答名單貼回 LINE 群組。下方會自動列出全店最常答錯的 <strong>TOP 5</strong>，考前按「一鍵練習這 5 題」快速排雷。</div>
       </div>
 
       <div class="guide-step">
-        <div><span class="guide-num">STEP 4</span><strong>「產品特點 (23)」銷售速查與雙機 PK</strong></div>
-        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型。支援<strong>需求快篩（有影片、$15,000內、附 S Pen、IP68+ 防水、支援 eSIM、2億畫素）</strong>、<strong>實拍／操作短影音一鍵開啟</strong>、<strong>關鍵字搜尋自動展開標記</strong>、<strong>價格高低排序</strong>與縮圖放大；勾選任意 2 款按「<strong>+ 比較</strong>」可開出<strong>雙機 PK 並排對照（自動計算價差）</strong>，或開啟「<strong>口試遮罩</strong>」做早會自測抽考。</div>
+        <div><span class="guide-num">STEP 4</span><strong>「產品特點 (23)」銷售速查、雙機 PK ＆ 對客展示</strong></div>
+        <div style="color:var(--muted);margin-top:3px;">涵蓋手機 (12)、平板 (7)、穿戴 (4) 共 23 款主力機型，展開即看<strong>12月全規格 RRP 價目</strong>、<strong>實拍／操作短影音</strong>、三大賣點與前代差異。支援<strong>需求快篩</strong>、<strong>智慧搜尋</strong>、<strong>價格排序</strong>、<strong>雙機 PK（自動算價差）</strong>與<strong>口試遮罩</strong>；想把螢幕轉給客人看時，按「<strong>對客展示</strong>」就會隱藏測驗與夥伴名牌變成乾淨電子型錄。</div>
       </div>
 
       <div class="guide-step" style="margin-bottom:0;">
@@ -1945,7 +2153,7 @@
     </div>
   </div>
 
-  <script src="./data.js"></script>
+  <script src="./data.js?v=20261230-1"></script>
   <script>
     const ICON_MOON = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     const ICON_SUN = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
@@ -2308,29 +2516,78 @@
       return [...shuffleArray(unanswered), ...shuffleArray(answered)];
     }
 
+    let quizSearchQuery = '';
+
+    function normalizeCompactQuery(str) {
+      return String(str == null ? '' : str)
+        .toLowerCase()
+        .replace(/[\s,，]+/g, '');
+    }
+
+    function applyQuizSearch(list) {
+      const raw = quizSearchQuery.trim();
+      const metaEl = document.getElementById('quiz-search-meta');
+      const clearEl = document.getElementById('quiz-search-clear');
+      if (!raw) {
+        if (metaEl) metaEl.classList.add('hidden');
+        if (clearEl) clearEl.classList.add('hidden');
+        return list;
+      }
+      const compactQ = normalizeCompactQuery(raw);
+      const terms = raw.split(/\s+/).map(normalizeCompactQuery).filter(Boolean);
+      const matched = list.filter(q => {
+        const hay = normalizeCompactQuery([
+          `#${q.id}`, String(q.id), q.category, q.question,
+          ...(q.options || []), q.explanation || ''
+        ].join(' '));
+        if (hay.includes(compactQ)) return true;
+        return terms.length > 1 && terms.every(t => hay.includes(t));
+      });
+      if (metaEl) {
+        metaEl.textContent = `找到 ${matched.length} 題`;
+        metaEl.classList.remove('hidden');
+      }
+      if (clearEl) clearEl.classList.remove('hidden');
+      return matched;
+    }
+
+    function onQuizSearch(val) {
+      quizSearchQuery = val || '';
+      setQuizFilter(currentFilter);
+    }
+
+    function clearQuizSearch() {
+      quizSearchQuery = '';
+      const input = document.getElementById('quiz-search-input');
+      if (input) input.value = '';
+      setQuizFilter(currentFilter);
+    }
+
     function setQuizFilter(filter) {
       clearTimeout(autoNextTimer);
       currentFilter = filter;
       optionShuffleCache = {};
+      let baseList = [];
       if (filter === 'all') {
-        filteredQuestions = shuffleUnansweredFirst(QUESTIONS);
+        baseList = shuffleUnansweredFirst(QUESTIONS);
       } else if (filter === '活動全部') {
-        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => !q.category.startsWith('RRP')));
+        baseList = shuffleUnansweredFirst(QUESTIONS.filter(q => !q.category.startsWith('RRP')));
       } else if (filter === 'RRP全部') {
-        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category.startsWith('RRP')));
+        baseList = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category.startsWith('RRP')));
       } else if (filter === '隨機10題') {
-        filteredQuestions = shuffleUnansweredFirst(QUESTIONS).slice(0, 10);
+        baseList = shuffleUnansweredFirst(QUESTIONS).slice(0, 10);
       } else if (filter === 'mistakes') {
-        filteredQuestions = shuffleArray(QUESTIONS.filter(q => mistakeIds.has(q.id)));
+        baseList = shuffleArray(QUESTIONS.filter(q => mistakeIds.has(q.id)));
       } else if (filter === 'top5') {
-        filteredQuestions = shuffleArray(storeTopWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
+        baseList = shuffleArray(storeTopWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
       } else if (filter === 'examWrong') {
-        filteredQuestions = shuffleArray(lastExamWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
+        baseList = shuffleArray(lastExamWrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
         lastExamWrongIds.forEach(id => { delete userAnswers[id]; });
         saveState();
       } else {
-        filteredQuestions = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category === filter));
+        baseList = shuffleUnansweredFirst(QUESTIONS.filter(q => q.category === filter));
       }
+      filteredQuestions = applyQuizSearch(baseList);
       currentIndex = 0;
       renderCategoryDropdown();
       renderQuestion();
@@ -2437,6 +2694,16 @@
     function renderQuestion() {
       const container = document.getElementById('quiz-container');
       if (filteredQuestions.length === 0) {
+        if (quizSearchQuery.trim()) {
+          container.innerHTML = `
+            <div style="text-align:center;padding:34px 12px;">
+              <div class="serif" style="font-size:18px;font-weight:700;margin-bottom:6px;">找不到符合「${escapeHtml(quizSearchQuery.trim())}」的題目</div>
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">請換個關鍵字，或先切回「全部題庫」再搜尋。</p>
+              <button type="button" onclick="clearQuizSearch()" class="btn btn-primary">清除搜尋</button>
+            </div>
+          `;
+          return;
+        }
         container.innerHTML = `
           <div style="text-align:center;padding:34px 12px;">
             <div class="serif" style="font-size:18px;font-weight:700;margin-bottom:6px;">目前錯題本已清空</div>
@@ -2922,6 +3189,55 @@
       renderWallGrid(latestWallRecordMap);
     }
 
+    function buildWallReminderText() {
+      const todayStr = latestWallTodayStr || getTaipeiTodayStr();
+      const shortDate = todayStr.slice(5).replace('-', '/');
+      const names = getAllWallPartnerNames(latestWallRecordMap);
+      const todayPassed = [];
+      const todayPracticed = [];
+      const notTestedToday = [];
+
+      names.forEach(name => {
+        const st = normalizeWallRecord(latestWallRecordMap[name], todayStr);
+        if (st.testedToday && st.todayPassed) todayPassed.push(name);
+        else if (st.testedToday) todayPracticed.push(name);
+        else notTestedToday.push(name);
+      });
+
+      const lines = [
+        `【SES 門市知識庫｜${shortDate} 模擬考進度提醒】`,
+        `✅ 今日已完成達標（${todayPassed.length}位）：${todayPassed.length ? todayPassed.join('、') : '尚無'}`
+      ];
+      if (todayPracticed.length > 0) {
+        lines.push(`📝 今日已練習待衝滿分（${todayPracticed.length}位）：${todayPracticed.join('、')}`);
+      }
+      lines.push(`⏰ 今日尚未作答（${notTestedToday.length}位）：${notTestedToday.length ? notTestedToday.join('、') : '全員已完成！'}`);
+      lines.push(`🔗 立即練習：https://andyhhsu.github.io/samsung-audit-trainer/`);
+      return lines.join('\n');
+    }
+
+    function copyWallReminder() {
+      const text = buildWallReminderText();
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('已複製今日進度提醒，可直接貼至 LINE 群組！');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('已複製今日進度提醒，可直接貼至 LINE 群組！'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
     function renderWallFilters(recordMap) {
       const bar = document.getElementById('wall-filter-bar');
       if (!bar) return;
@@ -3339,12 +3655,27 @@
       return [
         p.name, p.series, p.category, p.tagline, p.compareWith, p.rrpFrom, p.rrpNote || '',
         ...(p.tags || []),
+        ...(p.rrpTiers || []).map(t => `${t.spec} ${t.price}`),
         ...(p.highlights || []),
         ...(p.vsPrev || []),
         ...(p.keySpecs || []).map(s => `${s.label} ${s.value}`),
         ...(p.media || []).map(m => `${m.source} ${m.title}`),
         p.faq ? `${p.faq.q} ${p.faq.a}` : ''
       ].join(' ');
+    }
+
+    function toggleShowcaseMode(enable) {
+      const next = typeof enable === 'boolean' ? enable : !document.body.classList.contains('showcase-mode');
+      if (next) {
+        if (currentTab !== 'products') switchTab('products');
+        if (prodQuizMask) toggleProductQuizMask();
+        document.body.classList.add('showcase-mode');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('已切換對客展示模式（點上方「退出展示模式」恢復）');
+      } else {
+        document.body.classList.remove('showcase-mode');
+        showToast('已退出對客展示模式');
+      }
     }
 
     function getFilteredProducts() {
@@ -3575,9 +3906,19 @@
         </div>
       `;
 
+      const tiersCard = (p) => `
+        <div class="compare-col-card">
+          ${Array.isArray(p.rrpTiers) && p.rrpTiers.length > 0
+            ? `<div class="prod-rrp-tiers">${p.rrpTiers.map(t => `<span class="prod-rrp-chip"><span class="prod-rrp-spec">${escapeHtml(t.spec)}</span><span class="prod-rrp-val mono">${escapeHtml(t.price)}</span></span>`).join('')}</div>`
+            : `<span style="font-size:12.5px;color:var(--muted);">12月 RRP 表未列，請依門市公告為主</span>`}
+        </div>
+      `;
+
       document.getElementById('compare-modal-body').innerHTML = `
         <div class="compare-diff-banner">${diffHtml}</div>
         <div class="compare-cols">${heroCard(a)}${heroCard(b)}</div>
+        <div class="compare-sec-label">12月全規格 RRP 建議售價</div>
+        <div class="compare-cols">${tiersCard(a)}${tiersCard(b)}</div>
         <div class="compare-sec-label">三大產品特點</div>
         <div class="compare-cols">${bulletsCard(a.highlights)}${bulletsCard(b.highlights)}</div>
         <div class="compare-sec-label">關鍵規格速查</div>
@@ -3699,6 +4040,14 @@
             <div>${hl(s.value)}</div>
           </div>
         `).join('');
+        const rrpTiersHtml = (!priceHidden && Array.isArray(p.rrpTiers)) ? `
+          <div>
+            <div class="prod-section-title">12月全規格 RRP 建議售價</div>
+            ${p.rrpTiers.length > 0
+              ? `<div class="prod-rrp-tiers">${p.rrpTiers.map(t => `<span class="prod-rrp-chip"><span class="prod-rrp-spec">${hl(t.spec)}</span><span class="prod-rrp-val mono">${hl(t.price)}</span></span>`).join('')}</div>`
+              : `<div style="font-size:12.5px;color:var(--muted);">此機型未列於 12月 RRP 表，實際價格請依門市公告為主。</div>`}
+          </div>
+        ` : '';
         const highlightsHtml = (p.highlights || []).map(h => `<li>${hl(h)}</li>`).join('');
         const vsPrevHtml = (p.vsPrev || []).map(v => `<li>${hl(v)}</li>`).join('');
         const mediaHtml = hasMedia ? `
@@ -3774,6 +4123,7 @@
             ${isOpen ? `
               <div class="prod-body">
                 ${maskPriceRow}
+                ${rrpTiersHtml}
                 ${mediaHtml}
                 <div>
                   <div class="prod-section-title">三大產品特點</div>

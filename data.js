@@ -1836,6 +1836,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Z Fold7",
     rrpFrom: "$65,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$65,900"},{"spec":"12+512G","price":"$71,900"},{"spec":"16+1TB","price":"$83,900"}],
     tagline: "想要最薄大螢幕、2億畫素旗艦相機與 5,000mAh 大電量的頂規生產力代表。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -1875,6 +1876,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Z Fold7",
     rrpFrom: "$59,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$59,900"},{"spec":"12+512G","price":"$65,900"}],
     tagline: "三星歷來最輕的大摺疊，全新 4:3 寬螢幕展開像平板、合上好握不窄長。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -1914,6 +1916,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Z Flip7",
     rrpFrom: "$38,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$38,900"},{"spec":"12+512G","price":"$44,900"}],
     tagline: "歷來最輕巧口袋小摺疊，合起來 4.1吋大封面直接回訊息、打開是 6.9吋大螢幕。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600（依市場版本）" },
@@ -1953,6 +1956,7 @@ const PRODUCT_FEATURES = [
     compareWith: "S25 Ultra",
     rrpFrom: "$49,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$49,900"},{"spec":"12+512G","price":"$55,900"},{"spec":"16+1TB","price":"$67,900"}],
     tagline: "唯一內建 S Pen、2億畫素四鏡頭、硬體防窺螢幕加上 60W 快充的 Android 頂規旗艦。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -1987,6 +1991,7 @@ const PRODUCT_FEATURES = [
     compareWith: "S25+",
     rrpFrom: "$42,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$42,900"},{"spec":"12+512G","price":"$48,900"}],
     tagline: "不常用 S Pen，但想要大螢幕、大電量與完整旗艦效能的平衡首選。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -2020,6 +2025,7 @@ const PRODUCT_FEATURES = [
     compareWith: "S25",
     rrpFrom: "$33,900 起",
     rrpNote: "12+256G",
+    rrpTiers: [{"spec":"12+256G","price":"$33,900"},{"spec":"12+512G","price":"$39,900"}],
     tagline: "單手就能輕鬆掌握的輕巧小旗艦，螢幕微幅放大到 6.3吋一樣好握。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -2053,6 +2059,7 @@ const PRODUCT_FEATURES = [
     compareWith: "S25 FE",
     rrpFrom: "$25,900 起",
     rrpNote: "8+256G",
+    rrpTiers: [{"spec":"8+256G","price":"$25,900"}],
     tagline: "不到兩萬六就能買到 6.7吋 AMOLED 大螢幕、45W 快充與 7代更新的超值輕旗艦。",
     keySpecs: [
       { label: "處理器", value: "Exynos 2500 (10核心)" },
@@ -2088,6 +2095,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A56 5G",
     rrpFrom: "$19,990 起",
     rrpNote: "8+256G",
+    rrpTiers: [{"spec":"8+256G","price":"$19,990"},{"spec":"12+256G","price":"$22,490"},{"spec":"12+512G","price":"$26,990"}],
     tagline: "質感、效能與防護最接近旗艦的中階主力機，升級 IP68 防水與超薄 6.9mm 機身。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1680 (Xclipse 550 GPU)" },
@@ -2121,6 +2129,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A36 5G",
     rrpFrom: "$16,990 起",
     rrpNote: "8+128G",
+    rrpTiers: [{"spec":"8+128G","price":"$16,990"},{"spec":"8+256G","price":"$18,490"}],
     tagline: "主流高 CP 值中階首選，升級 IP68 防水、內建散熱板且首度支援 eSIM。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1480" },
@@ -2154,6 +2163,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A26 5G",
     rrpFrom: "$13,490 起",
     rrpNote: "8+128G",
+    rrpTiers: [{"spec":"8+128G","price":"$13,490"},{"spec":"8+256G","price":"$14,990"}],
     tagline: "預算一萬三左右就能買到高通晶片、120Hz AMOLED 螢幕＋OIS 防手震的實用好機。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon 6 Gen 3" },
@@ -2187,6 +2197,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A16 5G",
     rrpFrom: "$10,490 起",
     rrpNote: "6+128G",
+    rrpTiers: [{"spec":"6+128G","price":"$10,490"},{"spec":"8+128G","price":"$11,490"}],
     tagline: "萬元出頭就有 6.7吋 Super AMOLED 螢幕與 OIS 防手震相機，孝親與學生入門首選。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1330" },
@@ -2219,6 +2230,7 @@ const PRODUCT_FEATURES = [
     compareWith: "A06",
     rrpFrom: "$8,090 起",
     rrpNote: "4+128G",
+    rrpTiers: [{"spec":"4+128G","price":"$8,090"}],
     tagline: "八千出頭就有 5G、120Hz 大螢幕與 6,000mAh 超大電池，超強續航入門機。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 6300" },
@@ -2254,6 +2266,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S11 Ultra",
     rrpFrom: "$46,490 起",
     rrpNote: "Wi-Fi 12+256G",
+    rrpTiers: [{"spec":"Wi-Fi 12+256G","price":"$46,490"},{"spec":"Wi-Fi 12+256G+KBD","price":"$49,590"},{"spec":"5G 12+256G","price":"$50,990"},{"spec":"Wi-Fi 12+512G","price":"$52,490"},{"spec":"Wi-Fi 12+512G+KBD","price":"$55,590"},{"spec":"5G 12+512G","price":"$56,990"},{"spec":"Wi-Fi 16+1TB+KBD","price":"$67,590"}],
     tagline: "14.6吋超大螢幕＋天璣 9500 旗艦晶片，直接取代筆電的頂規創作與商務平板。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9500" },
@@ -2286,6 +2299,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S10+",
     rrpFrom: "$39,490 起",
     rrpNote: "Wi-Fi 12+256G",
+    rrpTiers: [{"spec":"Wi-Fi 12+256G","price":"$39,490"},{"spec":"5G 12+256G","price":"$43,990"},{"spec":"Wi-Fi 12+512G","price":"$45,490"},{"spec":"5G 12+512G","price":"$49,990"}],
     tagline: "12.6吋黃金比例大螢幕，比 Ultra 更輕巧好帶，一樣搭最新天璣 9500。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9500" },
@@ -2318,6 +2332,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S10 Ultra",
     rrpFrom: "依門市公告為主",
     rrpNote: "12月 RRP 未列",
+    rrpTiers: [],
     tagline: "14.6吋、5.1mm 超薄機身搭配 1,600 nits 高亮度大螢幕，預算友善的前代大尺寸旗艦。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9400+" },
@@ -2351,6 +2366,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S9（前代標準旗艦）",
     rrpFrom: "$31,990 起",
     rrpNote: "Wi-Fi 12+128G",
+    rrpTiers: [{"spec":"Wi-Fi 12+128G","price":"$31,990"},{"spec":"Wi-Fi 12+256G","price":"$34,990"},{"spec":"5G 12+128G","price":"$36,990"},{"spec":"5G 12+256G","price":"$39,990"}],
     tagline: "唯一 11吋輕巧 AMOLED 旗艦平板，單手追劇、做筆記毫無負擔。",
     keySpecs: [
       { label: "處理器", value: "MediaTek Dimensity 9400+" },
@@ -2385,6 +2401,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S9 FE+",
     rrpFrom: "$23,490 起",
     rrpNote: "Wi-Fi 8+128G",
+    rrpTiers: [{"spec":"Wi-Fi 8+128G","price":"$23,490"},{"spec":"5G 8+128G","price":"$26,490"},{"spec":"Wi-Fi 12+256G","price":"$27,490"}],
     tagline: "FE 系列歷來最大 13.1吋螢幕＋IP68 防水＋盒裝直接送 S Pen，學生與辦公高 CP 值。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1580" },
@@ -2418,6 +2435,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S9 FE",
     rrpFrom: "$17,490 起",
     rrpNote: "Wi-Fi 8+128G",
+    rrpTiers: [{"spec":"Wi-Fi 8+128G","price":"$17,490"},{"spec":"5G 8+128G","price":"$20,490"},{"spec":"Wi-Fi 12+256G","price":"$21,490"}],
     tagline: "不到一萬八就享有 IP68 防水、45W 快充與隨附 S Pen 的全能國民平板。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1580" },
@@ -2450,6 +2468,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Tab S6 Lite (2024)",
     rrpFrom: "$13,490 起",
     rrpNote: "Wi-Fi 6+128G",
+    rrpTiers: [{"spec":"Wi-Fi 6+128G","price":"$13,490"},{"spec":"5G 6+128G","price":"$15,490"},{"spec":"Wi-Fi 8+256G","price":"$16,490"}],
     tagline: "預算一萬三就能入手，盒裝直接附 S Pen 的超值學生入門平板。",
     keySpecs: [
       { label: "處理器", value: "Exynos 1380" },
@@ -2484,6 +2503,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Watch Ultra (2025)",
     rrpFrom: "$22,900",
     rrpNote: "單一規格",
+    rrpTiers: [{"spec":"單一規格","price":"$22,900"}],
     tagline: "全球最亮 5,000 nits 螢幕＋專業深潛認證＋60小時續航的極限戶外旗艦手錶。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon Wear Elite" },
@@ -2516,6 +2536,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Watch8",
     rrpFrom: "$12,900 起",
     rrpNote: "BT 40mm",
+    rrpTiers: [{"spec":"BT 40mm","price":"$12,900"},{"spec":"BT 44mm","price":"$13,900"},{"spec":"LTE 40mm","price":"$14,900"},{"spec":"LTE 44mm","price":"$15,900"}],
     tagline: "更貼手、更好戴的日常健康管家，40mm 小錶電量提升 20%。",
     keySpecs: [
       { label: "處理器", value: "Snapdragon Wear Elite" },
@@ -2550,6 +2571,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Buds3 Pro",
     rrpFrom: "$7,490",
     rrpNote: "單一規格",
+    rrpTiers: [{"spec":"單一規格","price":"$7,490"}],
     tagline: "全新金屬切割耳機柄＋上掀透明盒，音質、降噪與 IP57 防水規格齊全的入耳旗艦。",
     keySpecs: [
       { label: "配戴 / 防護", value: "入耳式（S/M/L 耳塞）/ IP57" },
@@ -2582,6 +2604,7 @@ const PRODUCT_FEATURES = [
     compareWith: "Buds3",
     rrpFrom: "$5,190",
     rrpNote: "單一規格",
+    rrpTiers: [{"spec":"單一規格","price":"$5,190"}],
     tagline: "不喜歡塞入耳道的開放式配戴，這次也下放環境音與智慧主動式降噪。",
     keySpecs: [
       { label: "配戴 / 防護", value: "開放式（無耳塞套）/ IP54" },

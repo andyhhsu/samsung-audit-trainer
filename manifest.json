@@ -1,0 +1,23 @@
+{
+  "name": "SES 門市知識庫｜產品・活動・售價一站通",
+  "short_name": "SES 知識庫",
+  "description": "微風南山 SGC 門市知識庫：每月活動與星級禮遇題庫、RRP 售價默寫、23 款產品特點與雙機 PK。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#244A3D",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
