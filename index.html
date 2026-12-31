@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#2B4C3C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="SES 知識庫" />
-  <link rel="manifest" href="./manifest.json?v=20261230-1" />
+  <link rel="manifest" href="./manifest.json?v=20270101-1" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta property="og:type" content="website" />
@@ -2120,7 +2120,7 @@
     <!-- Editorial Masthead -->
     <header class="masthead">
       <div class="masthead-top-row">
-        <div id="app-month" class="issue-tag">2026年12月號</div>
+        <div id="app-month" class="issue-tag">2027年1月號</div>
         <div class="masthead-actions">
           <button type="button" onclick="openGuideModal()" id="guide-btn" class="theme-btn">
             <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -2370,7 +2370,7 @@
           <div class="guide-badge mono">01</div>
           <div>
             <div class="guide-item-title">23 款重點與全規格價目</div>
-            <div class="guide-item-desc">點開機型即看三大賣點、前代差異、<strong>12月全規格 RRP</strong> 與官網實拍短影音；點縮圖可放大。</div>
+            <div class="guide-item-desc">點開機型即看三大賣點、前代差異、<strong>1月全規格 RRP</strong> 與官網實拍短影音；點縮圖可放大。</div>
           </div>
         </div>
         <div class="guide-item">
@@ -2446,7 +2446,7 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20261230-1"></script>
+  <script src="./data.js?v=20270101-1"></script>
   <script>
     const ICON_MOON = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     const ICON_SUN = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
@@ -2785,7 +2785,7 @@
       if (currentFilter === 'examWrong') html += `<option value="examWrong">本輪模擬考錯題訂正</option>`;
       html += `</optgroup>`;
 
-      html += `<optgroup label="12月活動與星級禮遇">`;
+      html += `<optgroup label="1月活動與星級禮遇">`;
       actCats.forEach(c => { html += `<option value="${c}">${c} (${counts[c]}題)</option>`; });
       html += `</optgroup>`;
 
@@ -3816,11 +3816,11 @@
 
     function renderMemoryCards() {
       const container = document.getElementById('view-cards');
-      const shortLabels = ['1. 本月異動', '2. 併用口訣', '3. KOL與穿戴', '4. 星級禮遇', '5. 金額階梯', '6. 銀行與教育', '7. 手機穿戴RRP', '8. 平板RRP'];
+      const shortLabels = ['1. 本月異動', '2. 現折與Care+', '3. 南山雙強票', '4. 穿戴與比價', '5. 併用與贈品', '6. 星級與星讚禮', '7. 手機穿戴RRP', '8. 平板RRP'];
       const bookmarkHtml = `
         <div class="bookmark-bar" role="navigation" aria-label="記憶卡章節書籤">
           <span style="font-size:12.5px;color:var(--muted);margin-right:4px;">章節書籤：</span>
-          ${MEMORY_CARDS.map((c, idx) => `<button type="button" onclick="jumpToCard(${idx})" class="pill-btn">${shortLabels[idx] || ('記憶卡 ' + (idx + 1))}</button>`).join('')}
+          ${MEMORY_CARDS.map((c, idx) => `<button type="button" onclick="jumpToCard(${idx})" class="pill-btn">${c.shortLabel || shortLabels[idx] || ('記憶卡 ' + (idx + 1))}</button>`).join('')}
         </div>
       `;
 
@@ -4193,13 +4193,13 @@
       if (pa !== null && pb !== null) {
         const diff = Math.abs(pa - pb);
         if (diff === 0) {
-          diffHtml = `12 月 RRP 起跳價相同（皆為 ${formatPrice(pa)}）`;
+          diffHtml = `1月 RRP 起跳價相同（皆為 ${formatPrice(pa)}）`;
         } else {
           const higher = pa > pb ? a.name : b.name;
-          diffHtml = `12 月 RRP 起跳價差：<strong>NT$${diff.toLocaleString('en-US')}</strong>（${escapeHtml(higher)} 較高）`;
+          diffHtml = `1月 RRP 起跳價差：<strong>NT$${diff.toLocaleString('en-US')}</strong>（${escapeHtml(higher)} 較高）`;
         }
       } else {
-        diffHtml = `部分機型未列於 12 月 RRP 表，實際價格請依門市公告為主`;
+        diffHtml = `部分機型未列於 1月 RRP 表，實際價格請依門市公告為主`;
       }
 
       const heroCard = (p) => `
@@ -4241,14 +4241,14 @@
         <div class="compare-col-card">
           ${Array.isArray(p.rrpTiers) && p.rrpTiers.length > 0
             ? `<div class="prod-rrp-tiers">${p.rrpTiers.map(t => `<span class="prod-rrp-chip"><span class="prod-rrp-spec">${escapeHtml(t.spec)}</span><span class="prod-rrp-val mono">${escapeHtml(t.price)}</span></span>`).join('')}</div>`
-            : `<span style="font-size:12.5px;color:var(--muted);">12月 RRP 表未列，請依門市公告為主</span>`}
+            : `<span style="font-size:12.5px;color:var(--muted);">1月 RRP 表未列，請依門市公告為主</span>`}
         </div>
       `;
 
       document.getElementById('compare-modal-body').innerHTML = `
         <div class="compare-diff-banner">${diffHtml}</div>
         <div class="compare-cols">${heroCard(a)}${heroCard(b)}</div>
-        <div class="compare-sec-label">12月全規格 RRP 建議售價</div>
+        <div class="compare-sec-label">1月全規格 RRP 建議售價</div>
         <div class="compare-cols">${tiersCard(a)}${tiersCard(b)}</div>
         <div class="compare-sec-label">三大產品特點</div>
         <div class="compare-cols">${bulletsCard(a.highlights)}${bulletsCard(b.highlights)}</div>
@@ -4384,10 +4384,10 @@
         `).join('');
         const rrpTiersHtml = (!priceHidden && Array.isArray(p.rrpTiers)) ? `
           <div>
-            <div class="prod-section-title">12月全規格 RRP 建議售價</div>
+            <div class="prod-section-title">1月全規格 RRP 建議售價</div>
             ${p.rrpTiers.length > 0
               ? `<div class="prod-rrp-tiers">${p.rrpTiers.map(t => `<span class="prod-rrp-chip"><span class="prod-rrp-spec">${hl(t.spec)}</span><span class="prod-rrp-val mono">${hl(t.price)}</span></span>`).join('')}</div>`
-              : `<div style="font-size:12.5px;color:var(--muted);">此機型未列於 12月 RRP 表，實際價格請依門市公告為主。</div>`}
+              : `<div style="font-size:12.5px;color:var(--muted);">此機型未列於 1月 RRP 表，實際價格請依門市公告為主。</div>`}
           </div>
         ` : '';
         const highlightsHtml = (p.highlights || []).map(h => `<li>${hl(h)}</li>`).join('');
@@ -4423,7 +4423,7 @@
 
         const maskPriceRow = prodQuizMask ? `
           <div class="prod-mask-price-row">
-            <span style="font-size:12.5px;font-weight:700;color:var(--muted);">12 月 RRP 起跳價（口試抽考）</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--muted);">1月 RRP 起跳價（口試抽考）</span>
             ${priceHidden
               ? `<button type="button" onclick="revealProductPart('${p.id}', 'price')" class="btn" style="min-height:30px;padding:0 12px;font-size:12.5px;">默念售價後點擊揭曉</button>`
               : `<div style="display:flex;align-items:center;gap:8px;"><span class="prod-price mono">${hl(p.rrpFrom)} ${p.rrpNote ? `(${hl(p.rrpNote)})` : ''}</span><button type="button" onclick="revealProductPart('${p.id}', 'price')" class="btn" style="min-height:26px;padding:0 8px;font-size:11.5px;">遮住</button></div>`}
