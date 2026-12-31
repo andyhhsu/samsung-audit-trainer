@@ -34,146 +34,741 @@ const PARTNERS = [
 
 const MEMORY_CARDS = [
   {
-    "badge": "卡片 1 / 8",
+    "badge": "卡片 1 / 9",
     "shortLabel": "1. 本月異動",
-    "title": "1月異動總覽｜下架結束與全新重磅活動",
-    "type": "grid",
-    "items": [
+    "title": "1月異動總覽｜結束停辦 vs 全新重磅",
+    "subtitle": "先分清上月已下架項目與本月新增回歸亮點，避免櫃檯誤推過期方案。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-red'>結束 / 下架</span> 12/31 到期不再受理項目",
-        "color": "var(--bad)",
-        "body": "<ul><li><b>活動結束</b>：去年底單購穿戴加碼 85折、網紅留言截圖現折 $2,000 與抽獎、S26 Ultra 獨家送原廠透明保護殼、超商平板舊換新</li><li><b>跨系統 LINE 資料移轉停止受理</b>：2026/12/31 23:59 截止申請，<b>2027/1/1 00:00 關閉申請網站</b>（已領序號收尾：最晚 <b>1/8</b> 預約、最晚 <b>1/10</b> 轉機）</li><li><b>RRP 建議售價</b>：1月全系列維持不變，本門市維持排除 Watch8、S25、Xcover6 pro、Tab A11（非+）</li></ul>"
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-err'>已結束 / 停辦</span> 12/31 到期不再受理",
+            "body": "<ul><li><b>檔期結束</b>：單購穿戴 85折、網紅留言截圖現折 $2,000 與抽獎、S26 Ultra 送原廠透明殼、超商平板舊換新</li><li><b>LINE 跨系統移轉停辦</b>：2026/12/31 23:59 截止申請，<b>2027/1/1 00:00 關站</b>（已領序號收尾至 1/8 預約、1/10 轉機）</li><li><b>RRP 建議售價</b>：1月全系列維持不變（續排除 Watch8、S25、Xcover6 pro、Tab A11 非+）</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-ok'>1月新增 / 回歸</span> 本月主打一次掌握",
+            "body": "<ul><li><b>最高現折 $3,000 ＋ BUNNIT 回歸</b>（1/1–2/18，<b>兩者可併用</b>！）</li><li><b>舊換新加碼強勢回歸</b>（最高 $2,000）＋回收清單新增 <b>OPPO 手機</b></li><li><b>微風南山雙強票券</b>：金宣虎免費實體票（獨家 1/1–1/31）＋BIGBANG 保留購票序號（1/2–1/15，<b>配量 10組</b>）</li><li><b>全新亮點</b>：廢棄裝置回收 $100、穿戴加購兩段切（9折→85折）、瑪奇 Mobile ＆ Readmoo 體驗</li></ul>"
+          }
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-green'>1月新增 / 回歸</span> 本月主打亮點一次看",
-        "color": "var(--ok)",
-        "body": "<ul><li><b>單筆現折最高 $3,000</b>（1/1–2/18，分月初／1月底兩批配量）</li><li><b>舊換新加碼強勢回歸</b>（最高加碼 $2,000）＋清單新增 <b>OPPO 手機</b></li><li><b>BUNNIT 自助回收回歸</b>（1/1–2/18 最高現折 $2,000，<b>可與現折併用</b>）</li><li><b>微風南山雙強票券</b>：金宣虎免費實體票（獨家 1/1–1/31）＋BIGBANG 保留購票序號（1/2–1/15 配量 <b>10組</b>）</li><li><b>廢棄裝置回收 $100</b>（不限品牌）、<b>穿戴加購兩段切換</b>（9折→85折）、<b>瑪奇 Mobile ＆ Readmoo 體驗（至 1/31）</b></li></ul>"
+        "kind": "callout",
+        "tone": "info",
+        "body": "<b>本月 9 份公告索引</b>：1月活動 <span class='mono'>202612026</span>・星級禮遇 <span class='mono'>202612023</span>・RRP <span class='mono'>202612024</span>・金宣虎 <span class='mono'>202612016</span>・BIGBANG <span class='mono'>202612018</span>・教育優惠 <span class='mono'>202612020</span>・LINE停辦 <span class='mono'>202612015</span>・Readmoo <span class='mono'>202612005</span>・瑪奇體驗附件"
       }
     ]
   },
   {
-    "badge": "卡片 2 / 8",
-    "shortLabel": "2. 現折與Care+",
-    "title": "1月現折最高$3,000、BUNNIT 與 Care+ 階梯",
-    "type": "grid",
-    "items": [
+    "badge": "卡片 2 / 9",
+    "shortLabel": "2. 現折・Care+",
+    "title": "1月現折、BUNNIT 與 Care+ 一覽表",
+    "subtitle": "查任一機型的單筆現折（1/1–2/18）、BUNNIT（1/1–2/18）與 Care+ 投保回饋（1/1–2/28）。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-blue'>1月現折 & BUNNIT</span> 1/1(五)–2/18(四) 金額對照",
-        "color": "var(--accent)",
-        "body": "<ul><li><b>Z Fold8 Ultra / Z Fold8</b>：現折 <b>$3,000</b>｜BUNNIT <b>$2,000</b></li><li><b>S26 Ultra</b>：現折 <b>$2,500</b>｜BUNNIT <b>$2,000</b></li><li><b>S26+</b>：現折 <b>$1,500</b>｜BUNNIT <b>$2,000</b></li><li><b>S26</b>：現折 <b>$1,000</b>｜BUNNIT <b>$2,000</b>（⚠️ 兩者皆<b>不含 S26 FE</b>）</li><li><b>Z Flip8</b>：現折 <b>$1,500</b>｜BUNNIT <b>$1,000</b></li><li><b>Tab S12 Ultra / S12+</b>：現折 <b>$2,000 / $1,500</b>（無 BUNNIT）</li><li>⚠️ 現折可搭 BUNNIT 或舊換新加碼（<b>BUNNIT 與舊換新加碼互斥</b>）；BUNNIT 序號限 2/18 23:59 前使用</li></ul>"
+        "kind": "table",
+        "headers": [
+          "機型系列",
+          "1月現折",
+          "BUNNIT",
+          "Care+ 一次(悠遊卡)",
+          "Care+ 分期交付"
+        ],
+        "numCols": [
+          1,
+          2,
+          3
+        ],
+        "centerCols": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rows": [
+          [
+            "Z Fold8 Ultra",
+            "<span class='mc-hi'>$3,000</span>",
+            "$2,000",
+            "<span class='mc-hi'>$1,500</span>",
+            "<span class='mc-hi'>首2個月</span>"
+          ],
+          [
+            "Z Fold8",
+            "<span class='mc-hi'>$3,000</span>",
+            "$2,000",
+            "$1,000",
+            "<span class='mc-hi'>首2個月</span>"
+          ],
+          [
+            "Z Flip8",
+            "$1,500",
+            "<span class='mc-hi-warn'>$1,000</span>",
+            "$300",
+            "首月"
+          ],
+          [
+            "S26 Ultra",
+            "<span class='mc-hi'>$2,500</span>",
+            "$2,000",
+            "$800",
+            "<span class='mc-hi'>首2個月</span>"
+          ],
+          [
+            "S26+",
+            "$1,500",
+            "$2,000",
+            "$300",
+            "首月"
+          ],
+          [
+            "S26",
+            "$1,000",
+            "$2,000",
+            "$300",
+            "首月"
+          ],
+          [
+            "S26 FE / A57 / A37 5G",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "$300",
+            "首月"
+          ],
+          [
+            "Tab S12 Ultra",
+            "$2,000",
+            "<span class='mc-na'>—</span>",
+            "$600",
+            "<span class='mc-hi'>首2個月</span>"
+          ],
+          [
+            "Tab S12+",
+            "$1,500",
+            "<span class='mc-na'>—</span>",
+            "$300",
+            "首月"
+          ],
+          [
+            "Watch U2 / Watch9 / Buds4系列",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "首月"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-purple'>Samsung Care+</span> 1/1(五)–2/28(日) 投保回饋",
-        "color": "var(--accent-strong)",
-        "body": "<ul><li><b>一次交付型（悠遊卡加值金，穿戴無）</b>：Fold8 Ultra <b>$1,500</b>、Fold8 <b>$1,000</b>、S26 Ultra <b>$800</b>、Tab S12 Ultra <b>$600</b>；Flip8 / S26+ / S26 / S26 FE / A57 / A37 5G / Tab S12+ <b>$300</b></li><li><b>分期交付型（保費優惠）</b>：<b>首2個月</b>（4款：Fold8 Ultra / Fold8 / S26 Ultra / Tab S12 Ultra）；<b>首月</b>（Flip8 / S26+ / S26 / S26 FE / A57 / A37 5G / Tab S12+ / Watch Ultra2 / Watch9 / Buds4 Pro / Buds4）</li><li>美商安達產物客服：<b>0800-505-966</b>（週一～五 09:00–17:30）</li></ul>"
+        "kind": "callout",
+        "tone": "warn",
+        "body": "<b>關鍵提醒</b>：① 1月現折配量分兩批（月初／1月底），送完為止；<b>不含 S26 FE</b>。② 現折可搭 BUNNIT 或舊換新加碼（<b>BUNNIT 與舊換新加碼互斥</b>）；BUNNIT 序號至 <b>2/18 23:59</b>。③ Care+ 須核保通過並完成信用卡授權；美商安達產物客服 <span class='mono'>0800-505-966</span>（週一～五 09:00–17:30）。"
       }
     ]
   },
   {
-    "badge": "卡片 3 / 8",
+    "badge": "卡片 3 / 9",
     "shortLabel": "3. 南山雙強票",
-    "title": "微風南山限定｜金宣虎免費實體票 vs BIGBANG 購票序號",
-    "type": "grid",
-    "items": [
+    "title": "微風南山限定｜金宣虎 vs BIGBANG 並排對照",
+    "subtitle": "期間、機型、免費實體票 vs 自費保留序號、實名制與回收日一次看清，絕對不搞混。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-green'>微風南山獨家</span> 金宣虎 2027 高雄見面會實體門票",
-        "color": "var(--ok)",
-        "body": "<ul><li><b>期間與限量</b>：<b>1/1(五)–1/31(日)</b>，僅微風南山獨家，依結帳順序先買先得</li><li><b>機型（不含 Flip8 / S26+ / S26 / FE）</b>：Z Fold8 Ultra、Z Fold8、S26 Ultra、Tab S12 系列（容量版本不限）</li><li><b>好禮內容</b>：2027/2/20(六) 18:00 高雄流行音樂中心海音館 <b>NT$6,680 票區免費實體門票 1張</b>（<b>非實名制</b>、不挑位、簽收單現場交付）</li><li><b>規則與回收</b>：可與所有活動併用；遺失破損不補發；退貨須退完整未毀損實體票；不得轉售營利；<b>2027/2/1</b> 區域督導回收剩餘票與簽收單</li></ul>"
+        "kind": "table",
+        "headers": [
+          "項目",
+          "金宣虎高雄見面會（微風南山獨家）",
+          "BIGBANG 2/26場次（微風南山 10組）"
+        ],
+        "rows": [
+          [
+            "活動期間",
+            "<b>1/1(五) – 1/31(日)</b>",
+            "<span class='mc-hi-err'>1/2(六) – 1/15(五)</span>（⚠️ 元旦尚未開跑）"
+          ],
+          [
+            "通路配量",
+            "<b>僅微風南山獨家</b>（先買先得）",
+            "全台 28間 SES 限量 145組｜<b>微風南山 10組</b>"
+          ],
+          [
+            "適用機型",
+            "Fold8 Ultra / Fold8 / S26 Ultra / Tab S12系列<br><span style='color:var(--muted);font-size:12px;'>不含 Flip8、S26+、S26、S26 FE</span>",
+            "Z8全系列 / S26旗艦（不含 FE） / Tab S12系列<br><span style='color:var(--muted);font-size:12px;'>比金宣虎多納入 Flip8、S26+、S26</span>"
+          ],
+          [
+            "好禮內容",
+            "<b>免費實體門票 1張</b>（2/20 18:00 高雄海音館 <b>$6,680</b> 票區）",
+            "<span class='mc-hi-err'>非免費票！</span>保留購票序號 1組（自費買 VIP2 <b>2張×$9,380</b>）"
+          ],
+          [
+            "實名 / 購票",
+            "<b>非實名制</b>、不挑位、簽收單現場交付",
+            "<b>個人實名制</b>｜<b>1/20 10:00–1/21 09:59</b>（24h）寬宏官網；開賣前 14個工作日註冊、預建名單不可改、每證件 1張／每會員上限 4張、<b>不開放 ATM</b>"
+          ],
+          [
+            "取票 / 退票",
+            "遺失破損不補發；商品退貨須退回完整未毀損實體票",
+            "<b>2/15</b> 起郵寄及超商取票；個人退票限購票後 <b>3日內收 5%</b>（第4日起不受理）；商品退貨須繳回序號或所購門票"
+          ],
+          [
+            "簽收單回收",
+            "<b>2027/2/1</b> 區域督導到店回收",
+            "<b>2027/1/18</b> 神行快遞寄回（備註 <b>1/21前寄達</b>，收件人施明宏）"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-amber'>微風南山配量 10組</span> BIGBANG 2/26 保留購票序號",
-        "color": "var(--warn)",
-        "body": "<ul><li><b>期間與配量</b>：<b>1/2(六)–1/15(五)</b>（⚠️ 1/2 才開跑！），全台 28間 SES 限量 145組、微風南山 <b>10組</b></li><li><b>機型（不含 S26 FE）</b>：Z Fold8 Ultra / Fold8 / Flip8、S26 Ultra / S26+ / S26、Tab S12 Ultra / S12+</li><li><b>好禮內容（非免費票！）</b>：持序號於 <b>1/20 10:00–1/21 09:59</b>（24小時）至寬宏售票官網購買 2/26 <b>VIP2 票區 2張（每張 $9,380）</b></li><li><b>實名與退票</b>：<b>個人實名制</b>（開賣前至少 14個工作日註冊、預建另一入場人名單、購票後不可改、每證件限 1張／每會員上限 4張、<b>不開放 ATM</b>）；2/15 起郵寄及超商取票；個人退票限購票後 <b>3日內收 5%</b>（第4日起不受理）；商品退貨須繳回序號或門票；<b>1/18</b> 神行快遞寄回簽收單（備註 1/21前寄達）；可與所有活動併用</li></ul>"
+        "kind": "callout",
+        "body": "<b>雙領紅利口訣</b>：兩項活動皆明定「<b>可與所有活動併用</b>」！<b>1/2–1/15</b> 期間在微風南山買共同機型（Fold8U / Fold8 / S26U / Tab S12系列）且兩邊皆有配量時，可一次雙領！每人每筆訂單限購 1台，須親簽簽收單並留存完整客資。"
       }
     ]
   },
   {
-    "badge": "卡片 4 / 8",
+    "badge": "卡片 4 / 9",
     "shortLabel": "4. 穿戴與比價",
-    "title": "穿戴加購（9折→85折）、Members 與 2027 教育比價",
-    "type": "grid",
-    "items": [
+    "title": "穿戴加購（9折→85折）、Members 與教育比價",
+    "subtitle": "幫顧客一秒算出最省方案！上半月（1/1–1/16）9折、下半月（1/17–1/31）升級 85折。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-blue'>穿戴兩段加購 & Members</span> 櫃檯黃金比價口訣",
-        "color": "var(--accent)",
-        "body": "<ul><li><b>穿戴加購兩段切</b>：<b>1/1–1/16 享 9折</b> → <b>1/17–1/31 享 85折</b>（買手機/平板可加購錶/耳機/手環；買手錶<b>不可</b>加購手錶，僅可加購耳機/手環）</li><li><b>Members 1月折抵</b>：Tab S12U/S12+ <b>$2,500</b>、Tab S11/S10 FE+/FE <b>$2,000</b>、S10 Lite <b>$1,000</b>；Watch Ultra2 <b>$4,000</b>、Watch9 <b>$3,000</b>；Fit3 / Buds4 Pro <b>$1,000</b>、Buds4 <b>$800</b>、Buds3 FE <b>$500</b></li><li><b>非學生黃金切換</b>：Watch Ultra2 / Watch9 / Buds4 全月皆 <b>Members 比加購省</b>；Buds4 Pro 與 Buds3 FE <b>1/1–1/16 用 Members 省、1/17起改用加購 85折省</b>！</li><li><b>學生驚喜口訣</b>：Watch9 除 <b>LTE 44mm（$15,900）教育 8折（$12,720）省</b>外，其餘 Watch9 款皆 <b>Members 折 $3,000 更省</b>！</li></ul>"
+        "kind": "table",
+        "title": "<span class='m-tag m-tag-info'>櫃檯比價速查</span> 同品項折後實付對照（單位：NT$）",
+        "headers": [
+          "品項／原價",
+          "1/1–16 (9折)",
+          "1/17–31 (85折)",
+          "Members",
+          "教育優惠",
+          "櫃檯最省推薦"
+        ],
+        "numCols": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "centerCols": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rows": [
+          [
+            "Tab S12U 256G<span class='mc-sub'>$46,490</span>",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "$43,990<span class='mc-sub'>折$2,500</span>",
+            "<span class='mc-hi'>$41,841</span><span class='mc-sub'>9折</span>",
+            "非學生用 Members（贏現折 $500）；學生用教育 9折（有舊換新＋生日禮改搭 Members）"
+          ],
+          [
+            "Tab S12+ 256G<span class='mc-sub'>$39,490</span>",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "$36,990<span class='mc-sub'>折$2,500</span>",
+            "<span class='mc-hi'>$35,541</span><span class='mc-sub'>9折</span>",
+            "非學生用 Members（贏現折 $1,000）；學生用教育 9折"
+          ],
+          [
+            "Tab S11 / S10系列<span class='mc-sub'>FE+ / FE / Lite</span>",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "-$2,000<span class='mc-sub'>Lite 折$1,000</span>",
+            "<span class='mc-hi'>9折</span>",
+            "非學生用 Members；學生用教育 9折"
+          ],
+          [
+            "Watch Ultra2<span class='mc-sub'>$22,900</span>",
+            "$20,610",
+            "$19,465",
+            "$18,900<span class='mc-sub'>折$4,000</span>",
+            "<span class='mc-hi'>$18,320</span><span class='mc-sub'>8折</span>",
+            "非學生全月 Members；學生單買教育（有舊換新改搭 Members $17,900）"
+          ],
+          [
+            "Watch9 BT 40<span class='mc-sub'>$12,900（含44/LTE40）</span>",
+            "$11,610",
+            "$10,965",
+            "<span class='mc-hi'>$9,900</span><span class='mc-sub'>折$3,000</span>",
+            "$10,320<span class='mc-sub'>8折</span>",
+            "<b>連學生都用 Members 更省</b>（BT 40/44、LTE 40 皆同）"
+          ],
+          [
+            "Watch9 LTE 44<span class='mc-sub'>$15,900</span>",
+            "$14,310",
+            "$13,515",
+            "$12,900<span class='mc-sub'>折$3,000</span>",
+            "<span class='mc-hi'>$12,720</span><span class='mc-sub'>8折</span>",
+            "Watch9 唯一教育 8折反超 Members（多省 $180）"
+          ],
+          [
+            "Buds4 Pro<span class='mc-sub'>$7,490</span>",
+            "$6,741",
+            "<span class='mc-hi'>約 $6,367</span>",
+            "$6,490<span class='mc-sub'>折$1,000</span>",
+            "<span class='mc-hi'>$5,243</span><span class='mc-sub'>7折</span>",
+            "非學生 <b>1/1–16 Members、1/17起加購 85折</b>；學生 7折"
+          ],
+          [
+            "Buds4<span class='mc-sub'>$5,190</span>",
+            "$4,671",
+            "約 $4,412",
+            "<span class='mc-hi'>$4,390</span><span class='mc-sub'>折$800</span>",
+            "<span class='mc-hi'>$3,633</span><span class='mc-sub'>7折</span>",
+            "非學生<b>全月 Members 更省</b>；學生 7折"
+          ],
+          [
+            "Buds3 FE<span class='mc-sub'>$3,990</span>",
+            "$3,591",
+            "<span class='mc-hi'>約 $3,392</span>",
+            "$3,490<span class='mc-sub'>折$500</span>",
+            "<span class='mc-hi'>$2,793</span><span class='mc-sub'>7折</span>",
+            "非學生 <b>1/1–16 Members、1/17起加購 85折</b>；學生 7折"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-purple'>2027 Q1 教育優惠</span> 新制序號與合規紅線",
-        "color": "var(--accent-strong)",
-        "body": "<ul><li><b>折數（1/1–3/31 機型）</b>：平板 <b>9折</b>、手錶 <b>8折</b>、Fit3 與耳機 <b>7折</b>；對象為台灣公私立國小～大專院校學生（須 .edu.tw）與教職員</li><li><b>2027 新序號（10位字元）</b>：平板 <b>T27</b>、手錶 <b>W27</b>、耳機 <b>E27</b>（不可交替）；每品項最多領 <b>2筆</b>（再購時學校/信箱/學號須一致）、每筆限購 1台；效期至<b>領取當月最後一日 23:59</b></li><li><b>紅字新規</b>：申請者姓名逾 <b>20字元</b> 或因<b>特殊字</b>須改字形申請，須<b>先聯繫 Shop Team 窗口同意並同步替代資訊</b>才可核銷，未提前申請無法認列及補件</li><li><b>7日內上傳</b>：單筆問卷限 1筆序號、檔名「門市名稱_使用序號」、須附實體證件正本＋領取信件（翻拍/影本/掃描/合成無效）</li></ul>"
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-blue'>穿戴加購資格 & 保固</span>",
+            "body": "<ul><li>買<b>手機／平板</b>可加購手錶、耳機、Fit3；買<b>手錶不可加購手錶</b>（僅可加購耳機／Fit3）</li><li>Fit3：Members 折 <b>$1,000</b>、教育 <b>7折</b></li><li>加購耳機／Fit3 享 1年保固，遺失憑證依<b>商品出廠日</b>計（客服 <span class='mono'>0800-329-999</span>）</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-purple'>2027 Q1 教育優惠合規紅線</span>",
+            "body": "<ul><li><b>新序號（10位）</b>：平板 <b>T27</b>、手錶 <b>W27</b>、耳機 <b>E27</b>（不可交替）；每品項限 <b>2筆</b>、每筆 1台；<b>當月月底 23:59 失效</b></li><li><b>紅字新規</b>：姓名逾 <b>20字元</b>或<b>特殊字</b>改字形，須<b>事前通報 Shop Team 窗口同意</b>，未提前申請無法認列及補件</li><li><b>7日內上傳</b>：單卷 1筆、檔名「門市名稱_使用序號」；實體正本＋信件須完整露出<b>姓名／學校／學號</b>（翻拍影本合成無效）</li></ul>"
+          }
+        ]
       }
     ]
   },
   {
-    "badge": "卡片 5 / 8",
-    "shortLabel": "5. 併用與贈品",
-    "title": "1月活動併用總表、買就送、LINE收尾與門市體驗",
-    "type": "grid",
-    "items": [
+    "badge": "卡片 5 / 9",
+    "shortLabel": "5. 活動併用表",
+    "title": "1月活動併用總表｜一秒查衝突",
+    "subtitle": "依 1月活動公告（202612026）第10頁官方併用矩陣繪製，綠色 ✓ 可併用、紅色 ✕ 互斥。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-green'>1月併用核心口訣</span> 星讚禮連加購穿戴都可配！",
-        "color": "var(--ok)",
-        "body": "<ul><li><b>買就送 / 金宣虎 / BIGBANG</b>：全通吃，可與所有活動併用</li><li><b>1月現折</b>：可配 買就送、加購主機、<b>BUNNIT</b>、<b>舊換新加碼</b>、星讚禮；<b>不配 Members、教育優惠</b></li><li><b>星讚禮（1月大亮點）</b>：可配買就送、現折、BUNNIT、Members、舊換新、<b>加購主機與加購穿戴（皆 V！）</b>；<b>僅不配教育優惠</b></li><li><b>BUNNIT vs 舊換新加碼</b>：兩者<b>互斥不可併用</b>；Members 可配 BUNNIT 或舊換新加碼（二擇一）</li><li><b>教育優惠</b>：僅可配買就送、登錄送、<b>舊換新殘值（不含加碼）</b>、廢棄裝置 $100（限主機）；不配現折/BUNNIT/Members/加購/星讚禮</li></ul>"
+        "kind": "matrix",
+        "headers": [
+          "活動項目",
+          "買就送",
+          "1月現折",
+          "加購主機",
+          "加購穿戴",
+          "BUNNIT",
+          "Members",
+          "教育優惠",
+          "星讚禮"
+        ],
+        "rows": [
+          [
+            "買就送",
+            "-",
+            "V",
+            "V",
+            "V",
+            "V",
+            "V",
+            "V",
+            "V"
+          ],
+          [
+            "1月現折",
+            "V",
+            "-",
+            "V",
+            "-",
+            "V",
+            "X",
+            "X",
+            "V"
+          ],
+          [
+            "加購主機",
+            "V",
+            "V",
+            "-",
+            "-",
+            "V",
+            "V",
+            "X",
+            "V"
+          ],
+          [
+            "加購穿戴",
+            "V",
+            "-",
+            "-",
+            "-",
+            "-",
+            "X",
+            "X",
+            "V"
+          ],
+          [
+            "BUNNIT",
+            "V",
+            "V",
+            "V",
+            "-",
+            "-",
+            "V",
+            "X",
+            "V"
+          ],
+          [
+            "Members",
+            "V",
+            "X",
+            "V",
+            "X",
+            "V",
+            "-",
+            "X",
+            "V"
+          ],
+          [
+            "教育優惠",
+            "V",
+            "X",
+            "X",
+            "X",
+            "X",
+            "X",
+            "-",
+            "X"
+          ],
+          [
+            "星讚禮",
+            "V",
+            "V",
+            "V",
+            "V",
+            "V",
+            "V",
+            "X",
+            "-"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-blue'>買就送・LINE收尾・瑪奇＆Readmoo 體驗</span>",
-        "color": "var(--accent)",
-        "body": "<ul><li><b>多角度書本式保護套（兩段開送）</b>：Tab S12U/S12+ <b>1/1–3/31</b>；Tab S11 / S10 FE+ / FE / Lite <b>1/18–3/31</b></li><li><b>軟體免費禮</b>：Z8 系列＋<b>新增 S26 FE</b> 送 Google AI Pro 6個月（含 5TB，至 8/1）；Tab S12U/S12+ 送 Photoshop 4個月、Notability 6個月、Google AI Pro 6個月（1/1–1/31）；Watch U2/9 送 Strava 60天（7/31前開通）</li><li><b>LINE 跨系統移轉收尾</b>：2026/12/31 23:59 停辦；已領序號自收到起 <b>10天內</b> 且最晚 <b>1/8</b> 預約（先到期為準），最晚 <b>1/10</b> 轉機，須先備份至 iCloud</li><li><b>瑪奇 Mobile 體驗</b>：1/3前桌牌放 <b>Tab S12+ 左後方</b>；創意工作室輸入「在夜晚的森林裡野餐，旁邊有一堆營火」；⚠️ <b>QR code 紙牌不可陳列</b>，完成任務再拿出掃描領虛寶（限 1組）</li><li><b>Readmoo 新會員體驗（2026/12/15–2027/1/31）</b>：主桌第一台 <b>Z Fold8 & Tab S12 Ultra</b> 半解 Retail Mode 裝 Readmoo APP、登門市展示帳密後恢復展演（勿登他機）；體驗 Z Fold8 & Tab S12 旗艦可引導註冊領<b>不限金額折 $30 優惠碼</b>（效期至 <b>2028/12/31</b>、限新會員 1帳號 1次、大小寫須完全相符、僅限書籍/雜誌/有聲書且<b>不可與閱讀器併單</b>、不併用首購禮與站上優惠；帳密與優惠碼詳見內部公告 202612005，勿外流給非消費者）</li></ul>"
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-ok'>1月重大亮點</span> 這些都能疊加",
+            "body": "<ul><li><b>星讚禮 × 加價購之穿戴 ＝ ✓</b>（星讚禮僅不可配教育優惠）</li><li><b>1月現折 × BUNNIT ＝ ✓</b>；<b>1月現折 × 舊換新加碼 ＝ ✓</b></li><li><b>Members × 舊換新加碼 ＝ ✓</b></li><li><b>金宣虎 / BIGBANG</b>：兩者皆可與<b>所有活動</b>併用</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-err'>絕對紅線</span> 這些不可併用",
+            "body": "<ul><li><b>舊換新加碼 × BUNNIT ＝ ✕</b>（僅能擇一）</li><li><b>教育優惠 × 舊換新加碼 ＝ ✕</b>（教育僅可配舊機殘值、買就送、登錄送、廢棄裝置 $100 主機）</li><li><b>廢棄裝置 $100</b>：<b>被加購商品</b>不得使用（改折主機）</li></ul>"
+          }
+        ]
       }
     ]
   },
   {
-    "badge": "卡片 6 / 8",
-    "shortLabel": "6. 星級與星讚禮",
-    "title": "SES 星級禮遇（舊換新復活＋廢棄$100）與星讚禮",
-    "type": "grid",
-    "items": [
+    "badge": "卡片 6 / 9",
+    "shortLabel": "6. 贈品與體驗",
+    "title": "買就送、LINE收尾、瑪奇與 Readmoo 體驗",
+    "subtitle": "四大門市常問日期與操作細節，拆成四格一目了然。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-green'>舊換新加碼 & 廢棄裝置 $100</span> 1月必背規則",
-        "color": "var(--ok)",
-        "body": "<ul><li><b>1月舊換新加碼（每支新機限1次／多台僅第一台）</b>：Fold8U / Fold8 / S26旗艦（不含FE）/ Tab S12U → N-1~N-4 <b>$2,000</b>、其他機型 <b>$1,000</b>；Flip8 / Watch U2 / Watch9 / Tab S12+ → 皆 <b>$1,000</b>；S26 FE / Tab S11 / S10系列 <b>無加碼</b></li><li><b>新增與門檻</b>：可回收清單新增 <b>OPPO 手機</b>；S26 換購門檻限 <b>S10/N10、Ax2、Tab S4、Watch5 以後</b>；手機/平板舊用戶限持三星手機與平板、穿戴限三星手機/平板/手錶</li><li><b>老客戶＆多裝置＆補辦</b>：延保到期 <b>14天(含)前</b>享專案價；多裝置不限台數、A(當月)與B(專案)各限1次、折抵至 0元不找零；售後補辦須退貨重銷開新發票（跨月開折讓單）以當日價計</li><li><b>2027 Q1 廢棄裝置回收 $100</b>：不限品牌手機/平板/穿戴回收，約 <b>5分鐘</b> Email 寄序號；無法開機須<b>破壞傳輸孔</b>；每主機限用 1個、<b>被加購商品不得使用</b>、遺失不補發；有誤須請窗口刪除且序號作廢</li></ul>"
-      },
-      {
-        "heading": "<span class='m-tag m-tag-amber'>星讚禮（1/1–12/31）</span> 卡別面額與操作紅線",
-        "color": "var(--warn)",
-        "body": "<ul><li><b>四卡別面額</b>：好友卡（2018至今無登錄紀錄，僅期間限定禮遇）；新星卡（入會$300/生日$300）；銀星卡（入會$300/生日$500/升級$500）；金星卡（入會$300/生日$1,000/升級$1,000）</li><li><b>領取與疊加</b>：<b>入會禮、生日禮、升級禮可併用</b>；入會禮限領 1次；生日禮每年 1次，以<b>生日前一個月月底最後一天</b>卡別為準</li><li><b>操作鐵則</b>：主機結帳金額須 <b>≥ 優惠券面額</b>；序號一經刷入即視同使用，無論結帳成功與否<b>皆無法退還或補發</b>；退貨僅退實付金額不補發；換貨/DAP 須回報窗口「<b>依庭</b>」</li></ul>"
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-ok'>買就送贈品</span> 兩段保護套 & 軟體禮",
+            "body": "<ul><li><b>多角度書本式保護套（送完為止）</b>：Tab S12U / S12+ <b>1/1–3/31</b>；Tab S11 / S10 FE+ / FE / Lite <b>1/18–3/31</b>（不含 A11+）</li><li><b>Google AI Pro 6個月＋5TB</b>（1/1–8/1）：Z8全系列＋<b>新增 S26 FE</b></li><li><b>Tab S12U / S12+ 專業軟體</b>（1/1–1/31）：Photoshop 4個月、Notability 6個月、Google AI Pro 6個月</li><li><b>Watch U2 / Watch9</b>：Strava 60天（7/31前開通）</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-err'>LINE 移轉收尾</span> 12/31 已停辦申請",
+            "body": "<ul><li><b>申請截止</b>：2026/12/31 23:59；<b>2027/1/1 00:00 關站</b></li><li><b>原適用機型</b>：Z8全系列、S26旗艦（不含 FE）、S25 Edge</li><li><b>已領序號收尾</b>：收到 <b>10天內</b>且最晚 <b>1/8</b> 預約（先到期為準），最晚 <b>1/10</b> 轉機；逾期不補約補發</li><li><b>前置作業</b>：iPhone LINE 須先完整備份至 <b>iCloud</b>；預約後 24小時內由第三方聯繫</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-blue'>瑪奇 Mobile 體驗</span> 桌牌陳列與任務",
+            "body": "<ul><li><b>陳列位置</b>：1/3前到店，擺放於 <b>Tab S12+ 展示機左後方</b></li><li><b>任務一（Tab S12 旗艦）</b>：自拍 → 側邊面板「<b>創意工作室</b>」選風格匯入 → 輸入「<b>在夜晚的森林裡野餐，旁邊有一堆營火</b>」→ 生成分享</li><li><b>領虛寶</b>：掃 QR 問答填手機收 SMS（頂級時裝/寵物票券各×5、重生石×1、30萬金幣；限 1組 1次）</li><li>⚠️ <b>QR code 紙牌（1張）不可陳列</b>，完成任務再拿出掃描</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-purple'>Readmoo 看書體驗</span> 12/15–1/31",
+            "body": "<ul><li><b>展示機安裝</b>：主桌第一台 <b>Z Fold8 & Tab S12 Ultra</b> 半解 Retail Mode 安裝 APP、登展示帳密後<b>恢復 Retail Mode</b>（勿登他機）</li><li><b>獨家優惠碼</b>：體驗 Z Fold8 & Tab S12 旗艦可引導註冊領<b>不限金額折 $30</b>（效期至 <b>2028/12/31</b>）</li><li><b>限制</b>：限新會員每帳號 1次、大小寫完全相符、僅限書籍/雜誌/有聲書且<b>不可與閱讀器併單</b>、不併用首購禮與站上優惠</li><li>⚠️ 帳密與優惠碼詳見內部公告 <span class='mono'>202612005</span>，勿外流非消費者</li></ul>"
+          }
+        ]
       }
     ]
   },
   {
-    "badge": "卡片 7 / 8",
-    "shortLabel": "7. 手機穿戴RRP",
-    "title": "手機 & 穿戴 RRP 速記口訣｜容量跳階公式（1月維持不變）",
-    "type": "grid",
-    "items": [
+    "badge": "卡片 7 / 9",
+    "shortLabel": "7. 星級與星讚禮",
+    "title": "SES 星級禮遇（舊換新＋廢棄$100）與星讚禮",
+    "subtitle": "1月舊換新加碼強勢回歸、OPPO 新入清單、全新廢棄裝置 $100 與星讚禮四卡別速查。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-blue'>旗艦手機</span> 256G→512G (+6千)、512G→1TB (+1萬2)",
-        "color": "var(--accent)",
-        "body": "<ul><li><b>記憶起點</b>：S26 ($33,900)、S26+ ($42,900)、S26U ($49,900)、Flip8 ($38,900)、Fold8 ($59,900)、Fold8U ($65,900)</li><li><b>容量跳階全統一</b>：256G 升 512G 全部 <b>+$6,000</b>；512G 升 1TB (S26U/Fold8U) 全部 <b>+$12,000</b></li><li><b>同價巧合</b>：Fold8 (512G) ＝ Fold8U (256G) 皆為 <b>$65,900</b>；S26+ (512G) $48,900 與 S26U (256G) $49,900 只差 $1,000</li><li><b>S26 FE (8+256G)</b>：$25,900（尾數皆為 $900）</li></ul>"
+        "kind": "table",
+        "title": "<span class='m-tag m-tag-ok'>1月舊換新加碼表</span> 每支新機限 1次（多台僅第一台回收裝置）",
+        "headers": [
+          "新機系列",
+          "持 N-1~N-4 指定舊機",
+          "持其他指定舊機",
+          "BUNNIT（不可與加碼併用）"
+        ],
+        "numCols": [
+          1,
+          2,
+          3
+        ],
+        "centerCols": [
+          1,
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "Z Fold8 Ultra / Z Fold8 / S26旗艦（不含FE）",
+            "<span class='mc-hi'>$2,000</span>",
+            "$1,000",
+            "$2,000"
+          ],
+          [
+            "Tab S12 Ultra",
+            "<span class='mc-hi'>$2,000</span>",
+            "$1,000",
+            "<span class='mc-na'>—</span>"
+          ],
+          [
+            "Z Flip8",
+            "$1,000",
+            "$1,000",
+            "$1,000"
+          ],
+          [
+            "Watch Ultra2 / Watch9 系列 / Tab S12+",
+            "$1,000",
+            "$1,000",
+            "<span class='mc-na'>—</span>"
+          ],
+          [
+            "S26 FE / Tab S11 / Tab S10 FE+ / FE / Lite",
+            "<span class='mc-hi-err'>無加碼</span>",
+            "<span class='mc-hi-err'>無加碼</span>",
+            "<span class='mc-na'>—</span>"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-purple'>A系列 & 穿戴</span> 記憶階梯與 LTE 加價公式",
-        "color": "var(--accent-strong)",
-        "body": "<ul><li><b>A系列起跳價</b>：A07 ($8,090) → A17 ($10,490 / +1千升8G $11,490) → A27 ($13,490 / +1.5千升256G $14,990) → A37 ($16,990 / +1.5千升256G $18,490) → A57 ($19,990 / +2.5千升12G $22,490 / +4.5千升512G $26,990)</li><li><b>Watch9 黃金口訣</b>：BT 40mm $12,900 起跳，<b>44mm +$1,000</b>、<b>LTE +$2,000</b>（LTE 44mm = $15,900）</li><li><b>Watch Ultra2</b>：$22,900 ｜ <b>Buds</b>：4 Pro $7,490、4 $5,190、3 FE $3,990</li></ul>"
+        "kind": "kv",
+        "title": "<span class='m-tag m-tag-warn'>星讚禮（1/1–12/31）</span> 四卡別折抵面額（入會・生日・升級可併用！）",
+        "items": [
+          {
+            "label": "三星好友卡",
+            "value": "僅期間限定禮遇<br><span style='font-size:11.5px;color:var(--muted);font-weight:400;'>2018至今無登錄紀錄</span>"
+          },
+          {
+            "label": "新星卡",
+            "value": "入會 <span class='mono'>$300</span>・生日 <span class='mono'>$300</span>"
+          },
+          {
+            "label": "銀星卡",
+            "value": "入會 <span class='mono'>$300</span>・生日 <span class='mono'>$500</span>・升級 <span class='mono'>$500</span>"
+          },
+          {
+            "label": "金星卡",
+            "value": "入會 <span class='mono'>$300</span>・生日 <span class='mono'>$1,000</span>・升級 <span class='mono'>$1,000</span>"
+          }
+        ]
+      },
+      {
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-ok'>舊換新新規 & 廢棄裝置 $100</span>",
+            "body": "<ul><li><b>新增與門檻</b>：回收清單新增 <b>OPPO 手機</b>；S26 換購加碼限 <b>S10/N10、Ax2、Tab S4、Watch5 以後</b>；非清單他牌不回收、嚴禁相似型號回件</li><li><b>老客戶／多裝置／補辦</b>：延保到期 <b>14天(含)前</b>享專案價；多裝置 A/B 各限 1次、折至 0元不找零；售後補辦須退貨重銷開新發票（跨月折讓單）以當日價計</li><li><b>2027 Q1 廢棄裝置 $100</b>：不限品牌手機/平板/穿戴，約 <b>5分鐘</b> Email 寄序號；無法開機須<b>破壞傳輸孔</b>；每主機限 1個、<b>被加購商品禁用</b>、有誤請窗口刪除即作廢不補發</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-warn'>星讚禮操作紅線</span>",
+            "body": "<ul><li><b>適用範圍</b>：手機、平板、穿戴、電腦螢幕、The Freestyle、原廠配件</li><li><b>領取基準</b>：入會禮終身 1次；生日禮每年 1次，依<b>生日前一個月月底最後一天</b>卡別發放</li><li><b>結帳鐵則</b>：主機金額須 <b>≥ 券面額</b>；序號一經刷入即視同使用，<b>無論結帳成功與否皆不退補</b>；退貨僅退實付；換貨/DAP 回報窗口「<b>依庭</b>」</li></ul>"
+          }
+        ]
       }
     ]
   },
   {
-    "badge": "卡片 8 / 8",
-    "shortLabel": "8. 平板RRP",
-    "title": "平板 RRP 速記口訣｜5G 與鍵盤組加價公式（1月維持不變）",
-    "type": "grid",
-    "items": [
+    "badge": "卡片 8 / 9",
+    "shortLabel": "8. 手機穿戴RRP",
+    "title": "手機 & 穿戴 RRP 速記口訣（1月維持不變）",
+    "subtitle": "旗艦容量跳階全統一：256G→512G 統一 +$6,000、512G→1TB 統一 +$12,000。",
+    "sections": [
       {
-        "heading": "<span class='m-tag m-tag-blue'>旗艦平板</span> Tab S12 Ultra / S12+ / S11 價差公式",
-        "color": "var(--accent)",
-        "body": "<ul><li><b>Tab S12 Ultra</b>：Wi-Fi 256G $46,490 起跳 → 512G <b>+$6,000</b> ($52,490) → <b>+KBD 鍵盤組統一 +$3,100</b> ($49,590 / $55,590) → <b>5G 版統一 +$4,500</b> ($50,990 / $56,990)；1TB+KBD 再 <b>+$12,000</b> ($67,590)</li><li><b>Tab S12+</b>：Wi-Fi 256G $39,490 → 512G <b>+$6,000</b> ($45,490)；<b>5G 版統一 +$4,500</b> ($43,990 / $49,990)</li><li><b>Tab S11</b>：Wi-Fi 128G $31,990 → 256G <b>+$3,000</b> ($34,990)；<b>5G 版統一 +$5,000</b> ($36,990 / $39,990)</li></ul>"
+        "kind": "table",
+        "title": "<span class='m-tag m-tag-blue'>旗艦手機</span> 容量跳階對照表",
+        "headers": [
+          "系列機型",
+          "256G 起跳",
+          "512G (+$6,000)",
+          "1TB (+$12,000)",
+          "記憶提示"
+        ],
+        "numCols": [
+          1,
+          2,
+          3
+        ],
+        "centerCols": [
+          1,
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "Z Fold8 Ultra",
+            "$65,900",
+            "$71,900",
+            "$83,900",
+            "256G 與 Fold8 512G 同價"
+          ],
+          [
+            "Z Fold8",
+            "$59,900",
+            "$65,900",
+            "<span class='mc-na'>—</span>",
+            "512G ＝ Fold8U 256G"
+          ],
+          [
+            "Z Flip8",
+            "$38,900",
+            "$44,900",
+            "<span class='mc-na'>—</span>",
+            "比 S26 貴 $5,000"
+          ],
+          [
+            "S26 Ultra",
+            "$49,900",
+            "$55,900",
+            "$67,900",
+            "256G 比 S26+ 512G 僅貴 $1,000"
+          ],
+          [
+            "S26+",
+            "$42,900",
+            "$48,900",
+            "<span class='mc-na'>—</span>",
+            "比 S26 貴 $9,000"
+          ],
+          [
+            "S26",
+            "$33,900",
+            "$39,900",
+            "<span class='mc-na'>—</span>",
+            "旗艦入門起點"
+          ],
+          [
+            "S26 FE (8+256G)",
+            "$25,900",
+            "<span class='mc-na'>—</span>",
+            "<span class='mc-na'>—</span>",
+            "單一容量，尾數皆 $900"
+          ]
+        ]
       },
       {
-        "heading": "<span class='m-tag m-tag-green'>入門與 FE 平板</span> Tab S10 FE+ / FE / Lite / A11+ 雙胞胎公式",
-        "color": "var(--ok)",
-        "body": "<ul><li><b>S10 FE+ & FE 雙胞胎公式</b>：8+128G Wi-Fi 起跳價（FE+ $23,490 / FE $17,490，剛好差 $6,000）；升 <b>5G 統一 +$3,000</b>（$26,490 / $20,490）；Wi-Fi 升 12+256G 統一 <b>+$4,000</b>（$27,490 / $21,490）</li><li><b>S10 Lite & A11+ 雙胞胎公式</b>：6+128G Wi-Fi 起跳價（S10 Lite $13,490 / A11+ $9,990）；升 <b>5G 統一 +$2,000</b>（$15,490 / $11,990）；Wi-Fi 升 8+256G 統一 <b>+$3,000</b>（$16,490 / $12,990）</li></ul>"
+        "kind": "grid",
+        "items": [
+          {
+            "heading": "<span class='m-tag m-tag-purple'>A 系列 5G 階梯</span>",
+            "body": "<ul><li><b>A07 (4+128G)</b>：<span class='mono'>$8,090</span></li><li><b>A17</b>：6+128G <span class='mono'>$10,490</span> → 8+128G <span class='mono'>$11,490</span>（+$1,000）</li><li><b>A27</b>：8+128G <span class='mono'>$13,490</span> → 8+256G <span class='mono'>$14,990</span>（+$1,500）</li><li><b>A37</b>：8+128G <span class='mono'>$16,990</span> → 8+256G <span class='mono'>$18,490</span>（+$1,500）</li><li><b>A57</b>：8+256G <span class='mono'>$19,990</span> → 12+256G <span class='mono'>$22,490</span>（+$2,500）→ 12+512G <span class='mono'>$26,990</span>（+$4,500）</li></ul>"
+          },
+          {
+            "heading": "<span class='m-tag m-tag-info'>穿戴黃金口訣</span> Watch9 44mm+$1千 / LTE+$2千",
+            "body": "<ul><li><b>Watch Ultra2</b>：<span class='mono'>$22,900</span></li><li><b>Watch9 BT</b>：40mm <span class='mono'>$12,900</span> ｜ 44mm <span class='mono'>$13,900</span></li><li><b>Watch9 LTE</b>：40mm <span class='mono'>$14,900</span> ｜ 44mm <span class='mono'>$15,900</span></li><li><b>Buds 耳機</b>：Buds4 Pro <span class='mono'>$7,490</span> ｜ Buds4 <span class='mono'>$5,190</span> ｜ Buds3 FE <span class='mono'>$3,990</span></li></ul>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "badge": "卡片 9 / 9",
+    "shortLabel": "9. 平板RRP",
+    "title": "平板 RRP 速記口訣（1月維持不變）",
+    "subtitle": "背起跳價＋加價口訣（5G / 鍵盤組 / 升級容量），27 款平板售價瞬間心算！",
+    "sections": [
+      {
+        "kind": "table",
+        "title": "<span class='m-tag m-tag-blue'>旗艦平板</span> Tab S12 Ultra / S12+ / S11 公式表",
+        "headers": [
+          "系列",
+          "Wi-Fi 起跳",
+          "升大容量",
+          "+5G 加價",
+          "+KBD 鍵盤組"
+        ],
+        "numCols": [
+          1
+        ],
+        "rows": [
+          [
+            "Tab S12 Ultra",
+            "$46,490<span class='mc-sub'>256G</span>",
+            "$52,490<span class='mc-sub'>512G (+$6,000)</span>",
+            "+$4,500<span class='mc-sub'>$50,990 / $56,990</span>",
+            "+$3,100（$49,590 / $55,590）<span class='mc-sub'>1TB+KBD $67,590</span>"
+          ],
+          [
+            "Tab S12+",
+            "$39,490<span class='mc-sub'>256G</span>",
+            "$45,490<span class='mc-sub'>512G (+$6,000)</span>",
+            "+$4,500<span class='mc-sub'>$43,990 / $49,990</span>",
+            "<span class='mc-na'>—</span>"
+          ],
+          [
+            "Tab S11",
+            "$31,990<span class='mc-sub'>128G</span>",
+            "$34,990<span class='mc-sub'>256G (+$3,000)</span>",
+            "+$5,000<span class='mc-sub'>$36,990 / $39,990</span>",
+            "<span class='mc-na'>—</span>"
+          ]
+        ]
+      },
+      {
+        "kind": "table",
+        "title": "<span class='m-tag m-tag-ok'>FE & 入門平板</span> 兩組雙胞胎加價公式",
+        "headers": [
+          "系列",
+          "Wi-Fi 起跳",
+          "升 5G 版本",
+          "Wi-Fi 升大容量",
+          "雙胞胎規律"
+        ],
+        "numCols": [
+          1
+        ],
+        "rows": [
+          [
+            "Tab S10 FE+",
+            "$23,490<span class='mc-sub'>8+128G</span>",
+            "$26,490<span class='mc-sub'>+$3,000</span>",
+            "$27,490<span class='mc-sub'>12+256G (+$4,000)</span>",
+            "與 FE 剛好差 $6,000"
+          ],
+          [
+            "Tab S10 FE",
+            "$17,490<span class='mc-sub'>8+128G</span>",
+            "$20,490<span class='mc-sub'>+$3,000</span>",
+            "$21,490<span class='mc-sub'>12+256G (+$4,000)</span>",
+            "5G +$3千、大容量 +$4千"
+          ],
+          [
+            "Tab S10 Lite",
+            "$13,490<span class='mc-sub'>6+128G</span>",
+            "$15,490<span class='mc-sub'>+$2,000</span>",
+            "$16,490<span class='mc-sub'>8+256G (+$3,000)</span>",
+            "與 A11+ 規律完全相同"
+          ],
+          [
+            "Tab A11+",
+            "$9,990<span class='mc-sub'>6+128G</span>",
+            "$11,990<span class='mc-sub'>+$2,000</span>",
+            "$12,990<span class='mc-sub'>8+256G (+$3,000)</span>",
+            "5G +$2千、大容量 +$3千"
+          ]
+        ]
       }
     ]
   }
@@ -311,10 +906,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】大學生（無舊換新、具 Members 資格）想單買「Watch9 BT 40mm（$12,900）」，請問應該建議使用哪一個優惠才最省？",
     "options": [
-      "Samsung Members 折 $3,000（實付 $9,900），比教育 8折（$10,320）還省 $420",
-      "教育優惠 8折（實付 $10,320），一定最便宜",
-      "教育 8折＋Members $3,000 併用（實付 $7,320）",
-      "1/17 起加價購 85折（實付 $10,965）最省"
+      "Members 折 $3,000（$9,900），比教育 8折省 $420",
+      "教育優惠 8折（$10,320），一定是最省方案",
+      "教育 8折併用 Members $3,000（$7,320）",
+      "1/17 起加價購 85折（$10,965）最划算"
     ],
     "answer": 0,
     "explanation": "必背櫃檯省錢秘技！Watch9 BT 40mm（$12,900）打教育 8折僅折 $2,580（$10,320），不如用 Members 現折 $3,000（$9,900），直接幫學生多省 $420！"
@@ -337,10 +932,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】大學生（無舊換新、具 Members 資格）想單買「Watch9 BT 44mm（$13,900）」，比較教育 8折與 Members 折 $3,000，何者較省？",
     "options": [
-      "Members 折 $3,000（$10,900）較省，比教育 8折（$11,120）省 $220",
-      "教育 8折（$11,120）較省",
-      "兩者可併用，實付 $8,120",
-      "兩者實付完全相同"
+      "Members 折 $3,000（$10,900），較省 $220",
+      "教育優惠 8折（$11,120），較省 $220",
+      "兩者可併用結帳，實付只要 $8,120",
+      "兩者折抵金額相同，實付皆為 $11,120"
     ],
     "answer": 0,
     "explanation": "$13,900×0.8＝$11,120（折 $2,780），使用 Members 折 $3,000 實付 $10,900，比教育 8折省 $220。"
@@ -350,10 +945,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/10（上半月）非學生顧客買 S26 Ultra 時，想順便帶「Buds4 Pro（$7,490）」，且本身具備 Samsung Members 領券資格，請問 Buds4 Pro 用哪種方式買最便宜？",
     "options": [
-      "單用 Members 折 $1,000（$6,490），比 1/1–1/16 加購 9折（$6,741）省 $251",
-      "用 1/1–1/16 加購 9折（$6,741）較便宜",
-      "加購 9折再疊加 Members $1,000（$5,741）",
-      "用 1月現折 $1,000（$6,490）"
+      "單用 Members 折 $1,000（$6,490），省 $251",
+      "用 1/1–1/16 加價購 9折（$6,741）較便宜",
+      "加價購 9折再疊加 Members $1,000（$5,741）",
+      "用 1月單筆現折 $1,000（$6,490）較便宜"
     ],
     "answer": 0,
     "explanation": "1/1–1/16 穿戴加購僅 9折（$7,490×0.9＝$6,741），與 Members 互斥；改用 Members 折 $1,000 實付 $6,490，省下 $251！"
@@ -363,10 +958,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/20（下半月）非學生顧客買 S26 Ultra 時，想順便帶「Buds4 Pro（$7,490）」，且具備 Samsung Members 領券資格，請問此時 Buds4 Pro 用哪種方式最便宜？",
     "options": [
-      "用 1/17–1/31 加購 85折（約 $6,367），比 Members 折 $1,000（$6,490）省約 $123",
-      "仍是用 Members 折 $1,000（$6,490）較便宜",
-      "加購 85折＋Members $1,000 併用（約 $5,367）",
-      "兩者折後金額完全相同"
+      "改用 1/17–1/31 加價購 85折（約 $6,367）",
+      "仍是用 Members 折 $1,000（$6,490）較省",
+      "加價購 85折併用 Members $1,000（約 $5,367）",
+      "兩者折後相同，任選其一皆為 $6,490"
     ],
     "answer": 0,
     "explanation": "1/17 起加價購由 9折升級為 85折！$7,490×0.85＝$6,366.5（約 $6,367），正式反超 Members $6,490，因此 1/17 起改推加購 85折更划算！"
@@ -376,10 +971,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/22（下半月）非學生顧客買 S26 時，想順便帶「Buds4（$5,190）」，且具備 Members 領券資格，請問 Buds4 該選「加購 85折」還是「Members 折 $800」？",
     "options": [
-      "Members 折 $800（$4,390）較便宜，比加購 85折（約 $4,412）省約 $22",
-      "加購 85折（約 $4,412）較便宜",
-      "兩者可併用，實付約 $3,612",
-      "加購 85折可再扣廢棄裝置 $100 才比較便宜"
+      "Members 折 $800（$4,390），較省約 $22",
+      "1/17 起加價購 85折（約 $4,412）較省",
+      "Members 與加價購 85折可併用（約 $3,612）",
+      "加價購 85折再扣廢棄裝置 $100 才最省"
     ],
     "answer": 0,
     "explanation": "Buds4（$5,190）就算在下半月打 85折也要 $4,411.5（約 $4,412），仍比 Members 折 $800（$4,390）貴約 $22；且廢棄裝置 $100 不可用於被加購商品。因此 Buds4 非學生全月都是 Members 較省！"
@@ -389,10 +984,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/25（下半月）非學生顧客買 S26 時，想順便帶「Buds3 FE（$3,990）」，且有 Members 領券資格，請問 Buds3 FE 選哪個最省？",
     "options": [
-      "1/17–1/31 加購 85折（約 $3,392），比 Members 折 $500（$3,490）省約 $98",
-      "Members 折 $500（$3,490）較省",
-      "1/1–1/16 加購 9折（$3,591）較省",
-      "加購 85折＋Members $500 併用（約 $2,892）"
+      "1/17–1/31 加價購 85折（約 $3,392）最省",
+      "Samsung Members 折 $500（$3,490）最省",
+      "1/1–1/16 加價購 9折（$3,591）最省",
+      "加價購 85折併用 Members $500（約 $2,892）"
     ],
     "answer": 0,
     "explanation": "Buds3 FE（$3,990）在 1/1–1/16 加購 9折為 $3,591（不如 Members $3,490）；但 1/17 起加購 85折降為約 $3,392，比 Members $3,490 省約 $98！"
@@ -402,10 +997,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/20（下半月）非學生顧客買 S26 Ultra，想同時買「Watch Ultra2（$22,900）」，且有 Members 領券資格（無舊機），請問 Watch Ultra2 怎麼買最划算？",
     "options": [
-      "單用 Members 折 $4,000（$18,900），比 1/17 起加購 85折（$19,465）省 $565",
-      "用 1/17 起加購 85折（$19,465）最便宜",
-      "用 1/1–1/16 加購 9折（$20,610）最便宜",
-      "加購 85折再疊加 Members $4,000（$15,465）"
+      "單用 Members 折 $4,000（$18,900）最省",
+      "用 1/17–1/31 加價購 85折（$19,465）最省",
+      "用 1/1–1/16 加價購 9折（$20,610）最省",
+      "加價購 85折併用 Members $4,000（$15,465）"
     ],
     "answer": 0,
     "explanation": "Watch Ultra2（$22,900）就算下半月加購 85折仍要 $19,465（折 $3,435），而 Members 直接折 $4,000（$18,900），整個 1月非學生都以 Members 更划算！"
@@ -415,10 +1010,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】大學生（具教育 8折與 Members 資格）想持一支三星舊手錶換購「Watch Ultra2（$22,900）」，不計舊錶殘值，請問「教育 8折」與「Members＋舊換新加碼」哪個實付更低？",
     "options": [
-      "Members $4,000＋舊換新加碼 $1,000＝折 $5,000（$17,900），比教育 8折（$18,320）再省 $420",
-      "教育 8折＝折 $4,580（$18,320）最省",
-      "教育 8折＋舊換新加碼 $1,000＝折 $5,580（$17,320）",
-      "Watch Ultra2 1月無舊換新加碼，僅能用教育 8折"
+      "Members $4,000＋舊換新加碼 $1,000（$17,900）",
+      "教育優惠 8折＝折 $4,580（$18,320）最省",
+      "教育 8折＋舊換新加碼 $1,000（$17,320）",
+      "Watch Ultra2 1月無加碼，僅能用教育 8折"
     ],
     "answer": 0,
     "explanation": "Watch Ultra2 1月舊換新加碼 $1,000（可與 Members $4,000 併用，不可與教育優惠併用）！故 Members＋舊換新加碼共折 $5,000（$17,900），勝過教育 8折的 $18,320（折 $4,580），多省 $420！"
@@ -428,9 +1023,9 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/18 顧客買 S26 Ultra，並以「1/17–1/31 加價購 85折」加購「Buds4 Pro（$7,490）」，手邊有「星讚禮入會禮 $300」想用在被加購的 Buds4 Pro 上，依據 1月活動併用表，是否可行？",
     "options": [
-      "可以！1月活動併用表中「加價購之穿戴 × 星讚禮」為 V，且 $6,367 ≥ $300",
-      "不可以，加價購之穿戴一律禁止使用星讚禮",
-      "不可以，星讚禮僅限主機使用，穿戴不可用",
+      "可以，1月「加價購穿戴 × 星讚禮」為 V",
+      "不可以，加價購穿戴一律禁止用星讚禮",
+      "不可以，星讚禮僅限主機使用、穿戴禁用",
       "僅限金星卡可用，新星卡入會禮不可用"
     ],
     "answer": 0,
@@ -467,10 +1062,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/8 顧客在微風南山買「S26+ 256G（$42,900）」，無三星舊機但持 BUNNIT 券（$2,000），想同時領取金宣虎實體門票與 BIGBANG 購票序號，店員應如何正確說明？",
     "options": [
-      "可享現折 $1,500＋BUNNIT $2,000（實付 $39,400）並領 BIGBANG 序號 1組；但 S26+ 不在金宣虎適用機型內",
-      "S26+ 屬 S26 旗艦系列，兩項票券皆可同時領取，實付 $39,400",
-      "S26+ 兩項票券皆不適用，僅享現折 $1,500＋BUNNIT $2,000",
-      "S26+ 可領金宣虎實體門票，但不可領 BIGBANG 序號"
+      "實付 $39,400，可領 BIGBANG 序號，但不含金宣虎門票",
+      "實付 $39,400，屬 S26 旗艦系列，兩項票券皆可雙領",
+      "實付 $39,400，兩項票券皆僅限 Ultra，S26+ 皆無資格",
+      "實付 $40,900，可領金宣虎實體門票，但不可領 BIGBANG"
     ],
     "answer": 0,
     "explanation": "機型差異考點！BIGBANG 包含 S26 Ultra/S26+/S26（不含 FE），但微風南山獨家金宣虎僅限「Z Fold8 Ultra/Fold8、S26 Ultra、Tab S12系列」，不含 S26+ 與 S26！實付 $42,900−$1,500−$2,000＝$39,400。"
@@ -480,10 +1075,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/12 在微風南山買「S26 FE（$25,900）」，問能用 1月現折、BUNNIT、舊換新加碼或領演唱會票嗎？且還想保 Samsung Care+ 一次交付型，請問最正確的回覆是？",
     "options": [
-      "以上現折／BUNNIT／舊換新加碼與兩項票券皆不含 S26 FE；但 1月買就送 Google AI Pro 6個月（含 5TB），保 Care+ 一次交付享 $300 悠遊卡加值金回饋",
-      "可享 1月現折 $1,000 與舊換新加碼 $1,000，並送 Google AI Pro 6個月",
-      "可領 BIGBANG 購票序號，但不可領金宣虎實體門票，保 Care+ 享 $800 回饋",
-      "S26 FE 全月無任何買就送與 Care+ 回饋"
+      "現折/BUNNIT/舊換新加碼/雙票皆無；送 AI Pro 6個月＋Care+ 一次 $300",
+      "可享 1月現折 $1,000 與舊換新加碼 $1,000，並送 AI Pro 6個月",
+      "可領 BIGBANG 購票序號但不含金宣虎，保 Care+ 一次享 $800 回饋",
+      "S26 FE 全月無現折與雙票，亦無任何買就送軟體與 Care+ 回饋"
     ],
     "answer": 0,
     "explanation": "S26 FE 是經典排除型號：1月現折、BUNNIT、舊換新加碼、金宣虎、BIGBANG 皆「不含 S26 FE」。但 1月新增 S26 FE 買就送「Google AI Pro 6個月（含 5TB）」，且投保 Care+ 一次交付回饋 $300（分期首月優惠）！"
@@ -493,10 +1088,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/15 來店購買「Tab S11 Wi-Fi 128G（$31,990）」，看到宣傳問：「今天買有送多角度書本式保護套嗎？非學生怎麼買最便宜？」店員應如何回覆？",
     "options": [
-      "Tab S11 保護套為「1/18(一)起」才開送，1/15 尚無贈送；非學生最省是用 Members 折 $2,000（實付 $29,990）",
-      "1/1 起全系列平板皆送保護套，非學生用 1月現折 $2,000（$29,990）",
-      "1/15 可送保護套，且可搭配舊換新加碼 $1,000＋Members $2,000",
-      "Tab S11 不在保護套與 Members 活動範圍內，原價 $31,990"
+      "1/18(一)起才送保護套；非學生最省用 Members 折 $2,000（$29,990）",
+      "1/1 起全平板皆送保護套；非學生最省用 1月現折 $2,000（$29,990）",
+      "1/15 即可送保護套，且可併用舊換新加碼 $1,000＋Members $2,000",
+      "Tab S11 不在保護套與 Members 名單內，非學生僅能原價 $31,990"
     ],
     "answer": 0,
     "explanation": "兩段開送日期陷阱！多角度書本式保護套：Tab S12U/S12+ 為 1/1–3/31；Tab S11 / S10 FE+ / FE / Lite 為「1/18–3/31」才開送！且 Tab S11 無 1月現折、無舊換新加碼，非學生用 Members 折 $2,000（$29,990）最省。"
@@ -519,10 +1114,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客在 1/14 買「S26 Ultra」並想換購手邊的「舊款 Galaxy S9+」或「OPPO Find 系列（在當月清單內）」，店員該怎麼判斷舊換新資格與加碼？",
     "options": [
-      "S9+ 不符合 S26 換購門檻（限 S10/N10 以後）；OPPO 若在當月回收清單內可回收折抵殘值，但非三星品牌不享「指定舊用戶加碼」",
-      "S9+ 與 OPPO 皆可享 $2,000 舊換新加碼",
-      "OPPO 不在 1月回收品牌內，S9+ 可享 $1,000 加碼",
-      "S9+ 可享 $1,000 加碼，OPPO 可享 $1,000 加碼"
+      "S9+ 不符 S26 換購加碼門檻；清單內 OPPO 可折殘值但無舊用戶加碼",
+      "S9+ 與清單內 OPPO 皆符合資格，每支皆可享 $2,000 舊換新加碼",
+      "OPPO 尚未列入 1月回收品牌，僅 S9+ 可享 $1,000 指定舊用戶加碼",
+      "S9+ 與 OPPO 皆不列入 1月舊換新，僅能辦理廢棄裝置回收 $100"
     ],
     "answer": 0,
     "explanation": "雙重考點！① S26 指定舊機換購門檻限「S10/N10 以後（S9/Note9 前不可）」；② 1月新增 OPPO 進入可回收清單可折殘值，但「指定舊用戶加碼」限三星指定裝置，非三星品牌不適用舊用戶加碼！"
@@ -558,10 +1153,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客於 1/2 購買新機並於「1/10」買完回家才想到要辦舊換新（當月），後來另一位顧客則是 12/28 購機、「1/5」才回來辦補辦舊換新（跨月），請問兩者應如何處理？",
     "options": [
-      "兩者皆須退貨重新銷貨並以「實際舊換新當日價格」計價；當月開立新發票、跨月則開立折讓單",
-      "皆不須退貨重銷，直接現金退還舊機回收價即可",
-      "售後皆不可補辦舊換新，僅限取機當下辦理",
-      "當月與跨月皆以原購機當日回收價補折現金"
+      "皆須退貨重銷並依當日價計，當月開新發票、跨月開折讓單",
+      "皆不須退貨重銷，直接依當日回收價現金退還顧客即可",
+      "售後皆不可補辦舊換新，無論當月或跨月皆限取機當下",
+      "皆須退貨重銷並依原購機日計價，且一律重開新發票"
     ],
     "answer": 0,
     "explanation": "星級禮遇操作規範：交易完成後欲補辦舊換新，須退貨重新銷貨（百貨門市亦同），當月開立新發票、跨月開立折讓單，且一律以「實際舊換新當日價格」為準。"
@@ -571,10 +1166,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客拿了 3台舊裝置（2支三星舊手機＋1台他牌舊手機）來換購 1支「Z Fold8 Ultra」，其中第一台三星手機為 N-1 旗艦，依據 1月星級禮遇「多裝置交換」與舊換新加碼規則，最多可享幾次加碼？",
     "options": [
-      "3台皆可折抵各自殘值（最高折至主機 0元），但每支新機的 A(當月舊換新加碼 $2,000) 與 B(專案加碼) 各限加碼 1次",
-      "每台舊機都各領一次 $2,000 加碼，共領 $6,000 加碼",
-      "最多只能收 2台舊機，第3台拒收",
-      "若折抵金額超過主機價，餘額可現場折現或折抵耳機配件"
+      "3台皆可折殘值（至 0元），但 A(當月) 與 B(專案) 各限加碼 1次",
+      "3台皆可折殘值，且每台舊機各領 $2,000 加碼（共 $6,000）",
+      "多裝置最多僅收 2台舊機，第3台拒收且僅第一台有加碼",
+      "3台折抵若超過主機售價，餘額可現場折現或抵原廠配件"
     ],
     "answer": 0,
     "explanation": "多裝置交換不限裝置數量，每支新機 A(當月舊換新加碼，僅限第一台回收裝置) 與 B(專案加碼) 各僅 1次；且最高折抵至主機 0元為止，餘額不可折現或抵他物。"
@@ -584,10 +1179,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客去年 12/26 線上申請「跨系統 LINE 資料移轉服務」並於當天收到 Email 序號，他 1/6 才想到要預約時段，請問他的序號還有效嗎？",
     "options": [
-      "已失效！序號自收到起「10天內」有效（12/26+10天＝1/5到期），雖尚未到 1/8 但採「以先到期者為準」，且逾期不受理補約",
-      "仍有效，只要在 2027/1/8 前完成預約即可",
-      "仍有效，只要在 2027/1/10 前完成轉機即可",
-      "可致電客服申請免費補發一次序號"
+      "已失效！收到 10天內有效（1/5到期，先到期為準），逾期不補約",
+      "仍有效！只要在 2027/1/8(五) 前完成預約時段即可正常轉機",
+      "仍有效！只要趕在最晚轉機日 2027/1/10(日) 前完成預約即可",
+      "雖逾 10天但未過 1/8，致電三星客服即可免費補發一次序號"
     ],
     "answer": 0,
     "explanation": "超容易踩雷的收尾規則！跨系統 LINE 移轉序號「收到起 10天內有效，且最晚須於 2027/1/8 前預約（以先到期者為準）」。12/26 收到者 1/5 即期滿，1/6 已逾期無法補約或補發！"
@@ -610,10 +1205,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/12 購買 Z Fold8 Ultra 並以「微風南山活動」領取金宣虎實體門票，回家後 1/15 因個人因素欲辦理手機退貨，卻把實體門票弄丟了，門市應如何依辦法說明？",
     "options": [
-      "實體門票遺失恕不補發，且依活動辦法退貨須一併退回「完整、未經使用且未毀損」之實體門票，應依消保法、民法及活動辦法與售票規定處理",
-      "門票採實名制，可由門市線上直接註銷票號後全額退貨",
-      "贈品門票遺失無須處理，直接辦理手機全額退貨即可",
-      "可請督導補發一張空白門票讓顧客填寫歸還"
+      "遺失恕不補發，退貨須退回完整未毀損實體票（依辦法與法令辦理）",
+      "門票採實名制，可由門市線上直接註銷原票號後辦理全額退貨",
+      "實體門票屬活動贈品，遺失免還直接辦理手機全額退貨即可",
+      "可填寫遺失切結書並請區域督導補發一張空白票讓顧客歸還"
     ],
     "answer": 0,
     "explanation": "金宣虎門票為「非實名制實體票券」，遺失破損恕不補發；若嗣後解除契約或退貨，須一併退回完整、未經使用且未毀損之實體門票。"
@@ -623,10 +1218,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/5 在微風南山購買 S26 Ultra 取得 BIGBANG 2/26 保留購票序號，1/20 上午 10:30 已在寬宏購票系統買好 2張 VIP2 門票（$18,760），卻在 1/22 想辦理手機退貨，規定為何？",
     "options": [
-      "須一併繳回購票序號，且因已使用序號購票，另須一併繳回所購得之門票（依消保法、民法及活動辦法與售票規定處理）",
-      "因門票是顧客自費購買，手機退貨時只需繳回空白序號紙，不須繳回門票",
-      "只要過了 1/21 購票期，手機就絕對不能退貨",
-      "已使用序號即自動作廢，手機可直接退貨無須繳回門票"
+      "須繳回購票序號，因已購票亦須一併繳回所購門票（依辦法與法令）",
+      "因門票屬顧客自費購買，手機退貨時僅須繳回序號紙、免繳門票",
+      "只要 1/21 專屬購票時段結束後，該支手機即一律不得辦理退貨",
+      "序號一經購票即自動失效，手機可直接辦退貨且保留所購門票"
     ],
     "answer": 0,
     "explanation": "BIGBANG 活動辦法明定：如消費者嗣後就指定商品主張解除契約或退貨，須一併繳回購票序號；如已使用序號購票，另須一併繳回所購得之門票！"
@@ -636,10 +1231,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客在 1/20 10:15 用 BIGBANG 序號買了 2張 VIP2 門票，但 1/24 臨時有事想跟寬宏辦理「個人因素退票」，請問寬宏售票規定是否受理？",
     "options": [
-      "不受理！個人退票限購票後「3日內（不含購票日，即 1/21–1/23）」收 5% 手續費，購票日起第4日（1/24）起恕不受理",
-      "可受理，但手續費提高至 10%",
-      "可受理，演出前 10天內皆可扣 5% 退票",
-      "只要尚未在 2/15 寄出紙本票，皆可免費退票"
+      "不受理！限購票後 3日內（1/21–1/23）收 5%，第4日起不受理",
+      "可受理，超過 3日後手續費由 5% 提高為每張票面金額 10%",
+      "可受理，凡演出日 2/26 前 10天內皆可扣 5% 手續費退票",
+      "可受理，只要尚未於 2/15 寄出紙本門票皆可免手續費退票"
     ],
     "answer": 0,
     "explanation": "BIGBANG 退票鐵則：個人因素退票限購票後「3日內（不含購票日）」每張收 5% 手續費；購票日起「第4日起」恕不受理！1/20 購票，3日內為 1/21、1/22、1/23，1/24 即第4日不受理。"
@@ -649,10 +1244,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/10 在微風南山結帳時，店員已先將顧客的「星讚禮金星生日禮 $1,000」刷入系統，但顧客突然改口「今天先不買了、取消結帳」，問序號能否退回下次再用？",
     "options": [
-      "無法退還或補發！星讚禮折價序號一經刷入即視同使用，無論該筆訂單結帳完成與否皆不可退還或補發，操作前務必先向顧客確認清楚",
-      "只要沒開發票，取消交易後序號會於 24小時內自動退回 LINE",
-      "可填寫表單請窗口依庭補發一張全新 $1,000 序號",
-      "僅限當日內可重刷一次，隔日才失效"
+      "無法退還或補發！序號一經刷入即視同使用，無論是否結帳完成",
+      "只要未正式開立發票，取消結帳後序號會於 24小時內自動退回",
+      "門市可填寫異常表單，請活動窗口「依庭」補發全新 $1,000 序號",
+      "當日取消結帳可於營業時間內重刷一次，隔日 00:00 才正式失效"
     ],
     "answer": 0,
     "explanation": "星讚禮高風險操作紅線！折價序號一經刷入即視同使用，無論訂單是否完成結帳，皆無法退還或補發。店員務必確認顧客決定結帳後再操作並先說明。"
@@ -688,10 +1283,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】外籍研究生（英文全名共 24個字元）想申請「2027 Q1 教育優惠」購買 Tab S12 Ultra，但在網站填寫姓名時因超過 20字元出現錯誤無法申請，門市人員該怎麼協助？",
     "options": [
-      "須先聯繫 Shop Team 窗口，經確認同意並同步替代資訊後再進行核銷；若未提前申請將因資料不符無法認列及補件",
-      "請學生自行把中間名刪掉改成 20字元以內直接申請核銷即可",
-      "改借同校台灣同學的學生證與信箱代領序號即可",
-      "先給學生 9折結帳，7日內上傳表單時再備註說明即可"
+      "須先聯繫 Shop Team 窗口同意並同步替代資訊，未提前通報不認列",
+      "請學生自行刪減中間名縮短至 20字元以內，直接申請並核銷即可",
+      "先依 9折結帳，於 7日內上傳表單時再於備註欄補說明姓名過長",
+      "可改借同校台灣同學的 .edu.tw 信箱與學生證代為領取序號結帳"
     ],
     "answer": 0,
     "explanation": "2027 Q1 教育優惠紅字新規！申請者姓名超過 20字元或因特殊字須以其他字形申請，務必「先聯繫 Shop Team 窗口確認同意並同步替代資訊」才可核銷，未提前申請將無法認列且不得補件！"
@@ -701,10 +1296,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】顧客 1/10 在店內體驗《瑪奇 Mobile》平板活動，還沒開始操作創意工作室就想直接掃桌上的 QR code 填手機領虛寶序號，店員應如何把關？",
     "options": [
-      "QR code 紙牌本來就不應陳列在桌面，應收妥並引導顧客於 Tab S12 旗艦系列完成創意工作室生圖分享（任務一）後，再拿出紙牌讓玩家掃描問答領序號",
-      "讓顧客先掃桌牌上的 QR code 填完手機號碼，再補做創意工作室即可",
-      "直接把 QR code 拍照傳給顧客，讓他回家自己掃描",
-      "瑪奇 Mobile 活動不須操作平板，購買 Tab S12+ 才送序號"
+      "QR code 紙牌不應陳列，須先引導完成任務一（創意工作室生圖）再拿出掃描",
+      "讓顧客先掃桌牌上的 QR code 填手機領序號，之後再補操作創意工作室",
+      "可讓顧客先把 QR code 拍照帶回家掃描，不須在現場操作展示機",
+      "瑪奇 Mobile 活動不須現場體驗，須購買 Tab S12+ 憑發票才可掃描"
     ],
     "answer": 0,
     "explanation": "瑪奇 Mobile 體驗規範明確標示：QR code 紙牌（1張）**不可陳列**，須由門市收好，待體驗玩家於 Tab S12 旗艦系列完成任務一（創意工作室生成並分享照片）時，再拿出讓玩家掃描填答領 SMS 虛寶序號！"
@@ -818,10 +1413,10 @@ const QUESTIONS = [
     "category": "活動併用表",
     "question": "顧客使用「BUNNIT 自助回收機現折」購買 S26+，同時想「加價購 Watch Ultra2」，請問是否可行？",
     "options": [
-      "可以！「BUNNIT × 加價購之主機」為 V，主機享 BUNNIT $2,000 且手錶享加購折數",
-      "不可以，BUNNIT 與加價購完全互斥",
-      "僅限手錶換成耳機才可加購",
-      "可以，且 BUNNIT 折抵金可直接改折在手錶上"
+      "可以，併用表「BUNNIT × 加價購主機」為 V，手錶享加購折數",
+      "不可以，併用表「BUNNIT × 加價購主機」為 X，兩者完全互斥",
+      "僅限加購耳機與 Fit3 才可併用，加購手錶不可搭 BUNNIT",
+      "可以，且 BUNNIT 折抵金可直接從主機轉折在手錶上"
     ],
     "answer": 0,
     "explanation": "1月併用表「BUNNIT × 加價購之主機 ＝ V」，主機使用 BUNNIT 折抵不影響穿戴加價購資格。"
@@ -844,10 +1439,10 @@ const QUESTIONS = [
     "category": "活動併用表",
     "question": "關於微風南山「金宣虎高雄見面會門票」與「BIGBANG 2/26 保留購票序號」的活動併用規定，下列何者正確？",
     "options": [
-      "兩項活動皆明文規定「可與所有活動併用」（含教育優惠、1月現折、Members、舊換新、星讚禮，且兩項票券彼此於重疊期間與機型亦可併用）",
-      "兩項皆不可與 1月現折優惠併用",
-      "金宣虎可併用，但 BIGBANG 不可與教育優惠併用",
-      "兩項票券在同一筆訂單中僅能二擇一領取"
+      "兩者皆明定「可與所有活動併用」，重疊期間買共同機型亦可雙領",
+      "兩者皆不可與 1月單筆現折優惠併用，僅能擇優擇一",
+      "金宣虎可與所有活動併用，但 BIGBANG 不可與教育優惠併用",
+      "兩項票券在同一筆訂單中互相排斥，僅能二擇一領取"
     ],
     "answer": 0,
     "explanation": "兩份正式公告注意事項第 5 點皆明文載明：「本活動可與所有活動併用（如遇特殊檔期限制，依台灣三星最終公告為準）」。"
@@ -857,10 +1452,10 @@ const QUESTIONS = [
     "category": "活動併用表",
     "question": "顧客想在微風南山買「Tab S12 Ultra（$46,490）」，使用「教育優惠 9折」，請問是否還能領取「金宣虎免費實體門票」與「多角度書本式保護套」？",
     "options": [
-      "全部都可以領取！教育優惠可與買就送併用，且金宣虎活動可與所有活動併用",
-      "只能領保護套，不能領金宣虎門票",
-      "只能領金宣虎門票，不能領保護套",
-      "教育優惠不可併用任何贈品或門票"
+      "兩者皆可領取（教育可配買就送，金宣虎可配所有活動）",
+      "僅能領多角度保護套，使用教育優惠不可領金宣虎門票",
+      "僅能領金宣虎實體門票，使用教育優惠不可領保護套",
+      "使用教育優惠不可同時領取任何買就送贈品或實體門票"
     ],
     "answer": 0,
     "explanation": "Tab S12 Ultra 屬於教育 9折機型、1/1起買就送保護套機型，且為金宣虎適用機型；教育優惠可配買就送，金宣虎可配所有活動，三者完美共存！"
@@ -948,10 +1543,10 @@ const QUESTIONS = [
     "category": "活動併用表",
     "question": "「BUNNIT 自助回收優惠券」可與「Samsung Members 購機折價」併用嗎？實務上需要注意什麼？",
     "options": [
-      "併用表標示為 V（可併用），但須注意兩活動適用機型無重疊（BUNNIT 限 Z8/S26 旗艦手機，Members 限平板與穿戴），實務上同一台主機不會同時觸發",
-      "併用表標示為 X，兩者完全互斥",
-      "可以同時用在 S26 Ultra 上折 $4,500",
-      "可以同時用在 Tab S12 Ultra 上折 $4,500"
+      "併用表為 V（可併用），但適用機型不重疊（手機 vs 平板/穿戴）",
+      "併用表為 X（不可併用），同一筆訂單中不可同時出現兩項優惠",
+      "併用表為 V，且可同時套用在 S26 Ultra 上合計現折 $4,500",
+      "併用表為 V，且可同時套用在 Tab S12 Ultra 上合計現折 $4,500"
     ],
     "answer": 0,
     "explanation": "非常精準的觀念！併用表雖標示 BUNNIT × Members ＝ V，但 BUNNIT 僅適用 Z8/S26 旗艦手機，Members 僅適用平板與穿戴，同筆訂單若買手機（用 BUNNIT）＋單購平板/穿戴（用 Members）完全不衝突！"
@@ -961,10 +1556,10 @@ const QUESTIONS = [
     "category": "活動併用表",
     "question": "顧客以「教育優惠 9折」買「Tab S12 Ultra」，想順便用「穿戴加價購 85折」加購「Buds4 Pro」，依據 1月併用表是否可以？",
     "options": [
-      "不可以！教育優惠與「加價購之主機」及「加價購之穿戴」皆為 X，若學生買耳機直接改用「教育優惠 7折（$5,243）」反而更便宜",
-      "可以，平板用教育 9折、耳機用加購 85折",
-      "只要分兩張刷卡單就能硬套加價購 85折",
-      "教育優惠僅禁加購手錶，耳機可加購"
+      "不可以（教育 × 加購為 X），改用教育 7折買 Buds4 Pro 更省",
+      "可以併用，平板套用教育 9折、耳機套用加價購 85折",
+      "只要拆成兩筆刷卡付款就能同時套用教育 9折與加購 85折",
+      "教育優惠僅禁止加購手錶，加購耳機 Buds4 Pro 仍可併用"
     ],
     "answer": 0,
     "explanation": "教育優惠與加價購（主機＆穿戴）皆不可併用；而且大學生直接用教育優惠 7折買 Buds4 Pro 只要 $5,243，比加購 85折（約 $6,367）便宜超過 $1,120！"
@@ -1013,10 +1608,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "微風南山顧客符合金宣虎活動資格時，交付門票的標準流程與購買數量限制為何？",
     "options": [
-      "每人每筆訂單限購指定機型 1台，結帳核對票面資訊無誤並親筆簽署「消費者簽收單」後，由門市人員現場交付實體門票",
-      "每人單筆可買 3台一次領 3張門票，不須簽收單",
-      "須由顧客自行上網登錄發票，活動結束後掛號寄送",
-      "須預留身分證字號並於拓元售票網完成實名綁定後領票"
+      "每人每筆限購 1台，核對票面並親簽「消費者簽收單」現場交付",
+      "每人每筆最多可購 3台領 3張實體票，憑發票交付免簽收單",
+      "每人每筆限購 1台，須上網登錄發票待活動結束後掛號寄送",
+      "須預留身分證字號並於拓元售票網完成實名綁定後方可領票"
     ],
     "answer": 0,
     "explanation": "每人每筆訂單限購指定機型 1台（每組 IMEI、S/N 及發票限兌換 1份），現場核對票面並親筆簽署「消費者簽收單」後當場交付實體票。"
@@ -1078,10 +1673,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "有顧客誤以為買機就「免費送」BIGBANG 門票，店員應如何清楚說明該購票序號的實際權益？",
     "options": [
-      "序號非免費門票，僅提供「保留席次購買權」，每組序號限於指定時段至寬宏售票官網自費購買 2/26 場次 VIP2 票區 2張（每張 NT$9,380）",
-      "序號等同免費兌換券，輸入寬宏官網即可免費領取 VIP2 門票 2張",
-      "每組序號可折抵票價 NT$9,380，顧客只需再付 1張票錢",
-      "每組序號可任選 2/26 場次所有票區不限張數優先購票"
+      "非免費票！僅保留購票權，須於指定時段至寬宏自費買 VIP2 2張×$9,380",
+      "等同免費兌換碼，於指定時段輸入寬宏官網即可免費領 VIP2 門票 2張",
+      "屬現金抵用序號，可折抵 VIP2 1張票價 $9,380、只需自費另 1張",
+      "可於寬宏售票網任選 2/26 場次所有票區，且不限張數優先搶購"
     ],
     "answer": 0,
     "explanation": "務必於結帳前講清楚！BIGBANG 給的是「保留席次購票序號」（非免費票），每組限購 2/26 場次 VIP2 票區門票 2張，每張 NT$9,380，且不保證座位排號優於其他開賣階段。"
@@ -1104,10 +1699,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "關於 BIGBANG 2/26 場次「個人實名制」購票前準備與入場規範，下列何者「正確」？",
     "options": [
-      "建議於開賣前至少 14個工作日完成寬宏會員註冊，並於購票前先在「會員專區＞實名制名單」建立另一位入場人資料，購票後恕不接受修改",
-      "可於購票完成後 3日內再補登或修改另一位同行入場人資料",
-      "只要其中一位購票人帶證件正本，另一位入場人拿證件影本即可入場",
-      "開賣當天現場臨時註冊寬宏帳號即可馬上套用實名制名單"
+      "建議開賣前至少 14個工作日註冊寬宏會員，預建另一入場人名單且購票後不可改",
+      "開賣當天臨時註冊寬宏帳號即可購票，並可於購票後 3日內修改入場人資料",
+      "僅須主要購票人持證件正本核對，另一位同行入場人持證件影本即可入場",
+      "購票時無須先建立實名制名單，待 2/15 收到實體紙本門票後再上網補登"
     ],
     "answer": 0,
     "explanation": "寬宏個人實名制規定嚴格：建議開賣前至少 14個工作日註冊會員，購票前先預建另一位入場人資料，購票後不可修改，演出當日入場人須持本人證件正本核對入場！"
@@ -1143,10 +1738,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "微風南山收齊 BIGBANG 活動之「消費者簽收單」後，須於何時、以何種方式寄回？並備註何時前寄達？",
     "options": [
-      "2027/1/18(一) 聯繫神行快遞寄回，並備註「01/21(四)前寄達」（收件人施明宏）",
-      "2027/2/1 等區域督導到店現場回收",
-      "2027/1/15 營業結束後以平信寄回三星總公司",
-      "2027/1/31 與金宣虎簽收單合併寄回"
+      "2027/1/18(一) 聯繫神行快遞寄回，備註 01/21(四)前寄達",
+      "2027/2/1(一) 留置門市等待區域督導到店現場點收帶回",
+      "2027/1/15(五) 營業結束後由門市以掛號平信寄回三星總公司",
+      "2027/1/31(日) 月底結案時與金宣虎簽收單合併裝箱寄回"
     ],
     "answer": 0,
     "explanation": "切勿搞混兩檔回收時程！BIGBANG 是「2027/1/18(一) 聯繫神行快遞寄回，備註 01/21(四)前寄達」（收件人：施明宏）；金宣虎才是 2027/2/1 區域督導到店回收！"
@@ -1156,10 +1751,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "顧客在「三星官方線上商城」或「電信商門市」買了 S26 Ultra，拿發票來微風南山要求補領 BIGBANG 購票序號或金宣虎門票，店員應如何處理？",
     "options": [
-      "皆不可領取！金宣虎限於「微風南山」現場購機結帳領取；BIGBANG 限於「SES 28間指定門市」現場購機結帳領取，不適用商城、電信商及其他通路",
-      "只要發票日期在活動期間內，微風南山皆可代發 BIGBANG 序號",
-      "三星商城訂單可跨通路於微風南山領取金宣虎門票",
-      "電信商訂單不可領，但三星商城訂單可以領取"
+      "皆不可領！兩項活動皆限指定實體門市現場結帳，不適用商城與電信商",
+      "只要發票日期落在活動期間內，微風南山門市皆可代為補發 BIGBANG 序號",
+      "電信商訂單不可跨通路補領，但三星官方線上商城訂單可來店領金宣虎",
+      "金宣虎限微風南山現場購買，但 BIGBANG 序號可憑全通路發票現場兌換"
     ],
     "answer": 0,
     "explanation": "兩項活動皆嚴格限指定實體門市現場結帳先買先得，不適用於三星商城、電信商及其他通路。"
@@ -1169,10 +1764,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "關於 BIGBANG 購票序號的保管、轉讓與法律責任，下列敘述何者「正確」？",
     "options": [
-      "序號交付後遺失、外洩或被他人使用恕不補發；序號與票券不得轉售營利，且使用者應負《文化創意產業發展法》第 10-1 條等相關法律責任",
-      "若序號外洩尚未被使用，可憑發票要求門市重發新序號",
-      "顧客自己沒空去可加價轉賣序號給親友",
-      "可要求台灣三星將購票序號折現或更換為等值配件"
+      "遺失外洩恕不補發、不得轉售營利，且負《文創法》第 10-1 條法律責任",
+      "若序號不慎外洩但尚未被使用，憑原購買發票可向門市申請補發 1次",
+      "若顧客臨時無法前往觀看，可將序號折現、換等值配件或加價轉售親友",
+      "序號雖禁止商業轉售，但可由門市協助將受贈資格登記移轉予第三人"
     ],
     "answer": 0,
     "explanation": "序號遺失/外洩/被盜用恕不補發，不得折現、換贈品或轉售營利，且明確提醒使用者應負《文創法》第 10-1 條（黃牛條款）相關法律責任。"
@@ -1195,10 +1790,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "下列哪一項對照「金宣虎見面會」與「BIGBANG 演唱會」的差異描述完全正確？",
     "options": [
-      "金宣虎：免費實體票 1張（$6,680 票區、非實名制）；BIGBANG：保留購票序號 1組（自費買 VIP2 2張×$9,380、個人實名制）",
-      "金宣虎：個人實名制、拓元購票；BIGBANG：非實名制免費實體票",
-      "金宣虎：微風南山配量 10組；BIGBANG：微風南山獨家",
-      "金宣虎：1/2–1/15；BIGBANG：1/1–1/31"
+      "金宣虎：免費實體票 1張（$6,680 非實名）；BIGBANG：保留序號買 2張×$9,380（實名）",
+      "金宣虎：保留序號自費買 $6,680（實名）；BIGBANG：免費實體票 2張（非實名）",
+      "金宣虎：全台 28店限量 145組（南山 10組）；BIGBANG：僅微風南山獨家贈送",
+      "金宣虎：活動期間 1/2–1/15；BIGBANG：活動期間 1/1–1/31 全月贈送"
     ],
     "answer": 0,
     "explanation": "快速區分雙強：金宣虎＝微風南山獨家、1/1–1/31、免費 $6,680 實體票 1張、非實名制；BIGBANG＝全台 28店（南山 10組）、1/2–1/15、保留序號自費買 VIP2 2張×$9,380、個人實名制！"
@@ -1221,10 +1816,10 @@ const QUESTIONS = [
     "category": "微風南山限定｜金宣虎 & BIGBANG",
     "question": "BIGBANG 購票序號交付消費者時，門市於銷售作業上必須同步完成哪兩項關鍵事項？",
     "options": [
-      "請消費者核對序號並親筆簽署「消費者簽收單」，且於交易記錄完整消費者資訊（姓名、電話、性別、生日）",
-      "僅須口頭唸出序號，無須留存任何消費者資料",
-      "須當場協助消費者登入寬宏帳號完成刷卡購票",
-      "須收走消費者身分證正本影印留存"
+      "親簽「消費者簽收單」，並於交易記錄姓名、電話、性別、生日",
+      "口頭確認序號正確後交付即可，無須請顧客簽署紙本文件",
+      "須由門市人員當場協助登入寬宏會員並完成線上刷卡購票",
+      "須留存消費者身分證正本影本，並拍照上傳至寬宏售票系統"
     ],
     "answer": 0,
     "explanation": "金宣虎與 BIGBANG 兩項活動皆須請消費者現場核對並親筆簽署「消費者簽收單」，且交易須確實記錄消費者資訊（姓名、電話、性別、生日）供核銷稽核。"
@@ -1234,10 +1829,10 @@ const QUESTIONS = [
     "category": "現折・BUNNIT・Care+",
     "question": "2027年1月「指定機型單筆消費最高現折 NT$3,000」活動的完整期間與門市配量發放方式為何？",
     "options": [
-      "1/1(五) – 2/18(四)；門市配量分兩批次發放（第一批月初提供、第二批預計 1月底提供），送完為止",
-      "1/1(五) – 1/31(日)；不限配量全月供應",
-      "1/1(五) – 2/28(日)；僅於月初一次配發",
-      "1/17(日) – 2/18(四)；僅限旗艦體驗館配發"
+      "1/1(五) – 2/18(四)；配量分兩批次發放（月初／1月底），送完為止",
+      "1/1(五) – 1/31(日)；全台智慧館不限配量、全月無限供應",
+      "1/1(五) – 2/28(日)；僅於 1/1 月初一次性發放全檔期配量",
+      "1/17(日) – 2/18(四)；僅限旗艦體驗館配發，一般智慧館不適用"
     ],
     "answer": 0,
     "explanation": "1月現折橫跨農曆年檔期至 2/18(四)，各門市限量且分兩批次配量（第一批月初、第二批預計 1月底）。"
@@ -1416,10 +2011,10 @@ const QUESTIONS = [
     "category": "現折・BUNNIT・Care+",
     "question": "關於 Samsung Care+ 優惠生效條件，下列敘述何者正確？",
     "options": [
-      "須於活動期間購買指定產品同時投保 Care+ / Care+ Lite，並「經核保審核通過且完成信用卡授權」始享優惠",
-      "只要顧客口頭勾選有意願即可於發票當場現折",
-      "購機後 90天內隨時補保皆享相同優惠",
-      "僅限現金繳交保費才可領悠遊卡加值金"
+      "購買指定機型同時投保，且「核保通過並完成信用卡授權」始享優惠",
+      "顧客購機當下只要口頭表達投保意願，即可於發票現場直接現折",
+      "凡於購機後 90天內回門市補辦投保，皆享同等級悠遊卡加值金回饋",
+      "僅限以現金一次繳清全額保費，始符合悠遊卡加值金回饋資格"
     ],
     "answer": 0,
     "explanation": "1月公告明載：購買 Galaxy 指定產品同時投保全星守護行動裝置保險（Care+ / Care+ Lite），須經核保審核通過並完成信用卡授權，依交付方式享回饋或保費優惠。"
@@ -1455,10 +2050,10 @@ const QUESTIONS = [
     "category": "穿戴加購・Members・贈品",
     "question": "顧客單買一支「Galaxy Watch Ultra2」，想順便用「穿戴加價購優惠」幫太太加購一支「Galaxy Watch9」，請問是否符合 1月加購資格？",
     "options": [
-      "不符合！加購手錶限購買「Galaxy 全系列手機／平板」；買手錶僅可加購耳機（Buds4 Pro / Buds4 / Buds3 FE）或手環（Fit3）",
-      "符合！只要買任一 Galaxy 主機皆可互加手錶",
-      "1/17 起 85折期間才開放買錶加購錶",
-      "符合，但限加購同系列 Watch Ultra2"
+      "不符合！買手機/平板才可加購手錶；買手錶僅可加購耳機或 Fit3",
+      "符合！購買任一 Galaxy 手機、平板或手錶皆可互相加購手錶",
+      "1/1–1/16 9折期間不可互加，1/17 起 85折期間才開放買錶加購錶",
+      "符合，但買 Watch Ultra2 僅能加購同款 Watch Ultra2，不可加 Watch9"
     ],
     "answer": 0,
     "explanation": "加購主機資格表：A 買「手機/平板」可加購手錶；A 買「手機/平板/手錶」可加購耳機與 Fit3。買手錶「不可」加購手錶！"
@@ -1572,10 +2167,10 @@ const QUESTIONS = [
     "category": "穿戴加購・Members・贈品",
     "question": "顧客於 1/16 買手機並以「9折」加購 Buds4 Pro，隔天 1/17 發現加購改為「85折」，詢問原本 1/1–1/16 期間的規則，下列說明何者正確？",
     "options": [
-      "1月加購優惠本就分為 1/1–1/16（9折）與 1/17–1/31（85折）兩階段，各以實際購機結帳日期適用對應方案",
-      "1/16 買的自動退差價 5% 現金",
-      "85折僅限單購穿戴，加購全月都是 9折",
-      "1/17 起加購 85折僅限 Watch 系列，Buds 維持 9折"
+      "1月加購本分 1/1–1/16（9折）與 1/17–1/31（85折），依結帳日適用",
+      "1/1–1/16 期間購買之加購穿戴，1/17 起憑發票自動退差價 5% 現金",
+      "1/17 起 85折僅限單購穿戴裝置，搭配主機加價購全月仍維持 9折",
+      "1/17 起加購 85折僅限 Watch 系列手錶，Buds 耳機系列維持 9折"
     ],
     "answer": 0,
     "explanation": "1月穿戴加購針對手錶、耳機與 Fit3 同步分兩段：1/1–1/16 享 9折、1/17–1/31 享 85折，依結帳日期對應適用。"
@@ -1637,10 +2232,10 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "關於 2027 Galaxy 教育優惠的適用對象與折數，下列何者完全正確？",
     "options": [
-      "台灣公私立國小、國中、高中及大專院校學生（須有 .edu.tw 信箱）與教職員；平板 9折、手錶 8折、手環 Fit3 與耳機 7折",
-      "僅限大專院校學生（不含國中小與教職員）；平板 9折、手錶 85折、耳機 75折",
-      "含補習班與語言學校學員；全品項統一 85折",
-      "台灣公私立各級學校學生與教職員；手機與平板 9折、手錶 8折、耳機 7折"
+      "台灣公私立國小～大專學生（.edu.tw）與教職員；平板 9折、手錶 8折、手環/耳機 7折",
+      "僅限台灣大專院校在學學生（不含國中小與教職員）；平板 9折、手錶 85折、耳機 75折",
+      "含補習班與語言學校學員皆適用；平板、手錶、手環與耳機全品項統一享 85折",
+      "台灣公私立各級學校學生與教職員；手機與平板皆 9折、手錶 8折、耳機 7折"
     ],
     "answer": 0,
     "explanation": "適用對象涵蓋台灣公私立國小／國中／高中／大專院校學生（須教育部 .edu.tw 信箱）與教職員；折數為平板 9折、手錶 8折、手環與耳機 7折（手機不適用）。"
@@ -1650,10 +2245,10 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "2027 Galaxy 教育優惠每人每項商品最多可領取幾筆序號？再購時有何限制？序號效期到何時？",
     "options": [
-      "每項商品最多領 2筆（每筆限購 1台），再購時學校、信箱、學號須與首次一致；序號效期至「領取當月最後一日 23:59」",
-      "每項商品僅限領 1筆，每筆最多可買 2台；序號效期為領取後 30天",
-      "每項商品不限領取次數；序號全年 12/31 前皆有效",
-      "每項商品最多領 2筆，可分贈親友；效期至次月 15日"
+      "每品項最多 2筆（每筆 1台，再購資料須一致）；效期至當月最後一日 23:59",
+      "每品項僅限 1筆（每筆最多可購 2台）；效期自領取日起算滿 30天為止",
+      "每品項不限領取次數與購買台數；序號於 2027 全年度 12/31 前皆有效",
+      "每品項最多 2筆且可轉贈親友使用；效期延長至領取次月 15日 23:59"
     ],
     "answer": 0,
     "explanation": "每個 .edu.tw 信箱各品項可分次領取、每項商品最多 2筆（再購資料須與首次一致）、每筆限購 1台且不得轉讓，效期至領取當月最後一日 23:59 止。"
@@ -1663,10 +2258,10 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "門市銷售 2027 Q1 教育優惠商品後，須於「幾天內」上傳憑證至線上表單？檔名格式與單卷限制為何？",
     "options": [
-      "銷售完成後 7日內上傳至 2027 Q1 表單；單筆問卷僅可上傳 1筆使用序號；檔名格式「門市名稱_使用序號」",
-      "銷售完成後 14日內上傳；單筆問卷可合併上傳同顧客多筆序號",
-      "月底前統一彙整上傳即可；檔名格式「日期_顧客姓名」",
-      "銷售當日 23:59 前必須上傳；檔名格式「發票號碼_序號」"
+      "銷售後 7日內上傳；單筆問卷限 1筆序號；檔名「門市名稱_使用序號」",
+      "銷售後 14日內上傳；單筆問卷可合併同顧客多筆序號；檔名不限格式",
+      "當月月底前統一彙整上傳即可；單筆限 1筆；檔名「日期_顧客姓名」",
+      "須於銷售當日 23:59 前完成上傳；檔名須為「發票號碼_序號」"
     ],
     "answer": 0,
     "explanation": "2027 Q1 教育優惠認列鐵則：銷售後「7日內」上傳表單（surveycake.com/s/ZvqqK），單筆問卷僅限傳 1筆序號，檔名須為「門市名稱_使用序號」（例：微風南山_T2701ABC12）。"
@@ -1676,13 +2271,13 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "審核教育優惠憑證時，門市人員必須比對證件與領取序號信件的哪三項資訊一致？若該校原先即無實體學生證／教職員證怎麼辦？",
     "options": [
-      "須比對「姓名、學校、學號」三者一致；若無實體證件須附相關正本佐證（如繳費單、在學/在職證明、學校系統登入畫面），嚴禁合成、翻拍、影本或掃描",
-      "僅須比對姓名一致即可；無實體證件可用影本或截圖翻拍代替",
-      "須比對身分證字號、電話與生日；無實體證件即不可購買",
-      "只要有 .edu.tw 序號信件即可結帳，無須核對任何在校證件"
+      "須比對姓名/學校/學號一致（信件截圖亦須露出），無實體證件須附正本佐證，禁翻拍影本",
+      "僅須比對姓名一致即可（信件可只截序號區），無實體證件可用學生證影本或翻拍代替",
+      "須比對身分證字號、手機號碼與生日三者一致，該校若無實體學生證即無法享有教育優惠",
+      "只要顧客手機開啟 .edu.tw 序號信件即可結帳，無須核對或上傳任何在校身分證件"
     ],
     "answer": 0,
-    "explanation": "憑證規定嚴格：姓名、學校、學號須與領取信件一致；所有憑證僅接受正本，合成、後製、影本、掃描、翻拍畫面皆無效不予認列！"
+    "explanation": "2027 Q1 教育優惠憑證規定（附圖兩大常見退件案例：① 學號不一致；② 序號信件截圖未滑到頂端、未露出姓名/學校/學號）！所有憑證僅接受正本，無實體證件須附繳費單、在學/在職證明或學校系統登入畫面，嚴禁合成、翻拍、影本或掃描。"
   },
   {
     "id": 114,
@@ -1715,10 +2310,10 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "顧客完成台灣三星 LINE 官方帳號與三星帳號綁定後，什麼情況下會被系統判定為「三星好友卡」？其首次領取「入會禮」的時機為何？",
     "options": [
-      "自 2018年至今無登錄送相關資料者為好友卡；於「初次升等」至新星／銀星／金星卡時才可領取入會禮（限領 1次）",
-      "近 1年無消費紀錄即為好友卡；綁定當下即領取 $100 入會禮",
-      "首次購買手機者皆為好友卡；永遠無法領取入會禮",
-      "僅買穿戴裝置者為好友卡；每年可重複領取 1次入會禮"
+      "2018年至今無登錄送資料者為好友卡；於「初次升等」領入會禮（限 1次）",
+      "近 1年內無智慧館消費紀錄即為好友卡；綁定完成當下即領 $100 入會禮",
+      "首次於智慧館購買手機者皆為好友卡；好友卡升等後仍無法領取入會禮",
+      "僅購買穿戴裝置者判定為好友卡；每年續綁定皆可重複領取 1次入會禮"
     ],
     "answer": 0,
     "explanation": "星讚禮判定規則：2018年至今無登錄送資料者為「三星好友卡」，無法享入會/生日禮，待初次升等時才領取入會禮（入會禮終身限領 1次）。"
@@ -1728,10 +2323,10 @@ const QUESTIONS = [
     "category": "教育優惠與星讚禮",
     "question": "使用星讚禮折價序號結帳後，若消費者辦理「退貨」或「換貨（含 DAP）」，門市的正確處理原則為何？",
     "options": [
-      "退貨僅退還消費者實際支付之金額、不補發新序號；換貨（含 DAP）則以手動折扣折抵並備註 LINE@序號，同時回報予窗口「依庭」",
-      "退貨時須退回原價現金並補發一張新序號；換貨不須回報窗口",
-      "退貨與換貨皆須由顧客重新在 LINE 領取新序號",
-      "換貨（含 DAP）無須通知窗口，系統會自動延用原序號"
+      "退貨僅退實付不補發；換貨（含 DAP）採手動折扣備註序號並回報窗口「依庭」",
+      "退貨須退原價現金並補發一張新序號；換貨（含 DAP）無須通知任何窗口",
+      "無論退貨或換貨，皆須由顧客重新在 LINE 對話框申請補發全新折價序號",
+      "退貨不補發序號；換貨（含 DAP）由系統自動移轉原序號，無須手動折扣或回報"
     ],
     "answer": 0,
     "explanation": "星讚禮售後規範：退貨僅退實付金額、不另補發序號；辦理換貨（含 DAP）須採手動折扣並註記「LINE@序號＋序號」，並務必回報窗口「依庭」，以免影響活動補助！"
@@ -1832,10 +2427,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "1月購買 S26 旗艦系列參加「指定舊機換購」的最低世代門檻為何？",
     "options": [
-      "限 S10 / N10 以後（S9 / Note9 以前不可）、Ax2、Tab S4、Watch5 之後機種；其餘回收清單機型不適用",
-      "限 S20 / N20 以後、Ax4、Tab S7、Watch6 之後機種",
-      "不限世代，只要能開機的三星舊機皆可換購加碼",
-      "限 S8 / N8 以後及所有他牌旗艦機型皆適用"
+      "限 S10/N10（S9/Note9前不可）、Ax2、Tab S4、Watch5 之後機種",
+      "限 S20/N20、Ax4、Tab S7、Watch6 之後機種才符合換購資格",
+      "不限年份與世代，只要可正常開機之三星舊機皆適用換購加碼",
+      "限 S8/N8 之後機種，且所有他牌旗艦手機亦一體適用指定加碼"
     ],
     "answer": 0,
     "explanation": "1月星級禮遇紅字明定：S26 指定舊機換購限 S10/N10 以後（即 S9/Note9 之前機型不能換購）、Ax2、Tab S4、Watch5 之後機種。"
@@ -1845,10 +2440,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "關於 1月星級禮遇「指定舊用戶加碼」可接受的舊裝置類別限制，下列敘述何者正確？",
     "options": [
-      "買手機/平板限持三星手機與平板（表格內 N-1~N-4 除外，穿戴與非三星不適用）；買穿戴限持三星手機、平板與手錶（非三星不適用）",
-      "買手機/平板可拿任一三星耳機換購享 $2,000 加碼",
-      "買手機/平板拿 iPhone 或 OPPO 換購亦可享三星指定舊用戶加碼",
-      "買穿戴僅能拿三星手錶換購，不可拿三星手機或平板"
+      "手機/平板限三星手機與平板（N-1~N-4 除外）；穿戴限三星手機、平板與手錶",
+      "手機/平板可持三星手錶或耳機換購享 $2,000 加碼；非三星手機亦適用",
+      "買手機/平板時拿 iPhone 或 1月新增的 OPPO 換購皆可享三星舊用戶加碼",
+      "買穿戴裝置僅能持三星舊手錶換購，持三星舊手機或舊平板皆不適用"
     ],
     "answer": 0,
     "explanation": "紅字注意事項必背：① 手機/平板指定舊用戶限持三星手機與平板（穿戴除 N-1~N-4 外或非三星品牌不適用）；② 穿戴指定舊用戶限持三星手機、平板與手錶（非三星品牌不適用）。"
@@ -1858,10 +2453,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "顧客拿了一台「不在當月可回收清單內」的他牌手機來辦舊換新，門市人員正確的做法為何？",
     "options": [
-      "皆不回收、亦無回收價，嚴禁以「相似型號」代為回件；可改引導參加「2027 Q1 廢棄裝置回收」領 $100 購機序號",
-      "在系統挑選最接近的相似型號幫顧客送件回收",
-      "由門市自行估價 $500 現金折抵",
-      "收下手機但不登錄系統，直接給予 $1,000 加碼"
+      "皆不回收且禁以相似型號回件；可改引導參加「廢棄裝置回收 $100」",
+      "於舊換新系統中挑選外觀最接近的相似型號幫顧客代為送件回收",
+      "由門市自行評估殘值給予 $500 現金折抵，無須登錄舊換新系統",
+      "收回舊機但不登錄舊換新系統，直接給予當月 $1,000 換購加碼"
     ],
     "answer": 0,
     "explanation": "星級禮遇嚴禁以相似型號回件（非清單內他牌皆不回收亦無回收價）；但 1月起可貼心引導顧客改辦「2027 Q1 廢棄裝置回收（不限品牌）」領 $100 序號！"
@@ -1897,10 +2492,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "「2027 Q1 SES 廢棄裝置回收購機優惠」接受哪些品牌與裝置？完成登錄後多久透過何種方式發送 $100 序號？",
     "options": [
-      "不限品牌之廢棄手機、平板、穿戴裝置；完成登錄約 5分鐘後以 Email 發送 $100 購機優惠序號",
-      "僅限三星品牌廢棄手機；完成登錄後 3個工作日以簡訊發送",
-      "不限品牌手機與筆電；現場直接發放紙本 $100 抵用券",
-      "僅限可開機之廢棄手機與平板；約 24小時後於 LINE 發送"
+      "不限品牌廢棄手機/平板/穿戴；登錄約 5分鐘後 Email 寄送 $100 序號",
+      "僅限三星品牌廢棄手機與平板；登錄後 3個工作日以簡訊發送 $100 序號",
+      "不限品牌手機、平板與筆電；完成回收當場發放紙本 $100 現金抵用券",
+      "僅限可正常開機之廢棄手機；完成登錄約 24小時後透過 LINE 官方帳號發送"
     ],
     "answer": 0,
     "explanation": "2027 Q1 廢棄裝置回收不限品牌（手機/平板/穿戴），完成登錄約 5分鐘即以 Email 寄送 $100 優惠序號，每台舊機限領 1筆，遺失恕不補發。"
@@ -1936,10 +2531,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "門市人員在登錄「2027 Q1 廢棄裝置回收」時不慎輸入錯誤資料，應該如何處理？刪除後原序號還能重發嗎？",
     "options": [
-      "門市專區無刪除及取消功能，須 Email 聯繫窗口協助刪除；刪除後原序號即作廢，恕不再另行補發",
-      "可直接於門市專區點選「取消重填」，系統將自動補發新序號",
-      "直接再重複登錄一次即可覆蓋舊資料",
-      "等隔天系統自動清除錯誤紀錄即可"
+      "無刪除取消功能，須 Email 請窗口刪除；刪除後序號即作廢不補發",
+      "可直接於門市專區點選「取消重填」，系統將自動補發一組新序號",
+      "直接以相同顧客資料再重複登錄一次即可覆蓋舊資料並沿用原序號",
+      "無須聯繫窗口，系統將於次日凌晨自動清除未核銷之錯誤登錄紀錄"
     ],
     "answer": 0,
     "explanation": "務必謹慎輸入！廢棄裝置登錄無刪除/取消功能，有誤須 Email 通知窗口（sophiaa.kuo@partner.samsung.com 或 yiting.ye@cheil.com.tw）刪除，且刪除後序號作廢不再補發！"
@@ -1949,10 +2544,10 @@ const QUESTIONS = [
     "category": "星級禮遇｜舊換新與廢棄回收",
     "question": "辦理一般舊換新或廢棄裝置回收前，關於舊機內的資料、SIM 卡、記憶卡、配件與保護貼，下列規定何者正確？",
     "options": [
-      "消費者須自行備份、轉移、清除並還原原廠設定，且自行取回 SIM 卡、記憶卡、配件與保護貼；未取回視同放棄所有權，主辦單位不負資料遺失或毀損賠償責任",
-      "門市人員須代為保存顧客舊機保護貼與 SIM 卡 30天",
-      "主辦單位於回收後負有 14天內免費還原舊機資料之責",
-      "保護貼與透明殼必須一併留著隨舊機回收，不可撕除"
+      "須自行備份清除還原並取回 SIM/記憶卡/配件/保護貼，未取回視同放棄",
+      "門市人員須代為拆除並妥善保管顧客舊機 SIM 卡與保護貼滿 30天",
+      "主辦單位於舊機回收後，仍負有 14天內免費協助還原舊機資料之責",
+      "為保護螢幕避免運送刮傷，保護貼與保護殼須隨舊機一併回收不可撕除"
     ],
     "answer": 0,
     "explanation": "回收前務必提醒顧客確認資料已備份清除還原，並將 SIM 卡、記憶卡、配件及保護貼全部取回，未取回視同放棄所有權。"
@@ -1988,10 +2583,10 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "已於 2026/12/31 前取得跨系統 LINE 移轉預約序號的顧客，完成時段預約後，第三方轉機公司會於多久內聯繫？關於服務免責與客服專線何者正確？",
     "options": [
-      "24小時內聯繫；由第三方軟體公司提供，台灣三星不負轉移損失賠償責任；三星客服 0800-32-9999（週一～五 09:00–18:00）",
-      "72小時內聯繫；由台灣三星負全額資料賠償責任",
-      "由門市店員現場直接操作轉機，無須第三方公司聯繫",
-      "序號可轉讓給親友使用，最多可使用 2次"
+      "24小時內聯繫；由第三方提供、三星不負賠償責任；客服週一～五 09:00–18:00",
+      "72小時內聯繫；由台灣三星負全額資料遺失賠償責任；客服 24小時服務",
+      "預約後由門市店員現場直接操作轉移，無須第三方轉機公司聯繫",
+      "48小時內聯繫；每組預約序號可轉贈親友使用，最多可使用 2次"
     ],
     "answer": 0,
     "explanation": "序號限本人使用 1次、不得販售；預約後第三方公司 24小時內聯繫，台灣三星不就轉移產生之損失負賠償責任。"
@@ -2014,10 +2609,10 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "引導顧客於店內使用 Tab S12 旗艦系列參加《瑪奇 Mobile》體驗活動（任務一）時，應點選哪一項功能並輸入哪一段指定文字指令？",
     "options": [
-      "點選側邊面板「創意工作室」，匯入照片選風格並輸入「在夜晚的森林裡野餐，旁邊有一堆營火」，生成並快速分享照片",
-      "點選「繪圖智慧助理」，輸入「在白天的海邊露營」即可完成",
-      "點選「生成式相片編輯」，輸入「瑪奇 Mobile 變身冒險家」",
-      "開啟遊戲 APP 試玩 10分鐘並截圖即可"
+      "點側邊面板「創意工作室」，輸入「在夜晚的森林裡野餐，旁邊有一堆營火」並分享",
+      "點選「繪圖智慧助理」，輸入「在白天的海邊露營，旁邊有帳篷」並截圖",
+      "點選「生成式相片編輯」，輸入「瑪奇 Mobile 變身冒險家」並存檔",
+      "點選桌面「瑪奇 Mobile」體驗程式試玩 10分鐘並拍照上傳社群即可"
     ],
     "answer": 0,
     "explanation": "任務一完整流程：相機自拍 → 側邊面板點「創意工作室」→ 挑選藝術風格匯入照片 → 輸入指令「在夜晚的森林裡野餐，旁邊有一堆營火」→ 生成並快速分享照片！"
@@ -2027,13 +2622,13 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "關於《瑪奇 Mobile》體驗活動的虛寶序號領取方式、限領規定與 QR code 紙牌管理，下列何者正確？",
     "options": [
-      "掃 QR code 互動問答並填手機號碼由系統發送 SMS 簡訊；每位玩家限領 1組、限用 1次（送完為止）；QR code 紙牌（1張）不可陳列，需要時再拿出掃描",
-      "QR code 紙牌須緊貼在 Tab S12+ 桌牌正面供路過民眾自由掃描",
-      "由門市店員抄寫序號在便條紙發給玩家，每人最多領 3組",
-      "須購買 Tab S12+ 並出示發票才可掃 QR code 領序號"
+      "掃 QR 問答填手機收 SMS（每人 1組 1次）；QR 紙牌不可陳列，完成任務再拿出",
+      "QR code 紙牌須固定張貼於 Tab S12+ 桌牌正面，供所有路過民眾自由掃描",
+      "由門市人員現場抄寫虛寶序號於紙條發放，每位體驗玩家最多可領 3組",
+      "須購買 Tab S12+ 或 S12 Ultra 並憑當日購買發票，才可掃 QR code 領序號"
     ],
     "answer": 0,
-    "explanation": "記住三重點：完成任務一再拿出未陳列的 QR code 紙牌 → 掃描問答填手機收 SMS 簡訊虛寶 → 每位玩家限領 1組、限用 1次、送完為止！"
+    "explanation": "完成任務一後再拿出未陳列的 QR code 紙牌 → 掃描互動問答填手機由系統發送 SMS 虛寶序號（內含頂級時裝票券×5、頂級寵物票券×5、重生石×1、30萬金幣），每位玩家限領 1組、限用 1次、送完為止！"
   },
   {
     "id": 141,
@@ -2820,10 +3415,10 @@ const QUESTIONS = [
     "category": "情境實務試算",
     "question": "【櫃檯實戰】1/15 顧客在微風南山體驗 Z Fold8 後，註冊 Readmoo 讀墨新會員並取得門市獨家「不限金額折 $30 優惠碼」，結帳時把「一本電子書＋一台閱讀器」放進同一個購物車，還想疊加站上首購禮，店員應如何正確說明？",
     "options": [
-      "優惠碼僅限「書籍、雜誌、有聲書」，不得與「閱讀器」併單結帳，且單筆限用 1組、不可與首購禮及站上優惠併用（建議拆單使用）",
-      "只要購物車內有電子書，就能連同閱讀器整單折 $30 並疊加首購禮",
-      "該優惠碼僅能折抵閱讀器 $30，不能用於有聲書與雜誌",
-      "優惠碼須單筆消費滿 $300 以上才可使用，且可與首購禮併用"
+      "僅限書籍/雜誌/有聲書，不可與閱讀器併單，且不可併用首購禮及站上優惠",
+      "只要購物車內含任一本電子書，即可連同閱讀器整單折 $30 並疊加首購禮",
+      "優惠碼不限品項皆可用於折抵閱讀器 $30，但不可用於有聲書與雜誌",
+      "優惠碼須單筆消費滿 $300 以上始可使用，且可與新會員首購禮併用"
     ],
     "answer": 0,
     "explanation": "公告 202612005 規定：Readmoo 新會員折 $30 優惠碼不限消費金額，但「僅限書籍、雜誌、有聲書，不得與閱讀器併單結帳」，單筆限用 1組且不能與首購禮及站上優惠併用！"
@@ -2833,10 +3428,10 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "「三星門市 × Readmoo 新會員體驗活動（2026/12/15–2027/1/31）」的 Readmoo 看書 APP，門市應安裝於哪幾台展示機？安裝前後的 Retail Mode 操作規範為何？",
     "options": [
-      "安裝於展示主桌的第一台「Z Fold8」與「Tab S12 Ultra」展示機；半解 Retail Mode 安裝並登入門市專用展示帳密後「恢復 Retail Mode」，且切勿將帳密登入於其他機型",
-      "安裝於全店所有展示機（含 Z Flip8 與 S26 Ultra），安裝後維持解除 Retail Mode",
-      "僅安裝於 Tab S12+ 展示機，請顧客現場登入自己私人 Readmoo 帳號",
-      "安裝於第一台 Z Fold8 Ultra 與 Tab S11，登入後無須恢復 Retail Mode"
+      "主桌第一台「Z Fold8」與「Tab S12 Ultra」；半解 Retail Mode 裝完恢復展演，勿登他機",
+      "全店所有手機與平板展示機皆須安裝，安裝登入展示帳密後維持解除 Retail Mode",
+      "僅安裝於第一台「Tab S12+」展示機，請體驗顧客現場登入個人 Readmoo 帳號",
+      "主桌第一台「Z Fold8 Ultra」與「Tab S11」；登入完成後無須恢復 Retail Mode"
     ],
     "answer": 0,
     "explanation": "公告 202612005 規範：於展示主桌第一台「Z Fold8」與「Tab S12 Ultra」半解 Retail Mode → 安裝 Readmoo 看書 APP 並登入門市專用展示帳密（切勿登入其他機型）→ 完成後務必恢復 Retail Mode 展演模式。"
@@ -2846,10 +3441,10 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "關於「三星門市限定 Readmoo 新會員不限金額折 $30 優惠碼」的使用對象、次數、使用期限與輸入規定，下列何者完全正確？",
     "options": [
-      "限讀墨新會員、每帳號限用 1次、不限金額折 $30；使用期限至 2028/12/31；輸入時英文字母大小寫須完全相符；不得兌換現金或轉售",
-      "新舊讀墨會員皆可使用、每帳號限用 3次；使用期限至 2027/1/31；不分大小寫",
-      "限讀墨新會員、單筆消費滿 $199 折 $30；使用期限至 2027/12/31",
-      "限購買 Z Fold8 或 Tab S12 系列後憑發票兌換，無法僅體驗領取"
+      "限讀墨新會員每帳號 1次、不限金額折 $30、至 2028/12/31、大小寫須完全相符",
+      "新舊讀墨會員皆可用、每帳號限用 3次、至 2027/1/31、輸入不分英文字母大小寫",
+      "限讀墨新會員每帳號 1次、單筆滿 $199 折 $30、至 2027/12/31、可折現或轉售",
+      "限購買 Z Fold8 或 Tab S12 系列後憑發票兌換使用、至 2028/12/31 有效"
     ],
     "answer": 0,
     "explanation": "Readmoo 新會員優惠碼：限讀墨新會員每帳號限用 1次、不限金額折 $30、使用期限至「2028/12/31」、結帳於購物車優惠碼框輸入且「英文字母大小寫須完全相符」，無法兌換現金亦不得轉售。"
@@ -2859,10 +3454,10 @@ const QUESTIONS = [
     "category": "門市體驗與LINE收尾",
     "question": "關於三星門市獨家「Readmoo 新會員折 $30 優惠碼」的發放對象與保密規範，下列何者正確？",
     "options": [
-      "顧客於門市體驗「Z Fold8 & Tab S12 旗艦系列」即可引導註冊新會員後發放；切勿隨意轉發或透露給非消費者的人員",
-      "可直接印成海報張貼店外或公開發在社群讓所有路人自由取用",
-      "不須體驗即可隨意轉發給親友或非消費人員使用",
-      "僅限微風南山獨家，其他三星智慧館皆無此活動"
+      "體驗「Z Fold8 & Tab S12 旗艦系列」即可引導註冊發放，勿轉發給非消費者",
+      "可直接印成大海報張貼店外或發於公開社群，讓所有路過民眾自由取用",
+      "不須體驗任何產品即可隨意轉發予親友、同業或其他非消費人員使用",
+      "僅限微風南山門市獨家發放，其餘全台三星智慧館門市皆無此體驗活動"
     ],
     "answer": 0,
     "explanation": "公告 202612005 紅字提醒：此優惠碼為三星門市獨家優惠碼，體驗 Z Fold8 & Tab S12 旗艦系列即可引導消費者註冊新會員後發放，請勿隨意轉發或透露給非消費者的人員！"

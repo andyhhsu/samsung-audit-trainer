@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#2B4C3C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="SES 知識庫" />
-  <link rel="manifest" href="./manifest.json?v=20270101-2" />
+  <link rel="manifest" href="./manifest.json?v=20270101-3" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta property="og:type" content="website" />
@@ -42,6 +42,10 @@
       --status-warn-bg: #F7EFE4;
       --status-err: #9E3030;
       --status-err-bg: #FBF0F0;
+      --status-info: #28567A;
+      --status-info-bg: #EAF2F8;
+      --status-purple: #5A3E7A;
+      --status-purple-bg: #F1ECF7;
       --focus-ring: #2B4C3C;
       --shadow-card: 0 2px 12px rgba(34, 37, 34, 0.045);
       --radius-sm: 6px;
@@ -68,6 +72,10 @@
       --status-warn-bg: #33291F;
       --status-err: #E88282;
       --status-err-bg: #362222;
+      --status-info: #7CB2DA;
+      --status-info-bg: #1E2D3A;
+      --status-purple: #B99CE0;
+      --status-purple-bg: #2B2238;
       --focus-ring: #90C5A8;
       --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
@@ -901,44 +909,414 @@
       font-size: 13.5px;
     }
 
-    /* Editorial Memory Card Tags (Replacing Emojis) */
+    /* Editorial Memory Card Tags (Semantic Colors for Light & Dark) */
     .m-tag {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      padding: 1px 6px;
-      margin-right: 4px;
-      border-radius: 3px;
+      padding: 2px 7px;
+      margin-right: 6px;
+      border-radius: 4px;
       border: 1px solid var(--primary);
       color: var(--primary);
       background: var(--primary-soft);
       vertical-align: 1px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
-    .m-tag-err { border-color: var(--status-err); color: var(--status-err); background: var(--status-err-bg); }
-    .m-tag-warn { border-color: var(--status-warn); color: var(--status-warn); background: var(--status-warn-bg); }
-    .m-tag-ok { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+    .m-tag-err, .m-tag-red { border-color: var(--status-err); color: var(--status-err); background: var(--status-err-bg); }
+    .m-tag-warn, .m-tag-amber { border-color: var(--status-warn); color: var(--status-warn); background: var(--status-warn-bg); }
+    .m-tag-ok, .m-tag-green { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+    .m-tag-info, .m-tag-blue { border-color: var(--status-info); color: var(--status-info); background: var(--status-info-bg); }
+    .m-tag-purple { border-color: var(--status-purple); color: var(--status-purple); background: var(--status-purple-bg); }
 
-    .bookmark-bar {
+    /* Memory Cards Editorial Layout */
+    .mc-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .mc-search-row {
       display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
+    }
+    .mc-search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+    }
+    .mc-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 34px 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      transition: border-color var(--ease), background var(--ease);
+    }
+    .mc-search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--card);
+    }
+    .mc-search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .mc-search-clear.show { display: inline-flex; }
+    .mc-search-clear:hover { background: var(--surface); color: var(--ink); }
+    .mc-count-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .mc-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mc-nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color var(--ease), background var(--ease), color var(--ease);
+    }
+    .mc-nav-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .mc-nav-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .mc-card {
+      scroll-margin-top: 16px;
+    }
+    .mc-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+    }
+    .mc-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mc-num-badge {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-top: 2px;
+    }
+    .mc-card-title {
+      margin: 0;
+      color: var(--primary);
+      font-size: 16.5px;
+      line-height: 1.35;
+    }
+    .mc-card-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .mc-card-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mc-sec { margin-top: 12px; }
+    .mc-sec:first-child { margin-top: 0; }
+    .mc-sec-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 7px;
+      display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 14px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+    }
+    .grid-2.cols-1 { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .mc-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mc-nav-btn { font-size: 11.5px; padding: 6px 6px; text-align: center; }
+      .mc-nav-num { display: none; }
     }
 
     .sub-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .sub-card-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-weight: 700;
       font-size: 13.5px;
-      line-height: 1.75;
+      color: var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .sub-card ul, .mc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .sub-card li, .mc-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .sub-card li:last-child, .mc-list li:last-child { margin-bottom: 0; }
+    .sub-card li::before, .mc-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    /* Editorial Structured Tables inside Memory Cards */
+    .mc-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      -webkit-overflow-scrolling: touch;
+    }
+    .mc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .mc-table th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .mc-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--ink);
+    }
+    .mc-table tbody tr:last-child td { border-bottom: none; }
+    .mc-table tbody tr:nth-child(even) { background: var(--bg); }
+    .mc-table .col-key {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mc-table .col-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mc-sub {
+      display: block;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .mc-table .col-c { text-align: center; }
+    .mc-table.mc-matrix th, .mc-table.mc-matrix td {
+      text-align: center;
+      padding: 7px 6px;
+      font-size: 12px;
+    }
+    .mc-table.mc-matrix th:first-child, .mc-table.mc-matrix td:first-child {
+      text-align: left;
+      padding-left: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mc-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--status-ok);
+      background: var(--status-ok-bg);
+    }
+    .mc-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--status-err);
+      background: var(--status-err-bg);
+    }
+    .mc-na {
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.7;
+    }
+    .mc-hi {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .mc-hi-err {
+      font-weight: 700;
+      color: var(--status-err);
+    }
+    .mc-hi-warn {
+      font-weight: 700;
+      color: var(--status-warn);
+    }
+
+    /* Callout Strip & KV Grid */
+    .mc-callout {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .mc-callout-warn {
+      border-left-color: var(--status-warn);
+      background: var(--status-warn-bg);
+    }
+    .mc-callout-err {
+      border-left-color: var(--status-err);
+      background: var(--status-err-bg);
+    }
+    .mc-callout-info {
+      border-left-color: var(--status-info);
+      background: var(--status-info-bg);
+    }
+    .mc-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .mc-kv-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .mc-kv-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .mc-kv-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .mc-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+    mark.mc-hl {
+      background: #F4D58D;
+      color: #1D221D;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    body.dark mark.mc-hl {
+      background: #8F6B24;
+      color: #FFFDF8;
     }
 
     table {
@@ -2180,7 +2558,7 @@
       </button>
       <button type="button" role="tab" id="tab-cards" aria-selected="false" aria-controls="view-cards" onclick="switchTab('cards')" class="tab-btn">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span id="tab-cards-label">8大記憶卡片</span>
+        <span id="tab-cards-label">9大記憶卡片</span>
       </button>
     </nav>
 
@@ -2346,7 +2724,7 @@
           <div class="guide-badge mono">02</div>
           <div>
             <div class="guide-item-title">10 分鐘順刷節奏</div>
-            <div class="guide-item-desc"><strong>8大記憶卡片</strong>抓重點 → <strong>挖空速記</strong>默念 → <strong>自由練習</strong>刷題（可關鍵字查題與 <strong>RRP 默寫</strong>）。</div>
+            <div class="guide-item-desc"><strong>9大記憶卡片</strong>（支援關鍵字快搜＋表格速查）抓重點 → <strong>挖空速記</strong>默念 → <strong>自由練習</strong>刷題（可關鍵字查題與 <strong>RRP 默寫</strong>）。</div>
           </div>
         </div>
         <div class="guide-item">
@@ -2446,7 +2824,7 @@
     </div>
   </div>
 
-  <script src="./data.js?v=20270101-2"></script>
+  <script src="./data.js?v=20270101-3"></script>
   <script>
     const ICON_MOON = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     const ICON_SUN = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
@@ -3809,49 +4187,160 @@
       CLOZE_ITEMS.forEach((_, idx) => updateClozeCardCounter(idx));
     }
 
+    let mcSearchQuery = '';
+
+    function setMcSearch(val) {
+      mcSearchQuery = val || '';
+      const clearBtn = document.getElementById('mc-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('show', mcSearchQuery.trim().length > 0);
+      renderMemoryCardList();
+    }
+
+    function clearMcSearch() {
+      mcSearchQuery = '';
+      const input = document.getElementById('mc-search-input');
+      if (input) { input.value = ''; input.focus(); }
+      const clearBtn = document.getElementById('mc-search-clear');
+      if (clearBtn) clearBtn.classList.remove('show');
+      renderMemoryCardList();
+    }
+
     function jumpToCard(idx) {
+      if (mcSearchQuery.trim()) {
+        mcSearchQuery = '';
+        const input = document.getElementById('mc-search-input');
+        if (input) input.value = '';
+        const clearBtn = document.getElementById('mc-search-clear');
+        if (clearBtn) clearBtn.classList.remove('show');
+        renderMemoryCardList();
+      }
       const el = document.getElementById('mem-card-' + idx);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function renderMemoryCards() {
-      const container = document.getElementById('view-cards');
-      const shortLabels = ['1. 本月異動', '2. 現折與Care+', '3. 南山雙強票', '4. 穿戴與比價', '5. 併用與贈品', '6. 星級與星讚禮', '7. 手機穿戴RRP', '8. 平板RRP'];
-      const bookmarkHtml = `
-        <div class="bookmark-bar" role="navigation" aria-label="記憶卡章節書籤">
-          <span style="font-size:12.5px;color:var(--muted);margin-right:4px;">章節書籤：</span>
-          ${MEMORY_CARDS.map((c, idx) => `<button type="button" onclick="jumpToCard(${idx})" class="pill-btn">${c.shortLabel || shortLabels[idx] || ('記憶卡 ' + (idx + 1))}</button>`).join('')}
-        </div>
-      `;
+    function renderMatrixCell(val) {
+      if (val === 'V') return '<span class="mc-yes" aria-label="可併用">✓</span>';
+      if (val === 'X') return '<span class="mc-no" aria-label="不可併用">✕</span>';
+      return '<span class="mc-na">—</span>';
+    }
 
-      const cardsHtml = MEMORY_CARDS.map((card, idx) => {
+    function renderMemorySection(sec) {
+      if (!sec) return '';
+      const titleHtml = sec.title ? `<div class="mc-sec-title">${sec.title}</div>` : '';
+      if (sec.kind === 'table') {
+        const ths = sec.headers.map((h, i) => `<th scope="col"${sec.centerCols && sec.centerCols.includes(i) ? ' class="col-c"' : ''}>${h}</th>`).join('');
+        const trs = sec.rows.map(r => `<tr>${r.map((cell, i) => {
+          const cls = [];
+          if (i === 0 && !sec.noBoldFirst) cls.push('col-key');
+          if (sec.numCols && sec.numCols.includes(i)) cls.push('col-num');
+          if (sec.centerCols && sec.centerCols.includes(i)) cls.push('col-c');
+          return `<td${cls.length ? ` class="${cls.join(' ')}"` : ''}>${cell}</td>`;
+        }).join('')}</tr>`).join('');
+        return `<div class="mc-sec">${titleHtml}<div class="mc-table-wrap"><table class="mc-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
+      }
+      if (sec.kind === 'matrix') {
+        const ths = sec.headers.map(h => `<th scope="col">${h}</th>`).join('');
+        const trs = sec.rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td>${renderMatrixCell(c)}</td>`).join('')}</tr>`).join('');
+        return `<div class="mc-sec">${titleHtml}<div class="mc-table-wrap"><table class="mc-table mc-matrix"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
+      }
+      if (sec.kind === 'grid') {
+        const itemsHtml = sec.items.map(it => `
+          <div class="sub-card">
+            <div class="sub-card-head">${it.heading}</div>
+            <div>${it.body}</div>
+          </div>
+        `).join('');
+        return `<div class="mc-sec">${titleHtml}<div class="grid-2">${itemsHtml}</div></div>`;
+      }
+      if (sec.kind === 'kv') {
+        const boxes = sec.items.map(it => `
+          <div class="mc-kv-box">
+            <div class="mc-kv-label">${it.label}</div>
+            <div class="mc-kv-val">${it.value}</div>
+          </div>
+        `).join('');
+        return `<div class="mc-sec">${titleHtml}<div class="mc-kv-grid">${boxes}</div></div>`;
+      }
+      if (sec.kind === 'callout') {
+        const toneCls = sec.tone ? ` mc-callout-${sec.tone}` : '';
+        return `<div class="mc-sec"><div class="mc-callout${toneCls}">${sec.body}</div></div>`;
+      }
+      return '';
+    }
+
+    function renderMemoryCardList() {
+      const listEl = document.getElementById('mc-card-list');
+      const countEl = document.getElementById('mc-count-pill');
+      if (!listEl) return;
+
+      const rawQ = mcSearchQuery.trim();
+      const normTokens = rawQ.toLowerCase().replace(/,/g, '').split(/\s+/).filter(Boolean);
+
+      const matched = MEMORY_CARDS.map((card, idx) => ({ card, idx })).filter(({ card }) => {
+        if (normTokens.length === 0) return true;
+        const plain = JSON.stringify(card).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[\s,]+/g, '');
+        return normTokens.every(tok => plain.includes(tok));
+      });
+
+      if (countEl) {
+        countEl.textContent = normTokens.length ? `符合 ${matched.length} / ${MEMORY_CARDS.length} 張` : `共 ${MEMORY_CARDS.length} 張速查卡`;
+      }
+
+      if (matched.length === 0) {
+        listEl.innerHTML = `<div class="mc-empty">找不到包含「${escapeHtml(rawQ)}」的記憶卡片，請換個關鍵字試試（例：金宣虎、85折、OPPO、Readmoo）。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matched.map(({ card, idx }) => {
         let bodyHtml = '';
-        if (card.type === 'grid') {
-          bodyHtml = `<div class="grid-2">` + card.items.map(it => {
-            return `
-              <div class="sub-card">
-                <div style="font-weight:700;color:var(--ink);">${it.heading}</div>
-                <div style="margin-top:8px;color:var(--ink);">${it.body}</div>
-              </div>
-            `;
-          }).join('') + `</div>`;
+        if (Array.isArray(card.sections)) {
+          bodyHtml = card.sections.map(renderMemorySection).join('');
+        } else if (card.type === 'grid') {
+          bodyHtml = renderMemorySection({ kind: 'grid', items: card.items });
         } else if (card.type === 'table') {
-          const ths = card.headers.map(h => `<th scope="col">${h}</th>`).join('');
-          const trs = card.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('');
-          bodyHtml = `<div style="overflow-x:auto;"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+          bodyHtml = renderMemorySection({ kind: 'table', headers: card.headers, rows: card.rows });
         }
+        const numStr = String(idx + 1).padStart(2, '0');
         return `
-          <article id="mem-card-${idx}" class="paper-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;">
-              <h2 class="serif" style="margin:0;color:var(--primary);font-size:16.5px;">${card.title}</h2>
-              <span style="font-size:11.5px;padding:2px 8px;border-radius:4px;background:var(--surface);color:var(--muted);">${card.badge}</span>
+          <article id="mem-card-${idx}" class="paper-card mc-card">
+            <div class="mc-card-head">
+              <div class="mc-head-left">
+                <span class="mc-num-badge">${numStr}</span>
+                <div>
+                  <h2 class="serif mc-card-title">${card.title}</h2>
+                  ${card.subtitle ? `<p class="mc-card-sub">${card.subtitle}</p>` : ''}
+                </div>
+              </div>
+              <span class="mc-card-badge">${card.badge}</span>
             </div>
             ${bodyHtml}
           </article>
         `;
       }).join('');
+    }
 
-      container.innerHTML = bookmarkHtml + cardsHtml;
+    function renderMemoryCards() {
+      const container = document.getElementById('view-cards');
+      const toolbarHtml = `
+        <div class="mc-toolbar">
+          <div class="mc-search-row">
+            <div class="mc-search-wrap">
+              <input id="mc-search-input" type="search" class="mc-search-input" value="${escapeHtml(mcSearchQuery)}" oninput="setMcSearch(this.value)" placeholder="快搜記憶卡：金宣虎 / 85折 / OPPO / Readmoo / T27 / 保護套" aria-label="搜尋記憶卡片關鍵字" />
+              <button type="button" id="mc-search-clear" class="mc-search-clear${mcSearchQuery ? ' show' : ''}" onclick="clearMcSearch()" aria-label="清除搜尋">✕</button>
+            </div>
+            <span id="mc-count-pill" class="mc-count-pill mono">共 ${MEMORY_CARDS.length} 張速查卡</span>
+          </div>
+          <div class="mc-nav-grid" role="navigation" aria-label="記憶卡章節書籤">
+            ${MEMORY_CARDS.map((c, idx) => {
+              const label = (c.shortLabel || ('記憶卡 ' + (idx + 1))).replace(/^\d+\.\s*/, '');
+              return `<button type="button" onclick="jumpToCard(${idx})" class="mc-nav-btn"><span class="mc-nav-num">${String(idx + 1).padStart(2, '0')}</span>${label}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        <div id="mc-card-list"></div>
+      `;
+      container.innerHTML = toolbarHtml;
+      renderMemoryCardList();
     }
 
     document.addEventListener('keydown', (e) => {
